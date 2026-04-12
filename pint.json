@@ -1,0 +1,7 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "braces": true,
+        "indentation_type": true
+    }
+}
