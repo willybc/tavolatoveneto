@@ -10,7 +10,7 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         return view('pages.home', [
-            'title' => config('app.name', 'Tavolato Veneto'),
+            'title' => __('site.meta.title'),
         ]);
     }
 }
