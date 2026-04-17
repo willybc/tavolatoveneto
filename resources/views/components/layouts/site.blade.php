@@ -16,11 +16,13 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-surface text-text-primary antialiased">
+    <body class="min-h-screen bg-surface-dark text-text-primary antialiased">
         <x-site.header />
 
         <main>
             {{ $slot }}
         </main>
+
+        <x-site.footer />
     </body>
 </html>
