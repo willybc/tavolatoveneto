@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\HomeHero;
 use App\Models\SiteSetting;
 use Illuminate\View\View;
 
@@ -13,6 +14,9 @@ class HomeController extends Controller
         $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
+        $homeHero = HomeHero::query()
+            ->where('is_visible', true)
+            ->first();
 
         $alternateUrls = collect(config('app.supported_locales'))
             ->mapWithKeys(fn (string $supportedLocale): array => [
@@ -30,6 +34,7 @@ class HomeController extends Controller
             'xDefault' => $alternateUrls[$defaultLocale],
             'ogImage' => asset($siteSettings?->og_image ?: 'images/home/hero.png'),
             'siteSettings' => $siteSettings,
+            'homeHero' => $homeHero,
         ]);
     }
 }

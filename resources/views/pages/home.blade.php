@@ -7,7 +7,7 @@
     :og-image="$ogImage"
     :site-settings="$siteSettings"
 >
-    <x-site.hero />
+    <x-site.hero :hero="$homeHero" />
     <x-site.phrase />
     <x-site.collections />
     <x-site.finish />
