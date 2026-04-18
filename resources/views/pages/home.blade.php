@@ -5,6 +5,7 @@
     :alternates="$alternates"
     :x-default="$xDefault"
     :og-image="$ogImage"
+    :site-settings="$siteSettings"
 >
     <x-site.hero />
     <x-site.phrase />

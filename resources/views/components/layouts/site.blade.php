@@ -5,6 +5,7 @@
     'alternates' => [],
     'xDefault' => null,
     'ogImage' => null,
+    'siteSettings' => null,
 ])
 
 <!DOCTYPE html>
@@ -66,6 +67,6 @@
             {{ $slot }}
         </main>
 
-        <x-site.footer />
+        <x-site.footer :site-settings="$siteSettings" />
     </body>
 </html>

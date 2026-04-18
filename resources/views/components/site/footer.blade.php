@@ -1,3 +1,13 @@
+@props([
+    'siteSettings' => null,
+])
+
+@php
+    $contactPhone = $siteSettings?->contact_phone ?: __('site.footer.contact.phone');
+    $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
+    $contactPhoneHref = preg_replace('/[^+0-9]/', '', $contactPhone);
+@endphp
+
 <footer id="contact" class="bg-surface-dark px-6 py-20 text-surface-tertiary sm:px-10 lg:px-12 lg:py-[100px]">
     <div class="grid gap-16 lg:grid-cols-2 lg:gap-6">
         <div class="flex min-w-0 flex-col justify-between gap-20 lg:gap-40">
@@ -37,8 +47,8 @@
                     </p>
 
                     <div class="flex flex-col gap-1 font-alt text-[16px] font-normal leading-normal tracking-[0.15em]">
-                        <a href="tel:+12399610985" class="text-accent-deep">{{ __('site.footer.contact.phone') }}</a>
-                        <a href="mailto:hello@tavolatoveneto.com">{{ __('site.footer.contact.email') }}</a>
+                        <a href="tel:{{ $contactPhoneHref }}" class="text-accent-deep">{{ $contactPhone }}</a>
+                        <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
                     </div>
                 </div>
 

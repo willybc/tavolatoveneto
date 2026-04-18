@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\SiteSetting;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -11,6 +12,7 @@ class HomeController extends Controller
     {
         $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
+        $siteSettings = SiteSetting::query()->first();
 
         $alternateUrls = collect(config('app.supported_locales'))
             ->mapWithKeys(fn (string $supportedLocale): array => [
@@ -21,12 +23,13 @@ class HomeController extends Controller
             ->all();
 
         return view('pages.home', [
-            'title' => __('site.meta.title'),
-            'description' => __('site.meta.description'),
+            'title' => data_get($siteSettings?->seo_title, $locale) ?: __('site.meta.title'),
+            'description' => data_get($siteSettings?->seo_description, $locale) ?: __('site.meta.description'),
             'canonical' => $alternateUrls[$locale],
             'alternates' => $alternateUrls,
             'xDefault' => $alternateUrls[$defaultLocale],
-            'ogImage' => asset('images/home/hero.png'),
+            'ogImage' => asset($siteSettings?->og_image ?: 'images/home/hero.png'),
+            'siteSettings' => $siteSettings,
         ]);
     }
 }
