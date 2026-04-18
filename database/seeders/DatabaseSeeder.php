@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
         $this->call(HomeMaterialItemSeeder::class);
         $this->call(HomeApplicationSeeder::class);
         $this->call(HomeApplicationItemSeeder::class);
+        $this->call(HomeForWhoSeeder::class);
+        $this->call(HomeForWhoItemSeeder::class);
         $this->call(HomeGalleryItemSeeder::class);
         $this->call(HomeTradeAccessSeeder::class);
     }

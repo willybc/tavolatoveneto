@@ -85,6 +85,7 @@ return [
         ],
     ],
     'for_who' => [
+        'headline' => 'One system. Fully integrated.',
         'items' => [
             'material' => [
                 'title' => "Material\nPerformance",

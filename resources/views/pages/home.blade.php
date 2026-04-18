@@ -13,7 +13,7 @@
     <x-site.finish />
     <x-site.materials :material="$homeMaterial" :items="$homeMaterialItems" />
     <x-site.applications :application="$homeApplication" :items="$homeApplicationItems" />
-    <x-site.for-who />
+    <x-site.for-who :section="$homeForWho" :items="$homeForWhoItems" />
     <x-site.images :items="$homeGalleryItems" />
     <x-site.trade-access :trade-access="$homeTradeAccess" />
     <x-site.phrase-two />

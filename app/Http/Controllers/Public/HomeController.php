@@ -7,6 +7,8 @@ use App\Models\HomeApplication;
 use App\Models\HomeApplicationItem;
 use App\Models\HomeCollection;
 use App\Models\HomeCollectionItem;
+use App\Models\HomeForWho;
+use App\Models\HomeForWhoItem;
 use App\Models\HomeGalleryItem;
 use App\Models\HomeHero;
 use App\Models\HomeMaterial;
@@ -41,6 +43,11 @@ class HomeController extends Controller
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
+        $homeForWho = HomeForWho::query()->first();
+        $homeForWhoItems = HomeForWhoItem::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->get();
         $homeGalleryItems = HomeGalleryItem::query()
             ->where('is_visible', true)
             ->orderBy('sort_order')
@@ -70,6 +77,8 @@ class HomeController extends Controller
             'homeMaterialItems' => $homeMaterialItems,
             'homeApplication' => $homeApplication,
             'homeApplicationItems' => $homeApplicationItems,
+            'homeForWho' => $homeForWho,
+            'homeForWhoItems' => $homeForWhoItems,
             'homeGalleryItems' => $homeGalleryItems,
             'homeTradeAccess' => $homeTradeAccess,
         ]);
