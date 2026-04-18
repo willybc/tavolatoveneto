@@ -11,6 +11,7 @@ use App\Models\HomeGalleryItem;
 use App\Models\HomeHero;
 use App\Models\HomeMaterial;
 use App\Models\HomeMaterialItem;
+use App\Models\HomeTradeAccess;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
 use Illuminate\View\View;
@@ -44,6 +45,7 @@ class HomeController extends Controller
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
+        $homeTradeAccess = HomeTradeAccess::query()->first();
 
         $alternateUrls = collect(config('app.supported_locales'))
             ->mapWithKeys(fn (string $supportedLocale): array => [
@@ -69,6 +71,7 @@ class HomeController extends Controller
             'homeApplication' => $homeApplication,
             'homeApplicationItems' => $homeApplicationItems,
             'homeGalleryItems' => $homeGalleryItems,
+            'homeTradeAccess' => $homeTradeAccess,
         ]);
     }
 }
