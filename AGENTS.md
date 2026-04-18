@@ -52,6 +52,28 @@ This project has domain-specific skills available. You MUST activate the relevan
 
 - If the user doesn't see a frontend change reflected in the UI, it could mean they need to run `npm run build`, `npm run dev`, or `composer run dev`. Ask them.
 
+## Tavolato Veneto Project Context
+
+- This project is Laravel 13, not Laravel 11. If a user mentions Laravel 11, treat it as a correction candidate and verify against the installed version before making framework assumptions.
+- The previous Tavolato Veneto site was in WordPress. The Laravel application is replacing that WordPress site, so future work must account for existing URLs, SEO metadata, images, redirects, analytics, forms, and any integrations that may have existed in WordPress.
+- The current public home page is component-based and initially static. Keep the public Blade components reusable and avoid coupling page markup directly to future admin implementation details.
+- The supported public locales are English, Italian, and Russian. English is the default locale. Any user-facing content added to the public site should be planned for `en`, `it`, and `ru`.
+- The current home page content can remain static for the first release, but the long-term goal is an administrative CMS area where non-developers can manage content and images.
+
+### Planned Admin/CMS Direction
+
+- The recommended admin direction is Filament on Laravel 13, unless project requirements later point elsewhere.
+- The admin should support authentication, image uploads, publish/visibility controls, SEO fields, and translated content for English, Italian, and Russian.
+- Content that should become administrable includes home section text, images, collections, applications, materials, trade access copy, footer links, contact details, SEO title, and SEO meta description.
+- A pragmatic first CMS model can use section-based content, such as `home_sections` with `key`, `sort_order`, `is_visible`, and translated JSON content, then evolve into richer models only where needed.
+- Keep future CMS work in separate commits from the static home implementation.
+
+### WordPress Migration Considerations
+
+- Before launch, audit the old WordPress site for URLs, slugs, SEO titles/descriptions, indexed pages, images, forms, analytics or tag manager snippets, sitemap, robots.txt, and contact/inquiry flows.
+- Preserve important URL paths where practical. Where paths change, add 301 redirects to protect existing backlinks and search indexing.
+- Do not assume WordPress content has already been migrated. Confirm assets, copy, metadata, and redirects explicitly before production launch.
+
 ## Documentation Files
 
 - You must only create documentation files if explicitly requested by the user.

@@ -1,5 +1,10 @@
 @props([
     'title' => config('app.name', 'Tavolato Veneto'),
+    'description' => null,
+    'canonical' => null,
+    'alternates' => [],
+    'xDefault' => null,
+    'ogImage' => null,
 ])
 
 <!DOCTYPE html>
@@ -7,8 +12,46 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="application-name" content="{{ config('app.name') }}">
+        <meta name="robots" content="index, follow">
 
         <title>{{ $title }}</title>
+        @if ($description)
+            <meta name="description" content="{{ $description }}">
+        @endif
+
+        @if ($canonical)
+            <link rel="canonical" href="{{ $canonical }}">
+        @endif
+
+        @foreach ($alternates as $locale => $url)
+            <link rel="alternate" hreflang="{{ $locale }}" href="{{ $url }}">
+        @endforeach
+
+        @if ($xDefault)
+            <link rel="alternate" hreflang="x-default" href="{{ $xDefault }}">
+        @endif
+
+        <meta property="og:site_name" content="{{ config('app.name') }}">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ $title }}">
+        @if ($description)
+            <meta property="og:description" content="{{ $description }}">
+        @endif
+        @if ($canonical)
+            <meta property="og:url" content="{{ $canonical }}">
+        @endif
+        @if ($ogImage)
+            <meta property="og:image" content="{{ $ogImage }}">
+        @endif
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $title }}">
+        @if ($description)
+            <meta name="twitter:description" content="{{ $description }}">
+        @endif
+        @if ($ogImage)
+            <meta name="twitter:image" content="{{ $ogImage }}">
+        @endif
 
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -15,9 +15,9 @@
             <div class="flex items-center gap-2 text-sm font-bold tracking-[0.15em]" aria-label="{{ __('site.nav.language') }}">
                 <a href="{{ route('home') }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'en' ? 'text-accent-soft' : '' }}">EN</a>
                 <span class="text-surface-tertiary/50">/</span>
-                <a href="{{ route('localized.home', ['locale' => 'es']) }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'es' ? 'text-accent-soft' : '' }}">ES</a>
-                <span class="text-surface-tertiary/50">/</span>
                 <a href="{{ route('localized.home', ['locale' => 'it']) }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'it' ? 'text-accent-soft' : '' }}">IT</a>
+                <span class="text-surface-tertiary/50">/</span>
+                <a href="{{ route('localized.home', ['locale' => 'ru']) }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'ru' ? 'text-accent-soft' : '' }}">RU</a>
             </div>
         </div>
 

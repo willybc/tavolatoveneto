@@ -1,4 +1,11 @@
-<x-layouts.site :title="$title">
+<x-layouts.site
+    :title="$title"
+    :description="$description"
+    :canonical="$canonical"
+    :alternates="$alternates"
+    :x-default="$xDefault"
+    :og-image="$ogImage"
+>
     <x-site.hero />
     <x-site.phrase />
     <x-site.collections />

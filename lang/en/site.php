@@ -3,6 +3,7 @@
 return [
     'meta' => [
         'title' => 'Tavolato Veneto',
+        'description' => 'Italian wood surfaces for high-end interiors, crafted for designers, architects, builders, and long-term material performance.',
     ],
     'nav' => [
         'collections' => 'Collections',

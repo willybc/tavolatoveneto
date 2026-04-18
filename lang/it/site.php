@@ -3,6 +3,7 @@
 return [
     'meta' => [
         'title' => 'Tavolato Veneto',
+        'description' => 'Superfici italiane in legno per interni di alta gamma, realizzate per designer, architetti, costruttori e prestazioni materiche nel lungo periodo.',
     ],
     'nav' => [
         'collections' => 'Collezioni',
