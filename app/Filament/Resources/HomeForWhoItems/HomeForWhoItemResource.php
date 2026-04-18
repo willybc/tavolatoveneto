@@ -25,6 +25,8 @@ class HomeForWhoItemResource extends Resource
 {
     protected static ?string $model = HomeForWhoItem::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'For Who';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $navigationLabel = 'For Who Items';

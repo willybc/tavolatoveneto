@@ -28,6 +28,8 @@ class SiteSettingResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Settings';
+
     protected static ?string $navigationLabel = 'Site Settings';
 
     protected static ?string $modelLabel = 'Site Settings';

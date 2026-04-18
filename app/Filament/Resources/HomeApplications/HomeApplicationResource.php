@@ -23,6 +23,8 @@ class HomeApplicationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Applications';
+
     protected static ?string $navigationLabel = 'Applications Section';
 
     protected static ?string $modelLabel = 'Applications Section';

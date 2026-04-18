@@ -23,6 +23,8 @@ class HomeMaterialResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Materials';
+
     protected static ?string $navigationLabel = 'Materials Section';
 
     protected static ?string $modelLabel = 'Materials Section';

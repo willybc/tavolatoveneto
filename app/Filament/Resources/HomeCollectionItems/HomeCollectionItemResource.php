@@ -29,6 +29,8 @@ class HomeCollectionItemResource extends Resource
 {
     protected static ?string $model = HomeCollectionItem::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Collections';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
     protected static ?string $navigationLabel = 'Collection Items';

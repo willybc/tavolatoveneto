@@ -28,6 +28,8 @@ class HomeMaterialItemResource extends Resource
 {
     protected static ?string $model = HomeMaterialItem::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Materials';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
     protected static ?string $navigationLabel = 'Material Items';

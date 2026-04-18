@@ -25,6 +25,8 @@ class HomeTradeAccessResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Trade Access';
+
     protected static ?string $navigationLabel = 'Trade Access Section';
 
     protected static ?string $modelLabel = 'Trade Access Section';

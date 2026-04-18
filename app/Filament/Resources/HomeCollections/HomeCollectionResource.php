@@ -23,6 +23,8 @@ class HomeCollectionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Collections';
+
     protected static ?string $navigationLabel = 'Collections Section';
 
     protected static ?string $modelLabel = 'Collections Section';

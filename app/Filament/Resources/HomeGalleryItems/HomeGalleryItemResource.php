@@ -28,6 +28,8 @@ class HomeGalleryItemResource extends Resource
 {
     protected static ?string $model = HomeGalleryItem::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Gallery';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
     protected static ?string $navigationLabel = 'Gallery Items';

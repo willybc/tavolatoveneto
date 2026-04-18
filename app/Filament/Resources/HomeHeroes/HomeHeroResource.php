@@ -29,6 +29,8 @@ class HomeHeroResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Hero';
+
     protected static ?string $navigationLabel = 'Home Hero';
 
     protected static ?string $modelLabel = 'Home Hero';
