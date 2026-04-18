@@ -9,7 +9,7 @@
 >
     <x-site.hero :hero="$homeHero" />
     <x-site.phrase />
-    <x-site.collections />
+    <x-site.collections :collection="$homeCollection" :items="$homeCollectionItems" />
     <x-site.finish />
     <x-site.materials />
     <x-site.applications />

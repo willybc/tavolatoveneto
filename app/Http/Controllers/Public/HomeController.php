@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\HomeCollection;
+use App\Models\HomeCollectionItem;
 use App\Models\HomeHero;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
@@ -18,6 +20,11 @@ class HomeController extends Controller
         $homeHero = HomeHero::query()
             ->where('is_visible', true)
             ->first();
+        $homeCollection = HomeCollection::query()->first();
+        $homeCollectionItems = HomeCollectionItem::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->get();
 
         $alternateUrls = collect(config('app.supported_locales'))
             ->mapWithKeys(fn (string $supportedLocale): array => [
@@ -36,6 +43,8 @@ class HomeController extends Controller
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
             'siteSettings' => $siteSettings,
             'homeHero' => $homeHero,
+            'homeCollection' => $homeCollection,
+            'homeCollectionItems' => $homeCollectionItems,
         ]);
     }
 }
