@@ -1,5 +1,11 @@
+@props([
+    'material' => null,
+    'items' => collect(),
+])
+
 @php
-    $materials = [
+    $locale = app()->getLocale();
+    $fallbackMaterials = collect([
         [
             'image' => 'images/materials/planks.png',
             'label' => __('site.materials.items.planks'),
@@ -20,18 +26,26 @@
             'label' => __('site.materials.items.wall'),
             'class' => 'object-cover object-[50%_30%]',
         ],
-    ];
+    ]);
+
+    $materials = $items->isNotEmpty()
+        ? $items->map(fn ($item) => [
+            'image' => $item->image_path,
+            'label' => data_get($item->title, $locale),
+            'class' => 'object-cover '.$item->image_position,
+        ])
+        : $fallbackMaterials;
 @endphp
 
 <section class="bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
     <div class="mx-auto w-full max-w-[1280px]">
         <div class="max-w-[1280px] text-surface-dark">
             <h2 class="font-serif text-[42px] font-semibold italic leading-none md:text-[56px] lg:text-[65px]">
-                {{ __('site.materials.headline') }}
+                {{ data_get($material?->headline, $locale) ?: __('site.materials.headline') }}
             </h2>
 
             <p class="mt-8 max-w-[980px] whitespace-pre-line font-alt text-base uppercase leading-normal tracking-[0.15em]">
-                {{ __('site.materials.body') }}
+                {{ data_get($material?->body, $locale) ?: __('site.materials.body') }}
             </p>
         </div>
 
@@ -39,7 +53,7 @@
             @foreach ($materials as $material)
                 <article class="group relative flex min-h-[460px] overflow-hidden lg:h-[650px]">
                     <img
-                        src="{{ asset($material['image']) }}"
+                        src="{{ \App\Support\PublicImage::url($material['image'], 'images/materials/planks.png') }}"
                         alt=""
                         class="absolute inset-0 size-full max-w-none transition-transform duration-700 group-hover:scale-105 {{ $material['class'] }}"
                     >

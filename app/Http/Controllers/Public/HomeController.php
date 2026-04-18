@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\HomeCollection;
 use App\Models\HomeCollectionItem;
 use App\Models\HomeHero;
+use App\Models\HomeMaterial;
+use App\Models\HomeMaterialItem;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
 use Illuminate\View\View;
@@ -22,6 +24,11 @@ class HomeController extends Controller
             ->first();
         $homeCollection = HomeCollection::query()->first();
         $homeCollectionItems = HomeCollectionItem::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->get();
+        $homeMaterial = HomeMaterial::query()->first();
+        $homeMaterialItems = HomeMaterialItem::query()
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
@@ -45,6 +52,8 @@ class HomeController extends Controller
             'homeHero' => $homeHero,
             'homeCollection' => $homeCollection,
             'homeCollectionItems' => $homeCollectionItems,
+            'homeMaterial' => $homeMaterial,
+            'homeMaterialItems' => $homeMaterialItems,
         ]);
     }
 }

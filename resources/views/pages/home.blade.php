@@ -11,7 +11,7 @@
     <x-site.phrase />
     <x-site.collections :collection="$homeCollection" :items="$homeCollectionItems" />
     <x-site.finish />
-    <x-site.materials />
+    <x-site.materials :material="$homeMaterial" :items="$homeMaterialItems" />
     <x-site.applications />
     <x-site.for-who />
     <x-site.images />

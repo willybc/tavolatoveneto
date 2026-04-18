@@ -1,0 +1,46 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\HomeMaterialItem;
+use Illuminate\Database\Seeder;
+
+class HomeMaterialItemSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $items = [
+            [
+                'title' => ['en' => 'Planks', 'it' => 'Listoni', 'ru' => 'Доски'],
+                'image_path' => 'images/materials/planks.png',
+                'image_position' => 'object-[50%_33%]',
+                'sort_order' => 10,
+            ],
+            [
+                'title' => ['en' => 'Chevron', 'it' => 'Chevron', 'ru' => 'Шеврон'],
+                'image_path' => 'images/materials/chevron.png',
+                'image_position' => 'object-[50%_55%]',
+                'sort_order' => 20,
+            ],
+            [
+                'title' => ['en' => 'Stair', 'it' => 'Scala', 'ru' => 'Лестница'],
+                'image_path' => 'images/materials/stair.png',
+                'image_position' => 'object-[50%_50%]',
+                'sort_order' => 30,
+            ],
+            [
+                'title' => ['en' => 'Wall', 'it' => 'Parete', 'ru' => 'Стена'],
+                'image_path' => 'images/materials/wall.png',
+                'image_position' => 'object-[50%_30%]',
+                'sort_order' => 40,
+            ],
+        ];
+
+        foreach ($items as $item) {
+            HomeMaterialItem::query()->firstOrCreate(
+                ['sort_order' => $item['sort_order']],
+                [...$item, 'is_visible' => true],
+            );
+        }
+    }
+}
