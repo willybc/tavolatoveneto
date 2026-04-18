@@ -5,13 +5,14 @@
 @php
     $locale = app()->getLocale();
     $imagePath = $hero?->image_path ?: 'images/home/hero.png';
+    $imageUrl = \App\Support\PublicImage::url($imagePath, 'images/home/hero.png');
     $ctaUrl = $hero?->cta_url ?: '#trade';
 @endphp
 
 <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:px-[80px] lg:pb-[150px] lg:pt-0">
     <div class="absolute inset-0">
         <img
-            src="{{ asset($imagePath) }}"
+            src="{{ $imageUrl }}"
             alt=""
             class="absolute left-0 top-[-22%] h-[145%] w-full max-w-none object-cover md:top-[-36%] md:h-[160%] lg:top-[-48%] lg:h-[175%]"
         >

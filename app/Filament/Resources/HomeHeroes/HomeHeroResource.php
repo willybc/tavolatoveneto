@@ -4,11 +4,13 @@ namespace App\Filament\Resources\HomeHeroes;
 
 use App\Filament\Resources\HomeHeroes\Pages\ManageHomeHeroes;
 use App\Models\HomeHero;
+use App\Support\PublicImage;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
@@ -19,6 +21,7 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
 
 class HomeHeroResource extends Resource
 {
@@ -48,20 +51,33 @@ class HomeHeroResource extends Resource
                     ->columnSpanFull(),
                 Section::make('Hero media and action')
                     ->schema([
-                        TextInput::make('image_path')
-                            ->label('Image path')
-                            ->helperText('Example: images/home/hero.png')
+                        Placeholder::make('current_image')
+                            ->label('Current image')
+                            ->content(fn (?HomeHero $record): HtmlString => static::imagePreview($record?->image_path, 'images/home/hero.png'))
+                            ->columnSpanFull(),
+                        FileUpload::make('image_path')
+                            ->label('Hero image')
+                            ->disk('public')
+                            ->directory('home/hero')
+                            ->visibility('public')
+                            ->image()
+                            ->imagePreviewHeight('260')
+                            ->previewable()
+                            ->openable()
+                            ->downloadable()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->maxSize(8192)
+                            ->helperText('Upload a new JPG, PNG, or WebP image. Existing public images remain visible above.')
                             ->required()
-                            ->maxLength(255),
+                            ->columnSpanFull(),
                         TextInput::make('cta_url')
                             ->label('CTA URL')
                             ->required()
-                            ->maxLength(255),
-                        Toggle::make('is_visible')
-                            ->label('Visible')
-                            ->default(true),
+                            ->maxLength(255)
+                            ->columnSpanFull(),
                     ])
-                    ->columns(2),
+                    ->columns(12)
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -148,5 +164,14 @@ class HomeHeroResource extends Resource
                 ->required()
                 ->maxLength(80),
         ];
+    }
+
+    private static function imagePreview(?string $path, string $fallback): HtmlString
+    {
+        $url = PublicImage::url($path, $fallback);
+
+        return new HtmlString(
+            '<img src="'.e($url).'" alt="" style="max-width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px;">',
+        );
     }
 }

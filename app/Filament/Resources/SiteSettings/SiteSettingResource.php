@@ -4,8 +4,11 @@ namespace App\Filament\Resources\SiteSettings;
 
 use App\Filament\Resources\SiteSettings\Pages\ManageSiteSettings;
 use App\Models\SiteSetting;
+use App\Support\PublicImage;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
@@ -17,6 +20,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
 
 class SiteSettingResource extends Resource
 {
@@ -58,10 +62,22 @@ class SiteSettingResource extends Resource
                     ->columns(2),
                 Section::make('Social sharing')
                     ->schema([
-                        TextInput::make('og_image')
-                            ->label('Open Graph image path')
-                            ->helperText('Example: images/home/hero.png')
-                            ->maxLength(255),
+                        Placeholder::make('current_og_image')
+                            ->label('Current Open Graph image')
+                            ->content(fn (?SiteSetting $record): HtmlString => static::imagePreview($record?->og_image, 'images/home/hero.png')),
+                        FileUpload::make('og_image')
+                            ->label('Open Graph image')
+                            ->disk('public')
+                            ->directory('seo')
+                            ->visibility('public')
+                            ->image()
+                            ->imagePreviewHeight('220')
+                            ->previewable()
+                            ->openable()
+                            ->downloadable()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->maxSize(4096)
+                            ->helperText('Used by link previews and social sharing. Upload JPG, PNG, or WebP.'),
                     ]),
             ]);
     }
@@ -131,5 +147,14 @@ class SiteSettingResource extends Resource
                 ->maxLength(180)
                 ->rows(3),
         ];
+    }
+
+    private static function imagePreview(?string $path, string $fallback): HtmlString
+    {
+        $url = PublicImage::url($path, $fallback);
+
+        return new HtmlString(
+            '<img src="'.e($url).'" alt="" style="max-width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px;">',
+        );
     }
 }

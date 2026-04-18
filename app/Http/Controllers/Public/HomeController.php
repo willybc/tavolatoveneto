@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\HomeHero;
 use App\Models\SiteSetting;
+use App\Support\PublicImage;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -32,7 +33,7 @@ class HomeController extends Controller
             'canonical' => $alternateUrls[$locale],
             'alternates' => $alternateUrls,
             'xDefault' => $alternateUrls[$defaultLocale],
-            'ogImage' => asset($siteSettings?->og_image ?: 'images/home/hero.png'),
+            'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
             'siteSettings' => $siteSettings,
             'homeHero' => $homeHero,
         ]);
