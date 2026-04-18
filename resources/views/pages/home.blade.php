@@ -12,7 +12,7 @@
     <x-site.collections :collection="$homeCollection" :items="$homeCollectionItems" />
     <x-site.finish />
     <x-site.materials :material="$homeMaterial" :items="$homeMaterialItems" />
-    <x-site.applications />
+    <x-site.applications :application="$homeApplication" :items="$homeApplicationItems" />
     <x-site.for-who />
     <x-site.images />
     <x-site.trade-access />

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\HomeApplication;
+use App\Models\HomeApplicationItem;
 use App\Models\HomeCollection;
 use App\Models\HomeCollectionItem;
 use App\Models\HomeHero;
@@ -32,6 +34,11 @@ class HomeController extends Controller
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
+        $homeApplication = HomeApplication::query()->first();
+        $homeApplicationItems = HomeApplicationItem::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->get();
 
         $alternateUrls = collect(config('app.supported_locales'))
             ->mapWithKeys(fn (string $supportedLocale): array => [
@@ -54,6 +61,8 @@ class HomeController extends Controller
             'homeCollectionItems' => $homeCollectionItems,
             'homeMaterial' => $homeMaterial,
             'homeMaterialItems' => $homeMaterialItems,
+            'homeApplication' => $homeApplication,
+            'homeApplicationItems' => $homeApplicationItems,
         ]);
     }
 }
