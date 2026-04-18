@@ -7,6 +7,7 @@ use App\Models\HomeApplication;
 use App\Models\HomeApplicationItem;
 use App\Models\HomeCollection;
 use App\Models\HomeCollectionItem;
+use App\Models\HomeGalleryItem;
 use App\Models\HomeHero;
 use App\Models\HomeMaterial;
 use App\Models\HomeMaterialItem;
@@ -39,6 +40,10 @@ class HomeController extends Controller
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
+        $homeGalleryItems = HomeGalleryItem::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->get();
 
         $alternateUrls = collect(config('app.supported_locales'))
             ->mapWithKeys(fn (string $supportedLocale): array => [
@@ -63,6 +68,7 @@ class HomeController extends Controller
             'homeMaterialItems' => $homeMaterialItems,
             'homeApplication' => $homeApplication,
             'homeApplicationItems' => $homeApplicationItems,
+            'homeGalleryItems' => $homeGalleryItems,
         ]);
     }
 }
