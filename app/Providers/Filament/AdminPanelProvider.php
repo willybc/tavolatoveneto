@@ -39,6 +39,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Collections')->collapsed(),
                 NavigationGroup::make('Materials')->collapsed(),
                 NavigationGroup::make('Applications')->collapsed(),
+                NavigationGroup::make('Phrases')->collapsed(),
                 NavigationGroup::make('For Who')->collapsed(),
                 NavigationGroup::make('Gallery')->collapsed(),
                 NavigationGroup::make('Trade Access')->collapsed(),

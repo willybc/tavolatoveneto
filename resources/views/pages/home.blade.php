@@ -9,7 +9,7 @@
     :home-footer-links="$homeFooterLinks"
 >
     <x-site.hero :hero="$homeHero" />
-    <x-site.phrase />
+    <x-site.phrase :phrase="$homePhrases->get('intro')" />
     <x-site.collections :collection="$homeCollection" :items="$homeCollectionItems" />
     <x-site.finish />
     <x-site.materials :material="$homeMaterial" :items="$homeMaterialItems" />
@@ -17,5 +17,5 @@
     <x-site.for-who :section="$homeForWho" :items="$homeForWhoItems" />
     <x-site.images :items="$homeGalleryItems" />
     <x-site.trade-access :trade-access="$homeTradeAccess" />
-    <x-site.phrase-two />
+    <x-site.phrase-two :phrase="$homePhrases->get('closing')" />
 </x-layouts.site>

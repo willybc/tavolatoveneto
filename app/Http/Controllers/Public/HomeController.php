@@ -14,6 +14,7 @@ use App\Models\HomeGalleryItem;
 use App\Models\HomeHero;
 use App\Models\HomeMaterial;
 use App\Models\HomeMaterialItem;
+use App\Models\HomePhrase;
 use App\Models\HomeTradeAccess;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
@@ -44,6 +45,11 @@ class HomeController extends Controller
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
+        $homePhrases = HomePhrase::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->keyBy('placement');
         $homeForWho = HomeForWho::query()->first();
         $homeForWhoItems = HomeForWhoItem::query()
             ->where('is_visible', true)
@@ -84,6 +90,7 @@ class HomeController extends Controller
             'homeMaterialItems' => $homeMaterialItems,
             'homeApplication' => $homeApplication,
             'homeApplicationItems' => $homeApplicationItems,
+            'homePhrases' => $homePhrases,
             'homeForWho' => $homeForWho,
             'homeForWhoItems' => $homeForWhoItems,
             'homeGalleryItems' => $homeGalleryItems,
