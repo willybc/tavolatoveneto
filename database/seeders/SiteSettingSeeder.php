@@ -9,7 +9,7 @@ class SiteSettingSeeder extends Seeder
 {
     public function run(): void
     {
-        SiteSetting::query()->firstOrCreate([], [
+        $settings = SiteSetting::query()->firstOrCreate([], [
             'seo_title' => [
                 'en' => 'Tavolato Veneto',
                 'it' => 'Tavolato Veneto',
@@ -22,7 +22,22 @@ class SiteSettingSeeder extends Seeder
             ],
             'contact_phone' => '+1 239-961-0985',
             'contact_email' => 'hello@tavolatoveneto.com',
+            'copyright' => [
+                'en' => '© 2026 Tavolato Veneto',
+                'it' => '© 2026 Tavolato Veneto',
+                'ru' => '© 2026 Tavolato Veneto',
+            ],
             'og_image' => 'images/home/hero.png',
         ]);
+
+        if (! $settings->copyright) {
+            $settings->update([
+                'copyright' => [
+                    'en' => '© 2026 Tavolato Veneto',
+                    'it' => '© 2026 Tavolato Veneto',
+                    'ru' => '© 2026 Tavolato Veneto',
+                ],
+            ]);
+        }
     }
 }

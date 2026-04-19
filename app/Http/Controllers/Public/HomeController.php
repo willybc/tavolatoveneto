@@ -7,6 +7,7 @@ use App\Models\HomeApplication;
 use App\Models\HomeApplicationItem;
 use App\Models\HomeCollection;
 use App\Models\HomeCollectionItem;
+use App\Models\HomeFooterLink;
 use App\Models\HomeForWho;
 use App\Models\HomeForWhoItem;
 use App\Models\HomeGalleryItem;
@@ -53,6 +54,12 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->get();
         $homeTradeAccess = HomeTradeAccess::query()->first();
+        $homeFooterLinks = HomeFooterLink::query()
+            ->where('is_visible', true)
+            ->orderBy('section')
+            ->orderBy('sort_order')
+            ->get()
+            ->groupBy('section');
 
         $alternateUrls = collect(config('app.supported_locales'))
             ->mapWithKeys(fn (string $supportedLocale): array => [
@@ -81,6 +88,7 @@ class HomeController extends Controller
             'homeForWhoItems' => $homeForWhoItems,
             'homeGalleryItems' => $homeGalleryItems,
             'homeTradeAccess' => $homeTradeAccess,
+            'homeFooterLinks' => $homeFooterLinks,
         ]);
     }
 }

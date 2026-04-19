@@ -60,6 +60,18 @@ class SiteSettingResource extends Resource
                             ->label('Email')
                             ->email()
                             ->maxLength(255),
+                        TextInput::make('copyright.en')
+                            ->label('Copyright EN')
+                            ->required()
+                            ->maxLength(120),
+                        TextInput::make('copyright.it')
+                            ->label('Copyright IT')
+                            ->required()
+                            ->maxLength(120),
+                        TextInput::make('copyright.ru')
+                            ->label('Copyright RU')
+                            ->required()
+                            ->maxLength(120),
                     ])
                     ->columns(2),
                 Section::make('Social sharing')

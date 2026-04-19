@@ -1,11 +1,33 @@
 @props([
     'siteSettings' => null,
+    'homeFooterLinks' => collect(),
+    'locale' => 'en',
 ])
 
 @php
     $contactPhone = $siteSettings?->contact_phone ?: __('site.footer.contact.phone');
     $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
     $contactPhoneHref = preg_replace('/[^+0-9]/', '', $contactPhone);
+    $copyright = data_get($siteSettings?->copyright, $locale) ?: __('site.footer.copyright');
+
+    $fallbackLinks = fn (string $section, string $url = '#'): \Illuminate\Support\Collection => collect(__('site.footer.'.$section.'.items'))
+        ->map(fn (string $label): array => [
+            'label' => [$locale => $label],
+            'url' => $url,
+        ]);
+
+    $collectionsLinks = $homeFooterLinks->get('collections', collect())->isNotEmpty()
+        ? $homeFooterLinks->get('collections')
+        : $fallbackLinks('collections', '#collections');
+    $applicationsLinks = $homeFooterLinks->get('applications', collect())->isNotEmpty()
+        ? $homeFooterLinks->get('applications')
+        : $fallbackLinks('applications', '#applications');
+    $tradeLinks = $homeFooterLinks->get('trade', collect())->isNotEmpty()
+        ? $homeFooterLinks->get('trade')
+        : $fallbackLinks('trade', '#trade');
+    $legalLinks = $homeFooterLinks->get('legal', collect())->isNotEmpty()
+        ? $homeFooterLinks->get('legal')
+        : $fallbackLinks('legal');
 @endphp
 
 <footer id="contact" class="bg-surface-dark px-6 py-20 text-surface-tertiary sm:px-10 lg:px-12 lg:py-[100px]">
@@ -17,9 +39,9 @@
                 </p>
 
                 <nav class="flex max-w-[620px] flex-wrap items-center gap-x-3 gap-y-3 font-alt text-[28px] font-normal leading-[1.2] tracking-normal" aria-label="{{ __('site.footer.collections.heading') }}">
-                    @foreach (__('site.footer.collections.items') as $item)
-                        <a href="#collections" class="{{ $loop->iteration === 2 ? 'relative pb-3' : '' }}">
-                            <span class="relative z-10">{{ $item }}</span>
+                    @foreach ($collectionsLinks as $link)
+                        <a href="{{ data_get($link, 'url') }}" class="{{ $loop->iteration === 2 ? 'relative pb-3' : '' }}">
+                            <span class="relative z-10">{{ data_get($link, "label.{$locale}") }}</span>
                             @if ($loop->iteration === 2)
                                 <span class="absolute bottom-0 left-0 h-3 w-full bg-accent-soft/40" aria-hidden="true"></span>
                             @endif
@@ -33,8 +55,8 @@
             </div>
 
             <nav class="flex flex-wrap gap-x-6 gap-y-3 font-alt text-[12px] font-medium uppercase leading-[1.4] tracking-[0.15em]" aria-label="{{ __('site.footer.legal.heading') }}">
-                @foreach (__('site.footer.legal.items') as $item)
-                    <a href="#">{{ $item }}</a>
+                @foreach ($legalLinks as $link)
+                    <a href="{{ data_get($link, 'url') }}">{{ data_get($link, "label.{$locale}") }}</a>
                 @endforeach
             </nav>
         </div>
@@ -58,8 +80,8 @@
                     </p>
 
                     <nav class="flex flex-col gap-5 font-alt text-[14px] font-normal leading-[1.4]" aria-label="{{ __('site.footer.applications.heading') }}">
-                        @foreach (__('site.footer.applications.items') as $item)
-                            <a href="#applications">{{ $item }}</a>
+                        @foreach ($applicationsLinks as $link)
+                            <a href="{{ data_get($link, 'url') }}">{{ data_get($link, "label.{$locale}") }}</a>
                         @endforeach
                     </nav>
                 </div>
@@ -70,8 +92,8 @@
                     </p>
 
                     <nav class="flex flex-col gap-5 font-alt text-[14px] font-normal leading-[1.4]" aria-label="{{ __('site.footer.trade.heading') }}">
-                        @foreach (__('site.footer.trade.items') as $item)
-                            <a href="#trade">{{ $item }}</a>
+                        @foreach ($tradeLinks as $link)
+                            <a href="{{ data_get($link, 'url') }}">{{ data_get($link, "label.{$locale}") }}</a>
                         @endforeach
                     </nav>
                 </div>
@@ -79,7 +101,7 @@
 
             <div class="flex items-end justify-between gap-6">
                 <p class="font-alt text-[12px] font-medium uppercase leading-[1.4] tracking-[0.15em]">
-                    {{ __('site.footer.copyright') }}
+                    {{ $copyright }}
                 </p>
 
                 <a href="#" class="flex size-8 items-center justify-center text-[24px] leading-none text-accent-soft" aria-label="{{ __('site.footer.back_to_top') }}">

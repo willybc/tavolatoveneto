@@ -6,6 +6,7 @@
     'xDefault' => null,
     'ogImage' => null,
     'siteSettings' => null,
+    'homeFooterLinks' => null,
 ])
 
 <!DOCTYPE html>
@@ -67,6 +68,6 @@
             {{ $slot }}
         </main>
 
-        <x-site.footer :site-settings="$siteSettings" />
+        <x-site.footer :site-settings="$siteSettings" :home-footer-links="$homeFooterLinks ?? collect()" :locale="app()->getLocale()" />
     </body>
 </html>

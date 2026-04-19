@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['seo_title', 'seo_description', 'contact_phone', 'contact_email', 'og_image'])]
+#[Fillable(['seo_title', 'seo_description', 'contact_phone', 'contact_email', 'copyright', 'og_image'])]
 class SiteSetting extends Model
 {
     protected function casts(): array
@@ -13,6 +13,7 @@ class SiteSetting extends Model
         return [
             'seo_title' => 'array',
             'seo_description' => 'array',
+            'copyright' => 'array',
         ];
     }
 }

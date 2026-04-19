@@ -42,6 +42,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('For Who')->collapsed(),
                 NavigationGroup::make('Gallery')->collapsed(),
                 NavigationGroup::make('Trade Access')->collapsed(),
+                NavigationGroup::make('Footer')->collapsed(),
                 NavigationGroup::make('Settings')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
