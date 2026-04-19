@@ -30,6 +30,8 @@ class SiteSettingResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Settings';
 
+    protected static ?int $navigationSort = 10;
+
     protected static ?string $navigationLabel = 'Site Settings';
 
     protected static ?string $modelLabel = 'Site Settings';

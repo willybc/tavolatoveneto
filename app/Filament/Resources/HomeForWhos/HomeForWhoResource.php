@@ -22,13 +22,15 @@ class HomeForWhoResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'For Who';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
 
-    protected static ?string $navigationLabel = 'For Who Section';
+    protected static ?int $navigationSort = 100;
 
-    protected static ?string $modelLabel = 'For Who Section';
+    protected static ?string $navigationLabel = 'For Who';
 
-    protected static ?string $pluralModelLabel = 'For Who Section';
+    protected static ?string $modelLabel = 'For Who';
+
+    protected static ?string $pluralModelLabel = 'For Who';
 
     public static function form(Schema $schema): Schema
     {

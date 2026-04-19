@@ -23,13 +23,15 @@ class HomeMaterialResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Materials';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
 
-    protected static ?string $navigationLabel = 'Materials Section';
+    protected static ?int $navigationSort = 60;
 
-    protected static ?string $modelLabel = 'Materials Section';
+    protected static ?string $navigationLabel = 'Materials';
 
-    protected static ?string $pluralModelLabel = 'Materials Section';
+    protected static ?string $modelLabel = 'Materials';
+
+    protected static ?string $pluralModelLabel = 'Materials';
 
     public static function form(Schema $schema): Schema
     {

@@ -29,13 +29,15 @@ class HomeHeroResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Hero';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
 
-    protected static ?string $navigationLabel = 'Home Hero';
+    protected static ?int $navigationSort = 10;
 
-    protected static ?string $modelLabel = 'Home Hero';
+    protected static ?string $navigationLabel = 'Hero';
 
-    protected static ?string $pluralModelLabel = 'Home Hero';
+    protected static ?string $modelLabel = 'Hero';
+
+    protected static ?string $pluralModelLabel = 'Hero';
 
     public static function form(Schema $schema): Schema
     {

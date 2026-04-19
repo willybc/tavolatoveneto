@@ -29,9 +29,11 @@ class HomeApplicationItemResource extends Resource
 {
     protected static ?string $model = HomeApplicationItem::class;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Applications';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
+
+    protected static ?int $navigationSort = 90;
 
     protected static ?string $navigationLabel = 'Application Items';
 

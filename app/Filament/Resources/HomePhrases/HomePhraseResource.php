@@ -26,7 +26,9 @@ class HomePhraseResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Phrases';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
+
+    protected static ?int $navigationSort = 20;
 
     protected static ?string $navigationLabel = 'Phrase Sections';
 

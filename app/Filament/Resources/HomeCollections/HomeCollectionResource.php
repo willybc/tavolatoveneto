@@ -23,13 +23,15 @@ class HomeCollectionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Collections';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
 
-    protected static ?string $navigationLabel = 'Collections Section';
+    protected static ?int $navigationSort = 30;
 
-    protected static ?string $modelLabel = 'Collections Section';
+    protected static ?string $navigationLabel = 'Collections';
 
-    protected static ?string $pluralModelLabel = 'Collections Section';
+    protected static ?string $modelLabel = 'Collections';
+
+    protected static ?string $pluralModelLabel = 'Collections';
 
     public static function form(Schema $schema): Schema
     {

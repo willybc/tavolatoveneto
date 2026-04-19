@@ -24,13 +24,15 @@ class HomeFinishResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Finish';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
 
-    protected static ?string $navigationLabel = 'Finish Section';
+    protected static ?int $navigationSort = 50;
 
-    protected static ?string $modelLabel = 'Finish Section';
+    protected static ?string $navigationLabel = 'Finish';
 
-    protected static ?string $pluralModelLabel = 'Finish Section';
+    protected static ?string $modelLabel = 'Finish';
+
+    protected static ?string $pluralModelLabel = 'Finish';
 
     public static function form(Schema $schema): Schema
     {

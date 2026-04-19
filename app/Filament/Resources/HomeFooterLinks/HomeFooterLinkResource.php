@@ -26,7 +26,9 @@ class HomeFooterLinkResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLink;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Footer';
+    protected static string|\UnitEnum|null $navigationGroup = 'Navigation';
+
+    protected static ?int $navigationSort = 20;
 
     protected static ?string $navigationLabel = 'Footer Links';
 

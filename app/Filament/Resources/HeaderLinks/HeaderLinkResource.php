@@ -26,7 +26,9 @@ class HeaderLinkResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLink;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Header';
+    protected static string|\UnitEnum|null $navigationGroup = 'Navigation';
+
+    protected static ?int $navigationSort = 10;
 
     protected static ?string $navigationLabel = 'Header Links';
 

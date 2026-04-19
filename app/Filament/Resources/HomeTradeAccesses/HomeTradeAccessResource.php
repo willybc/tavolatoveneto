@@ -25,13 +25,15 @@ class HomeTradeAccessResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Trade Access';
+    protected static string|\UnitEnum|null $navigationGroup = 'Home Page';
 
-    protected static ?string $navigationLabel = 'Trade Access Section';
+    protected static ?int $navigationSort = 130;
 
-    protected static ?string $modelLabel = 'Trade Access Section';
+    protected static ?string $navigationLabel = 'Trade Access';
 
-    protected static ?string $pluralModelLabel = 'Trade Access Section';
+    protected static ?string $modelLabel = 'Trade Access';
+
+    protected static ?string $pluralModelLabel = 'Trade Access';
 
     public static function form(Schema $schema): Schema
     {

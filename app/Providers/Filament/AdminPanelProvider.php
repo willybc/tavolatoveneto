@@ -35,17 +35,8 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::Amber,
             ])
             ->navigationGroups([
-                NavigationGroup::make('Header')->collapsed(),
-                NavigationGroup::make('Hero')->collapsed(),
-                NavigationGroup::make('Collections')->collapsed(),
-                NavigationGroup::make('Finish')->collapsed(),
-                NavigationGroup::make('Materials')->collapsed(),
-                NavigationGroup::make('Applications')->collapsed(),
-                NavigationGroup::make('Phrases')->collapsed(),
-                NavigationGroup::make('For Who')->collapsed(),
-                NavigationGroup::make('Gallery')->collapsed(),
-                NavigationGroup::make('Trade Access')->collapsed(),
-                NavigationGroup::make('Footer')->collapsed(),
+                NavigationGroup::make('Home Page')->collapsed(),
+                NavigationGroup::make('Navigation')->collapsed(),
                 NavigationGroup::make('Settings')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
