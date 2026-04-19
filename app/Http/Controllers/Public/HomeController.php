@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\HeaderLink;
 use App\Models\HomeApplication;
 use App\Models\HomeApplicationItem;
 use App\Models\HomeCollection;
@@ -28,6 +29,12 @@ class HomeController extends Controller
         $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
+        $headerLinks = HeaderLink::query()
+            ->where('is_visible', true)
+            ->orderBy('position')
+            ->orderBy('sort_order')
+            ->get()
+            ->groupBy('position');
         $homeHero = HomeHero::query()
             ->where('is_visible', true)
             ->first();
@@ -85,6 +92,7 @@ class HomeController extends Controller
             'xDefault' => $alternateUrls[$defaultLocale],
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
             'siteSettings' => $siteSettings,
+            'headerLinks' => $headerLinks,
             'homeHero' => $homeHero,
             'homeCollection' => $homeCollection,
             'homeCollectionItems' => $homeCollectionItems,

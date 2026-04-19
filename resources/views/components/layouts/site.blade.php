@@ -6,6 +6,7 @@
     'xDefault' => null,
     'ogImage' => null,
     'siteSettings' => null,
+    'headerLinks' => null,
     'homeFooterLinks' => null,
 ])
 
@@ -62,7 +63,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-surface-dark text-text-primary antialiased">
-        <x-site.header />
+        <x-site.header :site-settings="$siteSettings" :header-links="$headerLinks ?? collect()" />
 
         <main>
             {{ $slot }}

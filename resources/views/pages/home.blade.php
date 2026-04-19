@@ -6,6 +6,7 @@
     :x-default="$xDefault"
     :og-image="$ogImage"
     :site-settings="$siteSettings"
+    :header-links="$headerLinks"
     :home-footer-links="$homeFooterLinks"
 >
     <x-site.hero :hero="$homeHero" />

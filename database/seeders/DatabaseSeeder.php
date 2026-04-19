@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(AdminUserSeeder::class);
         $this->call(SiteSettingSeeder::class);
+        $this->call(HeaderLinkSeeder::class);
         $this->call(HomeHeroSeeder::class);
         $this->call(HomeCollectionSeeder::class);
         $this->call(HomeCollectionItemSeeder::class);

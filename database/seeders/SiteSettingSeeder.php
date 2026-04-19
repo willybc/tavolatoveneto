@@ -28,6 +28,7 @@ class SiteSettingSeeder extends Seeder
                 'ru' => '© 2026 Tavolato Veneto',
             ],
             'og_image' => 'images/home/hero.png',
+            'logo_path' => 'images/logo.svg',
         ]);
 
         if (! $settings->copyright) {
@@ -38,6 +39,10 @@ class SiteSettingSeeder extends Seeder
                     'ru' => '© 2026 Tavolato Veneto',
                 ],
             ]);
+        }
+
+        if (! $settings->logo_path) {
+            $settings->update(['logo_path' => 'images/logo.svg']);
         }
     }
 }

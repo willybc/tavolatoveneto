@@ -35,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::Amber,
             ])
             ->navigationGroups([
+                NavigationGroup::make('Header')->collapsed(),
                 NavigationGroup::make('Hero')->collapsed(),
                 NavigationGroup::make('Collections')->collapsed(),
                 NavigationGroup::make('Finish')->collapsed(),

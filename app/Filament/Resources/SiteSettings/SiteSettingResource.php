@@ -93,6 +93,25 @@ class SiteSettingResource extends Resource
                             ->maxSize(4096)
                             ->helperText('Used by link previews and social sharing. Upload JPG, PNG, or WebP.'),
                     ]),
+                Section::make('Brand')
+                    ->schema([
+                        Placeholder::make('current_logo')
+                            ->label('Current logo')
+                            ->content(fn (?SiteSetting $record): HtmlString => static::imagePreview($record?->logo_path, 'images/logo.svg')),
+                        FileUpload::make('logo_path')
+                            ->label('Logo')
+                            ->disk('public')
+                            ->directory('brand')
+                            ->visibility('public')
+                            ->image()
+                            ->imagePreviewHeight('140')
+                            ->previewable()
+                            ->openable()
+                            ->downloadable()
+                            ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/webp'])
+                            ->maxSize(2048)
+                            ->helperText('Used in the site header. Upload SVG, PNG, or WebP.'),
+                    ]),
             ]);
     }
 
