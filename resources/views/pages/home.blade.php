@@ -11,7 +11,7 @@
     <x-site.hero :hero="$homeHero" />
     <x-site.phrase :phrase="$homePhrases->get('intro')" />
     <x-site.collections :collection="$homeCollection" :items="$homeCollectionItems" />
-    <x-site.finish />
+    <x-site.finish :finish="$homeFinish" />
     <x-site.materials :material="$homeMaterial" :items="$homeMaterialItems" />
     <x-site.applications :application="$homeApplication" :items="$homeApplicationItems" />
     <x-site.for-who :section="$homeForWho" :items="$homeForWhoItems" />

@@ -37,6 +37,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Hero')->collapsed(),
                 NavigationGroup::make('Collections')->collapsed(),
+                NavigationGroup::make('Finish')->collapsed(),
                 NavigationGroup::make('Materials')->collapsed(),
                 NavigationGroup::make('Applications')->collapsed(),
                 NavigationGroup::make('Phrases')->collapsed(),

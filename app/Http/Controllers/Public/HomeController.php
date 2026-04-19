@@ -7,6 +7,7 @@ use App\Models\HomeApplication;
 use App\Models\HomeApplicationItem;
 use App\Models\HomeCollection;
 use App\Models\HomeCollectionItem;
+use App\Models\HomeFinish;
 use App\Models\HomeFooterLink;
 use App\Models\HomeForWho;
 use App\Models\HomeForWhoItem;
@@ -35,6 +36,7 @@ class HomeController extends Controller
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
+        $homeFinish = HomeFinish::query()->first();
         $homeMaterial = HomeMaterial::query()->first();
         $homeMaterialItems = HomeMaterialItem::query()
             ->where('is_visible', true)
@@ -86,6 +88,7 @@ class HomeController extends Controller
             'homeHero' => $homeHero,
             'homeCollection' => $homeCollection,
             'homeCollectionItems' => $homeCollectionItems,
+            'homeFinish' => $homeFinish,
             'homeMaterial' => $homeMaterial,
             'homeMaterialItems' => $homeMaterialItems,
             'homeApplication' => $homeApplication,
