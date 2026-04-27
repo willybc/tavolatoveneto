@@ -39,5 +39,16 @@ class DatabaseSeeder extends Seeder
         $this->call(AboutProcessItemSeeder::class);
         $this->call(AboutCertificationSeeder::class);
         $this->call(AboutCertificationItemSeeder::class);
+        $this->call(TradeHeroSeeder::class);
+        $this->call(TradeStorySeeder::class);
+        $this->call(TradeStoryParagraphSeeder::class);
+        $this->call(TradeSystemSeeder::class);
+        $this->call(TradeSystemItemSeeder::class);
+        $this->call(TradeAccessSeeder::class);
+        $this->call(TradeOfferItemSeeder::class);
+        $this->call(TradeHowItWorksSeeder::class);
+        $this->call(TradeHowItWorksItemSeeder::class);
+        $this->call(TradeClosingSeeder::class);
+        $this->call(TradeClosingLinkSeeder::class);
     }
 }

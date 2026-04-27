@@ -12,13 +12,19 @@ class TradeHeroSeeder extends Seeder
         TradeHero::query()->firstOrCreate(
             ['id' => 1],
             [
-                'headline_line_one' => ['en' => 'The', 'it' => 'The', 'ru' => 'The'],
-                'headline_line_two' => ['en' => 'Architecture', 'it' => 'Architecture', 'ru' => 'Architecture'],
-                'headline_line_three' => ['en' => 'of Wood.', 'it' => 'of Wood.', 'ru' => 'of Wood.'],
+                'eyebrow' => [
+                    'en' => 'A Partner in Specification',
+                    'it' => 'Un partner nella specifica',
+                    'ru' => 'Партнер в спецификации',
+                ],
+                'headline_line_one' => ['en' => 'A material', 'it' => 'Una partnership', 'ru' => 'Материальное'],
+                'headline_line_two' => ['en' => 'partnership for', 'it' => 'sui materiali per', 'ru' => 'партнерство для'],
+                'headline_line_three' => ['en' => 'refined residential', 'it' => 'interni residenziali', 'ru' => 'изысканных жилых'],
+                'headline_line_four' => ['en' => 'interiors.', 'it' => 'raffinati.', 'ru' => 'интерьеров.'],
                 'body' => [
-                    'en' => 'Wood surfaces specified for refined residential interiors. Crafted in Italy.',
-                    'it' => 'Superfici in legno progettate per interni residenziali raffinati. Realizzate in Italia.',
-                    'ru' => 'Деревянные поверхности для изысканных жилых интерьеров. Сделано в Италии.',
+                    'en' => 'Tavolato Veneto works directly with designers, architects, and builders as a material partner for high-end interiors.',
+                    'it' => 'Tavolato Veneto collabora direttamente con designer, architetti e costruttori come partner di materiale per interni di alto livello.',
+                    'ru' => 'Tavolato Veneto работает напрямую с дизайнерами, архитекторами и застройщиками как партнер по материалам для премиальных интерьеров.',
                 ],
                 'image_path' => 'images/trade/hero.png',
                 'is_visible' => true,

@@ -12,11 +12,11 @@ class TradeStorySeeder extends Seeder
         TradeStory::query()->firstOrCreate(
             ['id' => 1],
             [
-                'eyebrow' => ['en' => 'Our story', 'it' => 'La nostra storia', 'ru' => 'Наша история'],
-                'headline_line_one' => ['en' => 'A material', 'it' => 'Un materiale', 'ru' => 'Материал,'],
-                'headline_line_two' => ['en' => 'that performs', 'it' => 'che rende', 'ru' => 'который стареет'],
-                'headline_line_three' => ['en' => 'as beautifully', 'it' => 'splendidamente', 'ru' => 'так же красиво,'],
-                'headline_line_four' => ['en' => 'as it ages.', 'it' => 'nel tempo.', 'ru' => 'как и выглядит.'],
+                'eyebrow' => ['en' => 'Trade story', 'it' => 'Trade story', 'ru' => 'Trade story'],
+                'headline_line_one' => ['en' => 'A specification-', 'it' => 'Un partner', 'ru' => 'Партнер'],
+                'headline_line_two' => ['en' => 'level material', 'it' => 'di livello', 'ru' => 'на уровне'],
+                'headline_line_three' => ['en' => 'partner.', 'it' => 'progettuale.', 'ru' => 'спецификации.'],
+                'headline_line_four' => ['en' => '', 'it' => '', 'ru' => ''],
                 'is_visible' => true,
             ],
         );

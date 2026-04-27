@@ -2,16 +2,37 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\TradeClosingLink;
 use Illuminate\Database\Seeder;
 
 class TradeClosingLinkSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $links = [
+            10 => [
+                'label' => [
+                    'en' => 'Request trade access →',
+                    'it' => 'Richiedi accesso trade →',
+                    'ru' => 'Запросить trade access →',
+                ],
+                'url' => '#contact',
+            ],
+            20 => [
+                'label' => [
+                    'en' => 'Request samples →',
+                    'it' => 'Richiedi campioni →',
+                    'ru' => 'Запросить образцы →',
+                ],
+                'url' => '#contact',
+            ],
+        ];
+
+        foreach ($links as $sortOrder => $link) {
+            TradeClosingLink::query()->firstOrCreate(
+                ['sort_order' => $sortOrder],
+                [...$link, 'is_visible' => true],
+            );
+        }
     }
 }

@@ -14,9 +14,9 @@ class TradeSystemItemSeeder extends Seeder
                 'display_number' => '01',
                 'title' => ['en' => "Material\nPerformance", 'it' => "Prestazioni\ndel materiale", 'ru' => "Стабильность\nматериала"],
                 'body' => [
-                    'en' => "Naturally dried wood designed to stabilize over time.\nThe finish integrates within the wood fiber - not applied as a surface layer.",
-                    'it' => "Legno essiccato naturalmente e progettato per stabilizzarsi nel tempo.\nLa finitura si integra nella fibra del legno, non viene applicata come strato superficiale.",
-                    'ru' => "Древесина естественной сушки, созданная для стабилизации со временем.\nПокрытие интегрируется в волокно древесины, а не наносится как поверхностный слой.",
+                    'en' => "Naturally dried wood designed to stabilize over time.\nThe finish becomes part of the material itself-not a layer applied to its surface.",
+                    'it' => "Legno essiccato naturalmente e progettato per stabilizzarsi nel tempo.\nLa finitura diventa parte del materiale stesso, non uno strato applicato in superficie.",
+                    'ru' => "Древесина с естественной сушкой, рассчитанная на стабилизацию со временем.\nФиниш становится частью самого материала, а не слоем, нанесенным на поверхность.",
                 ],
                 'bullets' => [
                     'en' => ['Consistent appearance over time', 'Greater resistance to staining and daily use', 'Suitable for demanding residential and coastal environments'],
