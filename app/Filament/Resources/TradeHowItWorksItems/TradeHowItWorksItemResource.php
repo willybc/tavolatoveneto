@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Filament\Resources\TradeHowItWorksItems;
+
+use App\Filament\Resources\TradeHowItWorksItems\Pages\ManageTradeHowItWorksItems;
+use App\Models\TradeHowItWorksItem;
+use BackedEnum;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+
+class TradeHowItWorksItemResource extends Resource
+{
+    protected static ?string $model = TradeHowItWorksItem::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Trade';
+
+    protected static ?int $navigationSort = 90;
+
+    protected static ?string $navigationLabel = 'How It Works Items';
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Tabs::make('Content')
+                    ->tabs([
+                        Tab::make('English')->schema(static::localizedFields('en')),
+                        Tab::make('Italian')->schema(static::localizedFields('it')),
+                        Tab::make('Russian')->schema(static::localizedFields('ru')),
+                    ])
+                    ->columnSpanFull(),
+                Section::make('Settings')
+                    ->schema([
+                        TextInput::make('display_number')->label('Display number')->required()->maxLength(10),
+                        TextInput::make('sort_order')->label('Sort order')->numeric()->required(),
+                        Toggle::make('is_visible')->label('Visible')->default(true),
+                    ])
+                    ->columns(3),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('display_number')->label('Number')->sortable(),
+                TextColumn::make('title.en')->label('Title')->searchable(),
+                TextColumn::make('sort_order')->label('Order')->sortable(),
+                IconColumn::make('is_visible')->label('Visible')->boolean(),
+            ])
+            ->filters([])
+            ->recordActions([
+                EditAction::make(),
+                DeleteAction::make(),
+            ])
+            ->toolbarActions([]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ManageTradeHowItWorksItems::route('/'),
+        ];
+    }
+
+    /**
+     * @return array<int, TextInput|Textarea>
+     */
+    private static function localizedFields(string $locale): array
+    {
+        return [
+            TextInput::make("title.{$locale}")->label('Title')->required()->maxLength(120),
+            Textarea::make("body.{$locale}")->label('Body')->required()->rows(5)->maxLength(280),
+        ];
+    }
+}

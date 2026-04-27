@@ -124,6 +124,176 @@ return [
                 ],
             ],
         ],
+        'access' => [
+            'eyebrow' => 'Trade access',
+            'headline_prefix' => 'Pensato per chi ',
+            'headline_emphasis' => 'specifica',
+            'headline_suffix' => '—non per chi acquista.',
+            'paragraphs' => [
+                'L’accesso e strutturato per professionisti del design che lavorano su progetti residenziali di alta gamma.',
+                'Operiamo come partner di materiale all’interno del processo di specifica, supportando l’intento progettuale, riducendo il rischio e garantendo prestazioni nel lungo periodo.',
+            ],
+        ],
+        'offer' => [
+            'eyebrow' => 'Cosa offriamo',
+            'items' => [
+                [
+                    'title' => 'Formati e dimensioni personalizzati',
+                    'body' => 'Prodotti secondo le specifiche esatte del progetto',
+                ],
+                [
+                    'title' => 'Coerenza tonale in ogni elemento',
+                    'body' => 'Continuita di lotto unico tra pavimenti, scale e applicazioni a parete',
+                ],
+                [
+                    'title' => 'Tempistiche produttive da specifica',
+                    'body' => 'Produzione coordinata in 10-12 settimane',
+                ],
+                [
+                    'title' => 'Supporto tecnico di specifica',
+                    'body' => 'Documentazione completa per ogni progetto',
+                ],
+                [
+                    'title' => 'Campioni materici architettonici',
+                    'body' => 'Disponibili su richiesta',
+                ],
+            ],
+        ],
+    ],
+    'trade' => [
+        'meta' => [
+            'title' => 'Trade | Tavolato Veneto',
+            'description' => 'Una partnership sui materiali per interni residenziali raffinati.',
+        ],
+        'eyebrow' => 'Un partner nella specifica',
+        'headline_line_one' => 'Una partnership',
+        'headline_line_two' => 'sui materiali per',
+        'headline_line_three' => 'interni residenziali',
+        'headline_line_four' => 'raffinati.',
+        'body' => 'Tavolato Veneto collabora direttamente con designer, architetti e costruttori come partner di materiale per interni di alto livello.',
+        'image_alt' => 'Interno residenziale con zona pranzo e superfici in legno Tavolato Veneto',
+        'story' => [
+            'headline_line_one' => 'Un partner',
+            'headline_line_two' => 'di livello',
+            'headline_line_three' => 'progettuale.',
+            'paragraphs' => [
+                'Tavolato Veneto non e un rivenditore di pavimenti.',
+                'Lavoriamo con designer, architetti e costruttori che richiedono controllo: sul materiale, sulla finitura e sulle prestazioni nel lungo periodo.',
+                'Ogni progetto viene affrontato come un sistema completo, non come una selezione di prodotto. Formati personalizzati e produzione in lotto unico garantiscono coerenza in tutta l’installazione.',
+            ],
+        ],
+        'system' => [
+            'eyebrow' => 'Un sistema completamente integrato',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Prestazioni\ndel materiale",
+                    'body' => "Legno essiccato naturalmente e progettato per stabilizzarsi nel tempo.\nLa finitura diventa parte del materiale stesso, non uno strato applicato in superficie.",
+                    'bullets' => [
+                        'Aspetto coerente nel tempo',
+                        'Maggiore resistenza a macchie e uso quotidiano',
+                        'Adatto ad ambienti residenziali e costieri esigenti',
+                    ],
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Specifica\narchitettonica",
+                    'body' => 'Progettato per garantire precisione in applicazioni complesse.',
+                    'bullets' => [
+                        'Fresatura di precisione per giunti stretti e minima interruzione visiva',
+                        'Continuita tra listoni, motivi, pedate e superfici verticali',
+                        'Formati e dimensioni personalizzati disponibili',
+                    ],
+                ],
+                [
+                    'number' => '03',
+                    'title' => 'Produzione controllata',
+                    'body' => 'Ogni progetto viene prodotto con controllo dall’inizio alla fine.',
+                    'bullets' => [
+                        'Selezione senza alburno per coerenza tonale',
+                        'Colore controllato in ogni lotto',
+                        'Prodotto per progetto in Italia per continuita di finitura e materiale',
+                    ],
+                ],
+            ],
+        ],
+        'access' => [
+            'eyebrow' => 'Trade access',
+            'headline_prefix' => 'Pensato per chi ',
+            'headline_emphasis' => 'specifica',
+            'headline_suffix' => '—non per chi acquista.',
+            'paragraphs' => [
+                'L’accesso e strutturato per professionisti del design che lavorano su progetti residenziali di alta gamma.',
+                'Operiamo come partner di materiale all’interno del processo di specifica, supportando l’intento progettuale, riducendo il rischio e garantendo prestazioni nel lungo periodo.',
+            ],
+        ],
+        'offer' => [
+            'eyebrow' => 'Cosa offriamo',
+            'items' => [
+                [
+                    'title' => 'Formati e dimensioni personalizzati',
+                    'body' => 'Prodotti secondo le specifiche esatte del progetto',
+                ],
+                [
+                    'title' => 'Coerenza tonale in ogni elemento',
+                    'body' => 'Continuita di lotto unico tra pavimenti, scale e applicazioni a parete',
+                ],
+                [
+                    'title' => 'Tempistiche produttive da specifica',
+                    'body' => 'Produzione coordinata in 10-12 settimane',
+                ],
+                [
+                    'title' => 'Supporto tecnico di specifica',
+                    'body' => 'Documentazione completa per ogni progetto',
+                ],
+                [
+                    'title' => 'Campioni materici architettonici',
+                    'body' => 'Disponibili su richiesta',
+                ],
+            ],
+        ],
+        'how_it_works' => [
+            'eyebrow' => 'Come funziona',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Richiesta\ntrade",
+                    'body' => 'Invia la tua richiesta con i dettagli del progetto. Confermiamo l’allineamento e ti colleghiamo a un partner di specifica.',
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Campioni e\nspecifica",
+                    'body' => 'Campioni materiali e documentazione tecnica completa forniti.',
+                ],
+                [
+                    'number' => '03',
+                    'title' => "Coordinamento\ndel progetto",
+                    'body' => 'Formati personalizzati e tutte le applicazioni coordinate come sistema unificato.',
+                ],
+                [
+                    'number' => '04',
+                    'title' => "Produzione e\nconsegna",
+                    'body' => 'Prodotto in Italia, essiccato naturalmente e consegnato pronto per la posa.',
+                ],
+            ],
+        ],
+        'closing' => [
+            'eyebrow' => 'Tavolato Veneto',
+            'headline_line_one' => 'Un pavimento in legno',
+            'headline_line_two' => 'che protegge',
+            'headline_prefix' => 'la tua ',
+            'headline_emphasis' => 'reputazione',
+            'links' => [
+                [
+                    'label' => 'Richiedi accesso trade →',
+                    'url' => '#contact',
+                ],
+                [
+                    'label' => 'Richiedi campioni →',
+                    'url' => '#contact',
+                ],
+            ],
+        ],
     ],
     'home' => [
         'eyebrow' => 'Realizzato in Italia',

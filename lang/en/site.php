@@ -124,6 +124,176 @@ return [
                 ],
             ],
         ],
+        'access' => [
+            'eyebrow' => 'Trade access',
+            'headline_prefix' => 'Built for those who ',
+            'headline_emphasis' => 'specify',
+            'headline_suffix' => '—not shop.',
+            'paragraphs' => [
+                'Access is structured for design professionals working on high-end residential projects.',
+                'We operate as a material partner within the specification process- supporting design intent, reducing risk, and ensuring long-term performance.',
+            ],
+        ],
+        'offer' => [
+            'eyebrow' => 'What we offer',
+            'items' => [
+                [
+                    'title' => 'Custom formats and dimensions',
+                    'body' => 'Produced to exact project specifications',
+                ],
+                [
+                    'title' => 'Controlled tone across every element',
+                    'body' => 'Single-batch consistency across floors, stairs, and wall applications',
+                ],
+                [
+                    'title' => 'Specification-level production timeline',
+                    'body' => '10-12 week coordinated production',
+                ],
+                [
+                    'title' => 'Technical specification support',
+                    'body' => 'Full documentation for every project',
+                ],
+                [
+                    'title' => 'Architectural material samples',
+                    'body' => 'Available upon request',
+                ],
+            ],
+        ],
+    ],
+    'trade' => [
+        'meta' => [
+            'title' => 'Trade | Tavolato Veneto',
+            'description' => 'A material partnership for refined residential interiors.',
+        ],
+        'eyebrow' => 'A Partner in Specification',
+        'headline_line_one' => 'A material',
+        'headline_line_two' => 'partnership for',
+        'headline_line_three' => 'refined residential',
+        'headline_line_four' => 'interiors.',
+        'body' => 'Tavolato Veneto works directly with designers, architects, and builders as a material partner for high-end interiors.',
+        'image_alt' => 'Residential dining interior with Tavolato Veneto wood surfaces',
+        'story' => [
+            'headline_line_one' => 'A specification-',
+            'headline_line_two' => 'level material',
+            'headline_line_three' => 'partner.',
+            'paragraphs' => [
+                'Tavolato Veneto is not a flooring retailer.',
+                'We work with designers, architects, and builders who require control - over material, finish, and long-term performance.',
+                'Every project is approached as a complete system-not a product selection. Custom formats and single-batch production ensure consistency across the entire installation.',
+            ],
+        ],
+        'system' => [
+            'eyebrow' => 'A Fully Integrated System',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Material\nPerformance",
+                    'body' => "Naturally dried wood designed to stabilize over time.\nThe finish becomes part of the material itself-not a layer applied to its surface.",
+                    'bullets' => [
+                        'Consistent appearance over time',
+                        'Greater resistance to staining and daily use',
+                        'Suitable for demanding residential and coastal environments',
+                    ],
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Architectural\nSpecification",
+                    'body' => 'Engineered for precision across complex applications.',
+                    'bullets' => [
+                        'Precision milling for tight joints and minimal visual interruption',
+                        'Continuity across planks, patterns, stair treads, and vertical surfaces',
+                        'Custom formats and dimensions available',
+                    ],
+                ],
+                [
+                    'number' => '03',
+                    'title' => 'Controlled Production',
+                    'body' => 'Every project is produced with control from start to finish.',
+                    'bullets' => [
+                        'Sapwood-free grading for tonal consistency',
+                        'Controlled color within each batch',
+                        'Produced per project in Italy for finish and material continuity',
+                    ],
+                ],
+            ],
+        ],
+        'access' => [
+            'eyebrow' => 'Trade access',
+            'headline_prefix' => 'Built for those who ',
+            'headline_emphasis' => 'specify',
+            'headline_suffix' => '—not shop.',
+            'paragraphs' => [
+                'Access is structured for design professionals working on high-end residential projects.',
+                'We operate as a material partner within the specification process- supporting design intent, reducing risk, and ensuring long-term performance.',
+            ],
+        ],
+        'offer' => [
+            'eyebrow' => 'What we offer',
+            'items' => [
+                [
+                    'title' => 'Custom formats and dimensions',
+                    'body' => 'Produced to exact project specifications',
+                ],
+                [
+                    'title' => 'Controlled tone across every element',
+                    'body' => 'Single-batch consistency across floors, stairs, and wall applications',
+                ],
+                [
+                    'title' => 'Specification-level production timeline',
+                    'body' => '10-12 week coordinated production',
+                ],
+                [
+                    'title' => 'Technical specification support',
+                    'body' => 'Full documentation for every project',
+                ],
+                [
+                    'title' => 'Architectural material samples',
+                    'body' => 'Available upon request',
+                ],
+            ],
+        ],
+        'how_it_works' => [
+            'eyebrow' => 'How it works',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Trade\ninquiry",
+                    'body' => 'Submit your request with project details. We confirm alignment and connect you with a specification partner.',
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Sample &\nspecification",
+                    'body' => 'Material samples and full technical documentation provided.',
+                ],
+                [
+                    'number' => '03',
+                    'title' => "Project\ncoordination",
+                    'body' => 'Custom formats and all applications coordinated as a unified system.',
+                ],
+                [
+                    'number' => '04',
+                    'title' => "Production &\ndelivery",
+                    'body' => 'Produced in Italy, naturally dried, and delivered ready for installation.',
+                ],
+            ],
+        ],
+        'closing' => [
+            'eyebrow' => 'Tavolato Veneto',
+            'headline_line_one' => 'A wood floor',
+            'headline_line_two' => 'that protects',
+            'headline_prefix' => 'your ',
+            'headline_emphasis' => 'reputation',
+            'links' => [
+                [
+                    'label' => 'Request trade access →',
+                    'url' => '#contact',
+                ],
+                [
+                    'label' => 'Request samples →',
+                    'url' => '#contact',
+                ],
+            ],
+        ],
     ],
     'home' => [
         'eyebrow' => 'Crafted in Italy',

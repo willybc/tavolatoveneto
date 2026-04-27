@@ -18,6 +18,17 @@ class HeaderTest extends TestCase
         $response->assertOk();
         $response->assertSee('About Us');
         $response->assertSee('href="'.route('about').'"', false);
+        $response->assertSee('Trade');
+        $response->assertSee('href="'.route('trade').'"', false);
+    }
+
+    public function test_trade_page_is_accessible_from_public_route(): void
+    {
+        $response = $this->get(route('trade'));
+
+        $response->assertOk();
+        $response->assertSee('A Partner in Specification');
+        $response->assertSee('A material');
     }
 
     public function test_home_uses_site_settings_logo_and_visible_header_links(): void
