@@ -36,6 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 NavigationGroup::make('Home Page')->collapsed(),
+                NavigationGroup::make('About Us')->collapsed(),
                 NavigationGroup::make('Navigation')->collapsed(),
                 NavigationGroup::make('Settings')->collapsed(),
             ])

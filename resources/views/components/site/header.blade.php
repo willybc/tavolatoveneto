@@ -5,10 +5,32 @@
 
 @php
     $locale = app()->getLocale();
+    $defaultLocale = config('app.locale');
+    $homeUrl = $locale === $defaultLocale
+        ? route('home')
+        : route('localized.home', ['locale' => $locale]);
+    $aboutUrl = $locale === $defaultLocale
+        ? route('about')
+        : route('localized.about', ['locale' => $locale]);
+    $resolveLinkUrl = function (?string $url) use ($aboutUrl, $homeUrl): string {
+        if (! is_string($url) || $url === '') {
+            return '#';
+        }
+
+        if ($url === '#about-us') {
+            return $aboutUrl;
+        }
+
+        if (str_starts_with($url, '#') && request()->routeIs('about', 'localized.about')) {
+            return "{$homeUrl}{$url}";
+        }
+
+        return $url;
+    };
     $fallbackLinks = collect([
         'left' => collect([
             ['label' => [$locale => __('site.nav.collections')], 'url' => '#collections'],
-            ['label' => [$locale => __('site.nav.about_us')], 'url' => '#applications'],
+            ['label' => [$locale => __('site.nav.about_us')], 'url' => '#about-us'],
         ]),
         'right' => collect([
             ['label' => [$locale => __('site.nav.trade')], 'url' => '#trade'],
@@ -28,7 +50,7 @@
     <nav class="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-6 font-alt text-base font-normal uppercase leading-none tracking-[0.15em] md:px-12 lg:px-[100px]">
         <div class="hidden items-center gap-[30px] lg:flex">
             @foreach ($leftLinks as $link)
-                <a href="{{ data_get($link, 'url') }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
+                <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
             @endforeach
         </div>
 
@@ -38,7 +60,7 @@
 
         <div class="ml-auto hidden items-center gap-[30px] lg:flex">
             @foreach ($rightLinks as $link)
-                <a href="{{ data_get($link, 'url') }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
+                <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
             @endforeach
             <div class="flex items-center gap-2 text-sm font-bold tracking-[0.15em]" aria-label="{{ __('site.nav.language') }}">
                 <a href="{{ route('home') }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'en' ? 'text-accent-soft' : '' }}">EN</a>

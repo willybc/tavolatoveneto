@@ -42,7 +42,7 @@
         : $fallbackAudiences;
 @endphp
 
-<section class="border-b border-surface-dark bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
+<section id="about-us" class="border-b border-surface-dark bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
     <div class="mx-auto mb-16 w-full max-w-[1280px] lg:mb-[90px]">
         <h2 class="max-w-[760px] font-serif text-[56px] font-medium leading-[0.95] text-surface-dark sm:text-[72px] lg:text-[96px]">
             {{ $headline }}

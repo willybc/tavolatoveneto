@@ -23,11 +23,11 @@ class HeaderLinkSeeder extends Seeder
             [
                 'position' => 'left',
                 'label' => [
-                    'en' => 'Applications',
-                    'it' => 'Applicazioni',
-                    'ru' => 'Применения',
+                    'en' => 'About Us',
+                    'it' => 'Chi siamo',
+                    'ru' => 'О нас',
                 ],
-                'url' => '#applications',
+                'url' => '#about-us',
                 'sort_order' => 20,
             ],
             [

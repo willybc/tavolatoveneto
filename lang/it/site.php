@@ -14,6 +14,117 @@ return [
         'open_menu' => 'Apri menu',
         'home' => 'Home Tavolato Veneto',
     ],
+    'about' => [
+        'meta' => [
+            'title' => 'Chi siamo | Tavolato Veneto',
+            'description' => 'Superfici in legno progettate per interni residenziali raffinati. Realizzate in Italia.',
+        ],
+        'headline_line_one' => 'The',
+        'headline_line_two' => 'Architecture',
+        'headline_line_three' => 'of Wood.',
+        'body' => 'Superfici in legno progettate per interni residenziali raffinati. Realizzate in Italia.',
+        'image_alt' => 'Interno dining con pavimento in legno Tavolato Veneto',
+        'story' => [
+            'eyebrow' => 'La nostra storia',
+            'headline_line_one' => 'Un materiale',
+            'headline_line_two' => 'che rende',
+            'headline_line_three' => 'splendidamente',
+            'headline_line_four' => 'nel tempo.',
+            'paragraphs' => [
+                'La maggior parte dei pavimenti in legno e progettata per il giorno dell’installazione. Appare perfetta nello showroom, ma col tempo la superficie si deteriora, i graffi diventano bianchi e il materiale non riflette piu la qualita dell’interno che doveva definire.',
+                'Tavolato Veneto nasce da uno standard diverso: la performance del materiale nel lungo periodo.',
+                "Il nostro processo di finitura a essiccazione naturale richiede fino a 36 ore: un approccio senza fretta che consente al sistema protettivo di integrarsi nella fibra del legno.\nNessuna polimerizzazione UV forzata. Nessun film superficiale artificiale.",
+                'Il risultato e una superficie che mantiene un aspetto coerente nel tempo, resiste alle macchie, attenua l’usura e riduce i richiami.',
+                "Ogni plancia e fresata con precisione in Veneto e rifinita attraverso un processo controllato, articolato in piu fasi e radicato nella tradizione veneziana.\nIl rovere europeo privo di alburno viene selezionato per garantire coerenza tonale in tutto il progetto.",
+            ],
+        ],
+        'quote' => [
+            'start' => '"Ci concentriamo su come i materiali invecchiano ',
+            'highlight' => 'nel tempo',
+            'end' => ",\nnon solo su come appaiono il giorno dell’installazione.”",
+        ],
+        'system' => [
+            'eyebrow' => 'Un sistema completamente integrato',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Prestazioni\ndel materiale",
+                    'body' => "Legno essiccato naturalmente e progettato per stabilizzarsi nel tempo.\nLa finitura si integra nella fibra del legno, non viene applicata come strato superficiale.",
+                    'bullets' => [
+                        'Aspetto coerente nel tempo',
+                        'Maggiore resistenza a macchie e uso quotidiano',
+                        'Adatto ad ambienti residenziali e costieri esigenti',
+                    ],
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Specifica\narchitettonica",
+                    'body' => 'Progettato per garantire precisione in applicazioni complesse.',
+                    'bullets' => [
+                        'Fresatura di precisione per giunti stretti e minima interruzione visiva',
+                        'Continuita tra listoni, motivi, pedate e superfici verticali',
+                        'Formati e dimensioni personalizzati disponibili',
+                    ],
+                ],
+                [
+                    'number' => '03',
+                    'title' => 'Produzione controllata',
+                    'body' => 'Ogni progetto viene prodotto con controllo dall’inizio alla fine.',
+                    'bullets' => [
+                        'Selezione senza alburno per coerenza tonale',
+                        'Colore controllato in ogni lotto',
+                        'Prodotto per progetto in Italia per continuita di finitura e materiale',
+                    ],
+                ],
+            ],
+        ],
+        'process' => [
+            'eyebrow' => 'Il nostro processo',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Selezione\ndel rovere",
+                    'body' => "Rovere europeo senza alburno selezionato per coerenza tonale e integrita strutturale.\nOgni plancia viene abbinata all’interno dello stesso lotto.",
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Fresatura\ndi precisione",
+                    'body' => "Tecnologie di fresatura avanzate garantiscono tolleranze esatte, chiarezza in posa e stabilita nel lungo periodo.\nCompatibile con tutti i formati e le applicazioni.",
+                ],
+                [
+                    'number' => '03',
+                    'title' => "Finitura a\nessiccazione naturale",
+                    'body' => "Un lento processo di essiccazione di 36 ore consente al sistema protettivo di integrarsi nella fibra del legno.\nNon polimerizzato UV. Nessun film superficiale artificiale.",
+                ],
+                [
+                    'number' => '04',
+                    'title' => "Consegna da\nlotto unico",
+                    'body' => "Plance, pedate e pannelli parete prodotti dallo stesso lotto e con la stessa finitura.\nContinuita cromatica completa in tutto il progetto.\nTempi di produzione tipici: 10-12 settimane.",
+                ],
+            ],
+        ],
+        'certifications' => [
+            'eyebrow' => 'Certificazioni e standard',
+            'items' => [
+                [
+                    'title' => 'CARB Phase 2',
+                    'body' => 'Certificato per la qualita dell’aria interna.',
+                ],
+                [
+                    'title' => 'FSC Certified',
+                    'body' => 'Approvvigionamento responsabile da foreste certificate.',
+                ],
+                [
+                    'title' => 'Crafted in Italy',
+                    'body' => 'Lavorato con precisione in Veneto.',
+                ],
+                [
+                    'title' => 'Sapwood-Free',
+                    'body' => 'Selezione controllata per coerenza di tono e prestazioni.',
+                ],
+            ],
+        ],
+    ],
     'home' => [
         'eyebrow' => 'Realizzato in Italia',
         'headline_prefix' => 'Progettato per ',

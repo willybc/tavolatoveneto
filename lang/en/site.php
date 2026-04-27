@@ -14,6 +14,117 @@ return [
         'open_menu' => 'Open menu',
         'home' => 'Tavolato Veneto home',
     ],
+    'about' => [
+        'meta' => [
+            'title' => 'About Us | Tavolato Veneto',
+            'description' => 'Wood surfaces specified for refined residential interiors. Crafted in Italy.',
+        ],
+        'headline_line_one' => 'The',
+        'headline_line_two' => 'Architecture',
+        'headline_line_three' => 'of Wood.',
+        'body' => 'Wood surfaces specified for refined residential interiors. Crafted in Italy.',
+        'image_alt' => 'Dining interior with Tavolato Veneto wood flooring',
+        'story' => [
+            'eyebrow' => 'Our story',
+            'headline_line_one' => 'A material',
+            'headline_line_two' => 'that performs',
+            'headline_line_three' => 'as beautifully',
+            'headline_line_four' => 'as it ages.',
+            'paragraphs' => [
+                'Most wood floors are designed for installation day. They appear perfect in the showroom, yet over time the surface breaks down, scratches turn white, and the material no longer reflects the quality of the interior it was meant to define.',
+                'Tavolato Veneto was built around a different standard: long-term material performance.',
+                "Our naturally dried finishing process takes up to 36 hours-an unhurried approach that allows the protective system to integrate within the wood fiber.\nNo forced UV curing. No artificial surface film.",
+                'The result is a surface that maintains a consistent appearance over time-resisting stains, softening wear, and reducing callbacks.',
+                "Every plank is precision-milled in Veneto and finished through a controlled, multi-step process rooted in Venetian tradition.\nSapwood-free European oak is selected for tonal consistency across the entire project.",
+            ],
+        ],
+        'quote' => [
+            'start' => '"We focus on how materials age ',
+            'highlight' => 'over time',
+            'end' => ",\nnot just how they look on installation day.”",
+        ],
+        'system' => [
+            'eyebrow' => 'A Fully Integrated System',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Material\nPerformance",
+                    'body' => "Naturally dried wood designed to stabilize over time.\nThe finish integrates within the wood fiber - not applied as a surface layer.",
+                    'bullets' => [
+                        'Consistent appearance over time',
+                        'Greater resistance to staining and daily use',
+                        'Suitable for demanding residential and coastal environments',
+                    ],
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Architectural\nSpecification",
+                    'body' => 'Engineered for precision across complex applications.',
+                    'bullets' => [
+                        'Precision milling for tight joints and minimal visual interruption',
+                        'Continuity across planks, patterns, stair treads, and vertical surfaces',
+                        'Custom formats and dimensions available',
+                    ],
+                ],
+                [
+                    'number' => '03',
+                    'title' => 'Controlled Production',
+                    'body' => 'Every project is produced with control from start to finish.',
+                    'bullets' => [
+                        'Sapwood-free grading for tonal consistency',
+                        'Controlled color within each batch',
+                        'Produced per project in Italy for finish and material continuity',
+                    ],
+                ],
+            ],
+        ],
+        'process' => [
+            'eyebrow' => 'Our process',
+            'items' => [
+                [
+                    'number' => '01',
+                    'title' => "Oak\nselection",
+                    'body' => "Sapwood-free European oak selected for consistency in tone and structural integrity.\nEach plank matched within the same batch.",
+                ],
+                [
+                    'number' => '02',
+                    'title' => "Precision\nmilling",
+                    'body' => "Advanced milling technologies ensure exact tolerances, installation clarity, and long-term stability.\nCompatible across all formats and applications.",
+                ],
+                [
+                    'number' => '03',
+                    'title' => "Natural dry\nfinishing",
+                    'body' => "A slow, 36-hour drying process allows the protective system to integrate into the wood fiber.\nNot UV-cured. No artificial surface film.",
+                ],
+                [
+                    'number' => '04',
+                    'title' => "Single-batch\ndelivery",
+                    'body' => "Planks, stair treads, and wall panels produced from the same batch and finish.\nComplete chromatic continuity across the entire project.\nTypical production timeline: 10-12 weeks.",
+                ],
+            ],
+        ],
+        'certifications' => [
+            'eyebrow' => 'Certifications & standards',
+            'items' => [
+                [
+                    'title' => 'CARB Phase 2',
+                    'body' => 'Certified for indoor air quality.',
+                ],
+                [
+                    'title' => 'FSC Certified',
+                    'body' => 'Responsibly sourced from certified forests.',
+                ],
+                [
+                    'title' => 'Crafted in Italy',
+                    'body' => 'Precision-milled in Veneto.',
+                ],
+                [
+                    'title' => 'Sapwood-Free',
+                    'body' => 'Controlled grading for consistency in tone and performance.',
+                ],
+            ],
+        ],
+    ],
     'home' => [
         'eyebrow' => 'Crafted in Italy',
         'headline_prefix' => 'Engineered to ',

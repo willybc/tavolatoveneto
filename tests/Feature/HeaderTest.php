@@ -11,6 +11,15 @@ class HeaderTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_home_uses_about_us_fallback_link_when_no_header_links_exist(): void
+    {
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('About Us');
+        $response->assertSee('href="'.route('about').'"', false);
+    }
+
     public function test_home_uses_site_settings_logo_and_visible_header_links(): void
     {
         SiteSetting::query()->create([
