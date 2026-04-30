@@ -8,16 +8,12 @@ use App\Models\HomeFooterLink;
 use App\Models\SiteSetting;
 use App\Models\TradeAccess;
 use App\Models\TradeClosing;
-use App\Models\TradeClosingLink;
 use App\Models\TradeHero;
 use App\Models\TradeHowItWorks;
-use App\Models\TradeHowItWorksItem;
 use App\Models\TradeOfferItem;
-use App\Support\PublicImage;
 use App\Models\TradeStory;
-use App\Models\TradeStoryParagraph;
 use App\Models\TradeSystem;
-use App\Models\TradeSystemItem;
+use App\Support\PublicImage;
 use Illuminate\View\View;
 
 class TradeController extends Controller
@@ -35,30 +31,26 @@ class TradeController extends Controller
             ->groupBy('position');
         $tradeHero = TradeHero::query()->where('is_visible', true)->first();
         $tradeStory = TradeStory::query()->where('is_visible', true)->first();
-        $tradeStoryParagraphs = TradeStoryParagraph::query()
+        $tradeStoryParagraphs = $tradeStory?->paragraphs()
             ->where('is_visible', true)
-            ->orderBy('sort_order')
-            ->get();
+            ->get() ?? collect();
         $tradeSystem = TradeSystem::query()->where('is_visible', true)->first();
-        $tradeSystemItems = TradeSystemItem::query()
+        $tradeSystemItems = $tradeSystem?->items()
             ->where('is_visible', true)
-            ->orderBy('sort_order')
-            ->get();
+            ->get() ?? collect();
         $tradeAccess = TradeAccess::query()->where('is_visible', true)->first();
         $tradeOfferItems = TradeOfferItem::query()
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
         $tradeHowItWorks = TradeHowItWorks::query()->where('is_visible', true)->first();
-        $tradeHowItWorksItems = TradeHowItWorksItem::query()
+        $tradeHowItWorksItems = $tradeHowItWorks?->items()
             ->where('is_visible', true)
-            ->orderBy('sort_order')
-            ->get();
+            ->get() ?? collect();
         $tradeClosing = TradeClosing::query()->where('is_visible', true)->first();
-        $tradeClosingLinks = TradeClosingLink::query()
+        $tradeClosingLinks = $tradeClosing?->links()
             ->where('is_visible', true)
-            ->orderBy('sort_order')
-            ->get();
+            ->get() ?? collect();
         $homeFooterLinks = HomeFooterLink::query()
             ->where('is_visible', true)
             ->orderBy('section')

@@ -57,7 +57,7 @@ class TradeSystemItemSeeder extends Seeder
         foreach ($items as $sortOrder => $item) {
             TradeSystemItem::query()->firstOrCreate(
                 ['sort_order' => $sortOrder],
-                [...$item, 'is_visible' => true],
+                [...$item, 'trade_system_id' => 1, 'is_visible' => true],
             );
         }
     }

@@ -31,7 +31,7 @@ class TradeClosingLinkSeeder extends Seeder
         foreach ($links as $sortOrder => $link) {
             TradeClosingLink::query()->firstOrCreate(
                 ['sort_order' => $sortOrder],
-                [...$link, 'is_visible' => true],
+                [...$link, 'trade_closing_id' => 1, 'is_visible' => true],
             );
         }
     }

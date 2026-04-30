@@ -6,8 +6,12 @@ use App\Filament\Resources\TradeHowItWorksSections\Pages\ManageTradeHowItWorks;
 use App\Models\TradeHowItWorks;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
@@ -38,6 +42,32 @@ class TradeHowItWorksResource extends Resource
                         Tab::make('English')->schema(static::localizedFields('en')),
                         Tab::make('Italian')->schema(static::localizedFields('it')),
                         Tab::make('Russian')->schema(static::localizedFields('ru')),
+                    ])
+                    ->columnSpanFull(),
+                Section::make('Steps')
+                    ->schema([
+                        Repeater::make('items')
+                            ->relationship('items')
+                            ->orderColumn('sort_order')
+                            ->schema([
+                                TextInput::make('display_number')
+                                    ->label('Display number')
+                                    ->required()
+                                    ->maxLength(10),
+                                Toggle::make('is_visible')
+                                    ->label('Visible')
+                                    ->default(true),
+                                Tabs::make('Step content')
+                                    ->tabs([
+                                        Tab::make('English')->schema(static::itemFields('en')),
+                                        Tab::make('Italian')->schema(static::itemFields('it')),
+                                        Tab::make('Russian')->schema(static::itemFields('ru')),
+                                    ])
+                                    ->columnSpanFull(),
+                            ])
+                            ->itemLabel(fn (array $state): ?string => $state['title']['en'] ?? null)
+                            ->columns(2)
+                            ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),
             ]);
@@ -90,6 +120,17 @@ class TradeHowItWorksResource extends Resource
                 ->label('Eyebrow')
                 ->required()
                 ->maxLength(120),
+        ];
+    }
+
+    /**
+     * @return array<int, TextInput|Textarea>
+     */
+    private static function itemFields(string $locale): array
+    {
+        return [
+            TextInput::make("title.{$locale}")->label('Title')->required()->maxLength(120),
+            Textarea::make("body.{$locale}")->label('Body')->required()->rows(5)->maxLength(280),
         ];
     }
 }

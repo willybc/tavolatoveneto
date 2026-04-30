@@ -30,7 +30,7 @@ class TradeStoryParagraphSeeder extends Seeder
         foreach ($paragraphs as $sortOrder => $body) {
             TradeStoryParagraph::query()->firstOrCreate(
                 ['sort_order' => $sortOrder],
-                ['body' => $body, 'is_visible' => true],
+                ['trade_story_id' => 1, 'body' => $body, 'is_visible' => true],
             );
         }
     }
