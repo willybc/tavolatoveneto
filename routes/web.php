@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Public\AboutController;
+use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\Public\TradeController;
@@ -13,6 +14,8 @@ Route::middleware('locale')->group(function () {
     Route::get('/', HomeController::class)->name('home');
     Route::get('/about-us', AboutController::class)->name('about');
     Route::get('/trade', TradeController::class)->name('trade');
+    Route::get('/contact', ContactController::class)->name('contact');
+    Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
     Route::get('/{locale}/about-us', AboutController::class)
         ->whereIn('locale', config('app.supported_locales'))
@@ -21,6 +24,13 @@ Route::middleware('locale')->group(function () {
     Route::get('/{locale}/trade', TradeController::class)
         ->whereIn('locale', config('app.supported_locales'))
         ->name('localized.trade');
+
+    Route::get('/{locale}/contact', ContactController::class)
+        ->whereIn('locale', config('app.supported_locales'))
+        ->name('localized.contact');
+    Route::post('/{locale}/contact', [ContactController::class, 'store'])
+        ->whereIn('locale', config('app.supported_locales'))
+        ->name('localized.contact.store');
 
     Route::get('/{locale}', HomeController::class)
         ->whereIn('locale', config('app.supported_locales'))

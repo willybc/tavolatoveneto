@@ -14,6 +14,55 @@ return [
         'open_menu' => 'Open menu',
         'home' => 'Tavolato Veneto home',
     ],
+    'contact' => [
+        'meta' => [
+            'title' => 'Contact | Tavolato Veneto',
+            'description' => 'Request specification access, samples, or collaboration details from Tavolato Veneto.',
+        ],
+        'image_alt' => 'Kitchen interior with Tavolato Veneto wood flooring',
+        'info' => [
+            'eyebrow' => 'Contact information',
+            'headline' => 'Request specification access.',
+            'paragraphs' => [
+                'Whether you are specifying a project, requesting samples, or exploring a collaboration — we work directly with designers, architects, and builders operating at a high level of execution.',
+                'Access is structured for specification-driven residential projects. Each inquiry is reviewed to ensure alignment with our specification process and project standards.',
+            ],
+            'email_label' => 'Email',
+        ],
+        'form' => [
+            'eyebrow' => 'Send an inquiry',
+            'full_name' => 'Full name',
+            'full_name_placeholder' => 'Your Name',
+            'email' => 'Email address',
+            'email_placeholder' => 'your@mail.com',
+            'company' => 'Company / Studio',
+            'company_placeholder' => 'Your Company or Studio',
+            'role' => 'Role',
+            'role_placeholder' => 'Select your profile',
+            'profile_options' => ['Designer', 'Architect', 'Builder', 'Dealer', 'Homeowner'],
+            'project_details' => 'Project details',
+            'project_placeholder' => 'Tell us about your project, timeline, and surfaces being specified.',
+            'submit' => 'Submit inquiry',
+            'note' => 'All inquiries are reviewed to ensure alignment with our specification process.',
+            'success' => 'Thank you. Your inquiry has been received.',
+        ],
+        'summary' => [
+            'items' => [
+                [
+                    'title' => 'Veneto, Italy',
+                    'body' => 'Precision-milled and naturally finished in Northern Italy',
+                ],
+                [
+                    'title' => 'USA & International',
+                    'body' => 'Working with designers, architects, builders, and select dealer partners',
+                ],
+                [
+                    'title' => 'Request samples',
+                    'body' => 'Architectural-grade material samples with full documentation',
+                ],
+            ],
+        ],
+    ],
     'about' => [
         'meta' => [
             'title' => 'About Us | Tavolato Veneto',

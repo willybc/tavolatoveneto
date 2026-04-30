@@ -15,7 +15,10 @@
     $tradeUrl = $locale === $defaultLocale
         ? route('trade')
         : route('localized.trade', ['locale' => $locale]);
-    $resolveLinkUrl = function (?string $url) use ($aboutUrl, $tradeUrl, $homeUrl): string {
+    $contactUrl = $locale === $defaultLocale
+        ? route('contact')
+        : route('localized.contact', ['locale' => $locale]);
+    $resolveLinkUrl = function (?string $url) use ($aboutUrl, $tradeUrl, $contactUrl, $homeUrl): string {
         if (! is_string($url) || $url === '') {
             return '#';
         }
@@ -28,7 +31,11 @@
             return $tradeUrl;
         }
 
-        if (str_starts_with($url, '#') && request()->routeIs('about', 'localized.about', 'trade', 'localized.trade')) {
+        if ($url === '#contact') {
+            return $contactUrl;
+        }
+
+        if (str_starts_with($url, '#') && request()->routeIs('about', 'localized.about', 'trade', 'localized.trade', 'contact', 'localized.contact')) {
             return "{$homeUrl}{$url}";
         }
 

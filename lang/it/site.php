@@ -14,6 +14,55 @@ return [
         'open_menu' => 'Apri menu',
         'home' => 'Home Tavolato Veneto',
     ],
+    'contact' => [
+        'meta' => [
+            'title' => 'Contatti | Tavolato Veneto',
+            'description' => 'Richiedi accesso alla specifica, campioni o dettagli di collaborazione a Tavolato Veneto.',
+        ],
+        'image_alt' => 'Interno cucina con pavimento in legno Tavolato Veneto',
+        'info' => [
+            'eyebrow' => 'Informazioni di contatto',
+            'headline' => 'Richiedi accesso alla specifica.',
+            'paragraphs' => [
+                'Che tu stia specificando un progetto, richiedendo campioni o valutando una collaborazione, lavoriamo direttamente con designer, architetti e costruttori con un alto livello di esecuzione.',
+                'L’accesso e strutturato per progetti residenziali guidati dalla specifica. Ogni richiesta viene esaminata per verificare l’allineamento con il nostro processo di specifica e gli standard di progetto.',
+            ],
+            'email_label' => 'Email',
+        ],
+        'form' => [
+            'eyebrow' => 'Invia una richiesta',
+            'full_name' => 'Nome completo',
+            'full_name_placeholder' => 'Il tuo nome',
+            'email' => 'Indirizzo email',
+            'email_placeholder' => 'tua@mail.com',
+            'company' => 'Azienda / Studio',
+            'company_placeholder' => 'La tua azienda o studio',
+            'role' => 'Ruolo',
+            'role_placeholder' => 'Seleziona il tuo profilo',
+            'profile_options' => ['Designer', 'Architetto', 'Costruttore', 'Rivenditore', 'Proprietario'],
+            'project_details' => 'Dettagli del progetto',
+            'project_placeholder' => 'Raccontaci il progetto, le tempistiche e le superfici da specificare.',
+            'submit' => 'Invia richiesta',
+            'note' => 'Tutte le richieste vengono esaminate per verificare l’allineamento con il nostro processo di specifica.',
+            'success' => 'Grazie. La tua richiesta e stata ricevuta.',
+        ],
+        'summary' => [
+            'items' => [
+                [
+                    'title' => 'Veneto, Italia',
+                    'body' => 'Fresatura di precisione e finitura naturale nel Nord Italia',
+                ],
+                [
+                    'title' => 'USA e internazionale',
+                    'body' => 'Collaboriamo con designer, architetti, costruttori e partner rivenditori selezionati',
+                ],
+                [
+                    'title' => 'Richiedi campioni',
+                    'body' => 'Campioni materici architettonici con documentazione completa',
+                ],
+            ],
+        ],
+    ],
     'about' => [
         'meta' => [
             'title' => 'Chi siamo | Tavolato Veneto',

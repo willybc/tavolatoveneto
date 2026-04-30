@@ -50,5 +50,6 @@ class DatabaseSeeder extends Seeder
         $this->call(TradeHowItWorksItemSeeder::class);
         $this->call(TradeClosingSeeder::class);
         $this->call(TradeClosingLinkSeeder::class);
+        $this->call(ContactPageSeeder::class);
     }
 }
