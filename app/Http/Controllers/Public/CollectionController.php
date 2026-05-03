@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\CollectionPage;
 use App\Models\CollectionPageItem;
+use App\Models\CollectionSpecificationItem;
 use App\Models\HeaderLink;
 use App\Models\HomeFooterLink;
 use App\Models\SiteSetting;
@@ -25,6 +26,11 @@ class CollectionController extends Controller
         abort_if(! $collectionPage, 404);
 
         $collectionPageItems = CollectionPageItem::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->get();
+        $collectionSpecificationItems = CollectionSpecificationItem::query()
+            ->whereBelongsTo($collectionPage, 'page')
             ->where('is_visible', true)
             ->orderBy('sort_order')
             ->get();
@@ -61,6 +67,7 @@ class CollectionController extends Controller
             'homeFooterLinks' => $homeFooterLinks,
             'collectionPage' => $collectionPage,
             'collectionPageItems' => $collectionPageItems,
+            'collectionSpecificationItems' => $collectionSpecificationItems,
         ]);
     }
 }

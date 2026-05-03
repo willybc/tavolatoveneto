@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\CollectionPage;
 use App\Models\CollectionPageItem;
+use App\Models\CollectionSpecificationItem;
 use App\Models\HeaderLink;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -70,7 +71,7 @@ class HeaderTest extends TestCase
 
     public function test_collections_page_uses_admin_content_when_available(): void
     {
-        CollectionPage::query()->create([
+        $collectionPage = CollectionPage::query()->create([
             'meta_title' => ['en' => 'Managed collections title'],
             'meta_description' => ['en' => 'Managed collections description'],
             'image_alt' => ['en' => 'Managed hero image alt'],
@@ -91,9 +92,14 @@ class HeaderTest extends TestCase
             'finish_cta_label' => ['en' => 'Managed samples CTA'],
             'finish_cta_url' => '#managed-samples',
             'specifications_eyebrow' => ['en' => 'Managed specifications'],
-            'specifications' => [
-                ['label' => ['en' => 'Managed spec label'], 'value' => ['en' => 'Managed spec value']],
-            ],
+            'is_visible' => true,
+        ]);
+
+        CollectionSpecificationItem::query()->create([
+            'collection_page_id' => $collectionPage->id,
+            'label' => ['en' => 'Managed spec label'],
+            'value' => ['en' => 'Managed spec value'],
+            'sort_order' => 10,
             'is_visible' => true,
         ]);
 

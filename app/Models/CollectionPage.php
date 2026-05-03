@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'meta_title',
@@ -31,6 +32,11 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class CollectionPage extends Model
 {
+    public function specificationItems(): HasMany
+    {
+        return $this->hasMany(CollectionSpecificationItem::class)->orderBy('sort_order');
+    }
+
     protected function casts(): array
     {
         return [

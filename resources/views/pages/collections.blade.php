@@ -18,10 +18,10 @@
             'image' => $item->image_path,
             'layout_variant' => $item->layout_variant,
         ]);
-        $specifications = collect($collectionPage->specifications ?: [])
-            ->map(fn (array $specification): array => [
-                'label' => data_get($specification, "label.{$locale}") ?: data_get($specification, 'label') ?: '',
-                'value' => data_get($specification, "value.{$locale}") ?: data_get($specification, 'value') ?: '',
+        $specifications = $collectionSpecificationItems
+            ->map(fn ($specification): array => [
+                'label' => data_get($specification->label, $locale) ?: '',
+                'value' => data_get($specification->value, $locale) ?: '',
             ])
             ->filter(fn (array $specification): bool => $specification['label'] !== '' || $specification['value'] !== '')
             ->values();
