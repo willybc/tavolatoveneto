@@ -27,11 +27,13 @@ class HomeApplicationResource extends Resource
 
     protected static ?int $navigationSort = 80;
 
-    protected static ?string $navigationLabel = 'Applications';
+    protected static ?string $navigationLabel = 'Applications Header';
 
-    protected static ?string $modelLabel = 'Applications';
+    protected static ?string $navigationParentItem = 'Page Content';
 
-    protected static ?string $pluralModelLabel = 'Applications';
+    protected static ?string $modelLabel = 'Applications Header';
+
+    protected static ?string $pluralModelLabel = 'Applications Header';
 
     public static function form(Schema $schema): Schema
     {

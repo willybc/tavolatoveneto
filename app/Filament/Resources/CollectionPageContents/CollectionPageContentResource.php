@@ -71,7 +71,8 @@ class CollectionPageContentResource extends Resource
                             ->downloadable()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->maxSize(8192)
-                            ->required()
+                            ->required(fn (?CollectionPage $record): bool => blank($record?->hero_image_path))
+                            ->dehydrated(fn ($state): bool => filled($state))
                             ->columnSpanFull(),
                         Toggle::make('is_visible')->label('Page visible')->default(true),
                     ])

@@ -93,6 +93,7 @@ class SiteSettingResource extends Resource
                             ->downloadable()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->maxSize(4096)
+                            ->dehydrated(fn ($state): bool => filled($state))
                             ->helperText('Used by link previews and social sharing. Upload JPG, PNG, or WebP.'),
                     ]),
                 Section::make('Brand')
@@ -112,6 +113,7 @@ class SiteSettingResource extends Resource
                             ->downloadable()
                             ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/webp'])
                             ->maxSize(2048)
+                            ->dehydrated(fn ($state): bool => filled($state))
                             ->helperText('Used in the site header. Upload SVG, PNG, or WebP.'),
                     ]),
             ]);

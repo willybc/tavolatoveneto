@@ -5,7 +5,6 @@ namespace App\Filament\Resources\HomePhrases;
 use App\Filament\Resources\HomePhrases\Pages\ManageHomePhrases;
 use App\Models\HomePhrase;
 use BackedEnum;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -14,11 +13,13 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class HomePhraseResource extends Resource
 {
@@ -31,6 +32,8 @@ class HomePhraseResource extends Resource
     protected static ?int $navigationSort = 20;
 
     protected static ?string $navigationLabel = 'Phrase Sections';
+
+    protected static ?string $navigationParentItem = 'Page Content';
 
     protected static ?string $modelLabel = 'Phrase Section';
 
@@ -48,6 +51,9 @@ class HomePhraseResource extends Resource
                                 'intro' => 'Intro phrase',
                                 'closing' => 'Closing phrase',
                             ])
+                            ->helperText('This is fixed after creation because each placement maps to a specific home page block.')
+                            ->live()
+                            ->disabled(fn (?HomePhrase $record): bool => $record !== null)
                             ->required()
                             ->unique(ignoreRecord: true),
                         TextInput::make('sort_order')
@@ -98,11 +104,25 @@ class HomePhraseResource extends Resource
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
             ])
             ->toolbarActions([
                 //
             ]);
+    }
+
+    public static function canCreate(): bool
+    {
+        return HomePhrase::query()->count() < 2;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
     }
 
     public static function getPages(): array
@@ -113,42 +133,54 @@ class HomePhraseResource extends Resource
     }
 
     /**
-     * @return array<int, TextInput>
+     * @return array<int, TextInput|Section>
      */
     private static function localizedFields(string $locale): array
     {
         return [
-            TextInput::make("eyebrow.{$locale}")
-                ->label('Eyebrow')
-                ->maxLength(120),
-            TextInput::make("start_text.{$locale}")
-                ->label('Start text')
-                ->maxLength(220),
             TextInput::make("highlight_text.{$locale}")
                 ->label('Highlight text')
                 ->required()
                 ->maxLength(140),
-            TextInput::make("end_text.{$locale}")
-                ->label('End text')
-                ->maxLength(220),
-            TextInput::make("headline_first.{$locale}")
-                ->label('Headline first line')
-                ->maxLength(120),
-            TextInput::make("headline_second.{$locale}")
-                ->label('Headline second line')
-                ->maxLength(120),
-            TextInput::make("headline_third_prefix.{$locale}")
-                ->label('Headline third line prefix')
-                ->maxLength(120),
-            TextInput::make("note_first.{$locale}")
-                ->label('Note first line')
-                ->maxLength(120),
-            TextInput::make("note_second.{$locale}")
-                ->label('Note second line')
-                ->maxLength(120),
-            TextInput::make("note_third.{$locale}")
-                ->label('Note third line')
-                ->maxLength(120),
+            Section::make('Intro phrase')
+                ->description('This text is printed in the first phrase block after the hero.')
+                ->schema([
+                    TextInput::make("start_text.{$locale}")
+                        ->label('Start text')
+                        ->maxLength(220),
+                    TextInput::make("end_text.{$locale}")
+                        ->label('End text')
+                        ->maxLength(220),
+                ])
+                ->columns(2)
+                ->visible(fn (Get $get): bool => $get('placement') === 'intro'),
+            Section::make('Closing phrase')
+                ->description('This text is printed in the final phrase block near the bottom of the home page.')
+                ->schema([
+                    TextInput::make("eyebrow.{$locale}")
+                        ->label('Eyebrow')
+                        ->maxLength(120),
+                    TextInput::make("headline_first.{$locale}")
+                        ->label('Headline first line')
+                        ->maxLength(120),
+                    TextInput::make("headline_second.{$locale}")
+                        ->label('Headline second line')
+                        ->maxLength(120),
+                    TextInput::make("headline_third_prefix.{$locale}")
+                        ->label('Headline third line prefix')
+                        ->maxLength(120),
+                    TextInput::make("note_first.{$locale}")
+                        ->label('Note first line')
+                        ->maxLength(120),
+                    TextInput::make("note_second.{$locale}")
+                        ->label('Note second line')
+                        ->maxLength(120),
+                    TextInput::make("note_third.{$locale}")
+                        ->label('Note third line')
+                        ->maxLength(120),
+                ])
+                ->columns(2)
+                ->visible(fn (Get $get): bool => $get('placement') === 'closing'),
         ];
     }
 }

@@ -60,7 +60,8 @@ class HomeForWhoItemResource extends Resource
                         TextInput::make('cta_url')
                             ->label('CTA URL')
                             ->required()
-                            ->maxLength(255),
+                            ->maxLength(255)
+                            ->columnSpanFull(),
                         TextInput::make('sort_order')
                             ->label('Sort order')
                             ->numeric()
@@ -69,7 +70,8 @@ class HomeForWhoItemResource extends Resource
                             ->label('Visible')
                             ->default(true),
                     ])
-                    ->columns(4),
+                    ->columns(2)
+                    ->columnSpanFull(),
             ]);
     }
 

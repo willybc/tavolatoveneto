@@ -72,7 +72,8 @@ class HomeMaterialItemResource extends Resource
                             ->downloadable()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->maxSize(8192)
-                            ->required()
+                            ->required(fn (?HomeMaterialItem $record): bool => blank($record?->image_path))
+                            ->dehydrated(fn ($state): bool => filled($state))
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),

@@ -31,6 +31,8 @@ class HomeTradeAccessResource extends Resource
 
     protected static ?string $navigationLabel = 'Trade Access';
 
+    protected static ?string $navigationParentItem = 'Page Content';
+
     protected static ?string $modelLabel = 'Trade Access';
 
     protected static ?string $pluralModelLabel = 'Trade Access';

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\HomePhrases\Pages;
 
 use App\Filament\Resources\HomePhrases\HomePhraseResource;
+use App\Models\HomePhrase;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ManageRecords;
 
@@ -13,7 +14,8 @@ class ManageHomePhrases extends ManageRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+                ->visible(fn (): bool => HomePhrase::query()->count() < 2),
         ];
     }
 }

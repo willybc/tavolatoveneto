@@ -2,44 +2,15 @@
 
 @php
     $locale = app()->getLocale();
-    $headline = data_get($section?->headline, $locale) ?: __('site.for_who.headline');
-    $fallbackAudiences = collect([
-        [
-            'number' => '01',
-            'title' => __('site.for_who.items.material.title'),
-            'body' => __('site.for_who.items.material.body'),
-            'bullets' => __('site.for_who.items.material.bullets'),
-            'cta' => __('site.for_who.items.material.cta'),
-            'cta_url' => '#trade',
-        ],
-        [
-            'number' => '02',
-            'title' => __('site.for_who.items.specification.title'),
-            'body' => __('site.for_who.items.specification.body'),
-            'bullets' => __('site.for_who.items.specification.bullets'),
-            'cta' => __('site.for_who.items.specification.cta'),
-            'cta_url' => '#trade',
-        ],
-        [
-            'number' => '03',
-            'title' => __('site.for_who.items.production.title'),
-            'body' => __('site.for_who.items.production.body'),
-            'bullets' => __('site.for_who.items.production.bullets'),
-            'cta' => __('site.for_who.items.production.cta'),
-            'cta_url' => '#trade',
-        ],
+    $headline = data_get($section?->headline, $locale);
+    $audiences = $items->map(fn ($item): array => [
+        'number' => $item->display_number,
+        'title' => data_get($item->title, $locale) ?: '',
+        'body' => data_get($item->body, $locale) ?: '',
+        'bullets' => data_get($item->bullets, $locale) ?: [],
+        'cta' => data_get($item->cta_label, $locale) ?: '',
+        'cta_url' => $item->cta_url ?: '#trade',
     ]);
-
-    $audiences = $items->isNotEmpty()
-        ? $items->map(fn ($item): array => [
-            'number' => $item->display_number,
-            'title' => data_get($item->title, $locale) ?: '',
-            'body' => data_get($item->body, $locale) ?: '',
-            'bullets' => data_get($item->bullets, $locale) ?: [],
-            'cta' => data_get($item->cta_label, $locale) ?: '',
-            'cta_url' => $item->cta_url ?: '#trade',
-        ])
-        : $fallbackAudiences;
 @endphp
 
 <section id="about-us" class="border-b border-surface-dark bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">

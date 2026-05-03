@@ -26,11 +26,13 @@ class HomeForWhoResource extends Resource
 
     protected static ?int $navigationSort = 100;
 
-    protected static ?string $navigationLabel = 'For Who';
+    protected static ?string $navigationLabel = 'For Who Header';
 
-    protected static ?string $modelLabel = 'For Who';
+    protected static ?string $navigationParentItem = 'Page Content';
 
-    protected static ?string $pluralModelLabel = 'For Who';
+    protected static ?string $modelLabel = 'For Who Header';
+
+    protected static ?string $pluralModelLabel = 'For Who Header';
 
     public static function form(Schema $schema): Schema
     {

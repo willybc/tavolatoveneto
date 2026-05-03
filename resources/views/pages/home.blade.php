@@ -10,7 +10,9 @@
     :home-footer-links="$homeFooterLinks"
 >
     <x-site.hero :hero="$homeHero" />
-    <x-site.phrase :phrase="$homePhrases->get('intro')" />
+    @if ($homePhrases->has('intro'))
+        <x-site.phrase :phrase="$homePhrases->get('intro')" />
+    @endif
     <x-site.collections :collection="$homeCollection" :items="$homeCollectionItems" />
     <x-site.finish :finish="$homeFinish" />
     <x-site.materials :material="$homeMaterial" :items="$homeMaterialItems" />
@@ -18,5 +20,7 @@
     <x-site.for-who :section="$homeForWho" :items="$homeForWhoItems" />
     <x-site.images :items="$homeGalleryItems" />
     <x-site.trade-access :trade-access="$homeTradeAccess" />
-    <x-site.phrase-two :phrase="$homePhrases->get('closing')" />
+    @if ($homePhrases->has('closing'))
+        <x-site.phrase-two :phrase="$homePhrases->get('closing')" />
+    @endif
 </x-layouts.site>

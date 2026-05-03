@@ -28,11 +28,13 @@ class HomeFinishResource extends Resource
 
     protected static ?int $navigationSort = 50;
 
-    protected static ?string $navigationLabel = 'Finish';
+    protected static ?string $navigationLabel = 'Finish Section';
 
-    protected static ?string $modelLabel = 'Finish';
+    protected static ?string $navigationParentItem = 'Page Content';
 
-    protected static ?string $pluralModelLabel = 'Finish';
+    protected static ?string $modelLabel = 'Finish Section';
+
+    protected static ?string $pluralModelLabel = 'Finish Section';
 
     public static function form(Schema $schema): Schema
     {

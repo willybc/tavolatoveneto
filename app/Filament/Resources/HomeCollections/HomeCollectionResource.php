@@ -27,11 +27,13 @@ class HomeCollectionResource extends Resource
 
     protected static ?int $navigationSort = 30;
 
-    protected static ?string $navigationLabel = 'Collections';
+    protected static ?string $navigationLabel = 'Collections Header';
 
-    protected static ?string $modelLabel = 'Collections';
+    protected static ?string $navigationParentItem = 'Page Content';
 
-    protected static ?string $pluralModelLabel = 'Collections';
+    protected static ?string $modelLabel = 'Collections Header';
+
+    protected static ?string $pluralModelLabel = 'Collections Header';
 
     public static function form(Schema $schema): Schema
     {

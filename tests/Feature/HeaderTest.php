@@ -6,6 +6,7 @@ use App\Models\CollectionPage;
 use App\Models\CollectionPageItem;
 use App\Models\CollectionSpecificationItem;
 use App\Models\HeaderLink;
+use App\Models\HomePhrase;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -60,6 +61,35 @@ class HeaderTest extends TestCase
         $response->assertSee('#custom-left');
         $response->assertSee('Custom right link');
         $response->assertSee('#custom-right');
+    }
+
+    public function test_home_hides_invisible_phrase_sections(): void
+    {
+        HomePhrase::query()->create([
+            'placement' => 'intro',
+            'start_text' => ['en' => 'Managed intro start'],
+            'highlight_text' => ['en' => 'Managed intro highlight'],
+            'end_text' => ['en' => 'Managed intro end'],
+            'sort_order' => 10,
+            'is_visible' => false,
+        ]);
+
+        HomePhrase::query()->create([
+            'placement' => 'closing',
+            'eyebrow' => ['en' => 'Managed closing eyebrow'],
+            'highlight_text' => ['en' => 'Managed closing highlight'],
+            'headline_first' => ['en' => 'Managed closing headline'],
+            'sort_order' => 20,
+            'is_visible' => false,
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertDontSee('Managed intro highlight');
+        $response->assertDontSee('Managed closing highlight');
+        $response->assertDontSee('We focus on how materials age');
+        $response->assertDontSee('A wood floor');
     }
 
     public function test_collections_page_returns_not_found_without_admin_content(): void

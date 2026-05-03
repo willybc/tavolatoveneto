@@ -33,11 +33,11 @@ class HomeHeroResource extends Resource
 
     protected static ?int $navigationSort = 10;
 
-    protected static ?string $navigationLabel = 'Hero';
+    protected static ?string $navigationLabel = 'Page Content';
 
-    protected static ?string $modelLabel = 'Hero';
+    protected static ?string $modelLabel = 'Page Content';
 
-    protected static ?string $pluralModelLabel = 'Hero';
+    protected static ?string $pluralModelLabel = 'Page Content';
 
     public static function form(Schema $schema): Schema
     {
@@ -72,7 +72,8 @@ class HomeHeroResource extends Resource
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->maxSize(8192)
                             ->helperText('Upload a new JPG, PNG, or WebP image. Existing public images remain visible above.')
-                            ->required()
+                            ->required(fn (?HomeHero $record): bool => blank($record?->image_path))
+                            ->dehydrated(fn ($state): bool => filled($state))
                             ->columnSpanFull(),
                         TextInput::make('cta_url')
                             ->label('CTA URL')

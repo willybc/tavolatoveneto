@@ -5,47 +5,22 @@
 
 @php
     $locale = app()->getLocale();
-    $fallbackMaterials = collect([
-        [
-            'image' => 'images/materials/planks.png',
-            'label' => __('site.materials.items.planks'),
-            'class' => 'object-cover object-[50%_33%]',
-        ],
-        [
-            'image' => 'images/materials/chevron.png',
-            'label' => __('site.materials.items.chevron'),
-            'class' => 'object-cover object-[50%_55%]',
-        ],
-        [
-            'image' => 'images/materials/stair.png',
-            'label' => __('site.materials.items.stair'),
-            'class' => 'object-cover object-[50%_50%]',
-        ],
-        [
-            'image' => 'images/materials/wall.png',
-            'label' => __('site.materials.items.wall'),
-            'class' => 'object-cover object-[50%_30%]',
-        ],
+    $materials = $items->map(fn ($item) => [
+        'image' => $item->image_path,
+        'label' => data_get($item->title, $locale),
+        'class' => 'object-cover '.$item->image_position,
     ]);
-
-    $materials = $items->isNotEmpty()
-        ? $items->map(fn ($item) => [
-            'image' => $item->image_path,
-            'label' => data_get($item->title, $locale),
-            'class' => 'object-cover '.$item->image_position,
-        ])
-        : $fallbackMaterials;
 @endphp
 
 <section class="bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
     <div class="mx-auto w-full max-w-[1280px]">
         <div class="max-w-[1280px] text-surface-dark">
             <h2 class="font-serif text-[42px] font-semibold italic leading-none md:text-[56px] lg:text-[65px]">
-                {{ data_get($material?->headline, $locale) ?: __('site.materials.headline') }}
+                {{ data_get($material?->headline, $locale) }}
             </h2>
 
             <p class="mt-8 max-w-[980px] whitespace-pre-line font-alt text-base uppercase leading-normal tracking-[0.15em]">
-                {{ data_get($material?->body, $locale) ?: __('site.materials.body') }}
+                {{ data_get($material?->body, $locale) }}
             </p>
         </div>
 

@@ -27,11 +27,13 @@ class HomeMaterialResource extends Resource
 
     protected static ?int $navigationSort = 60;
 
-    protected static ?string $navigationLabel = 'Materials';
+    protected static ?string $navigationLabel = 'Materials Header';
 
-    protected static ?string $modelLabel = 'Materials';
+    protected static ?string $navigationParentItem = 'Page Content';
 
-    protected static ?string $pluralModelLabel = 'Materials';
+    protected static ?string $modelLabel = 'Materials Header';
+
+    protected static ?string $pluralModelLabel = 'Materials Header';
 
     public static function form(Schema $schema): Schema
     {
