@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\CollectionPage;
+use App\Models\CollectionPageItem;
 use App\Models\HeaderLink;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -16,6 +18,8 @@ class HeaderTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
+        $response->assertSee('Collections');
+        $response->assertSee('href="'.route('collections').'"', false);
         $response->assertSee('About Us');
         $response->assertSee('href="'.route('about').'"', false);
         $response->assertSee('Trade');
@@ -55,5 +59,59 @@ class HeaderTest extends TestCase
         $response->assertSee('#custom-left');
         $response->assertSee('Custom right link');
         $response->assertSee('#custom-right');
+    }
+
+    public function test_collections_page_returns_not_found_without_admin_content(): void
+    {
+        $response = $this->get(route('collections'));
+
+        $response->assertNotFound();
+    }
+
+    public function test_collections_page_uses_admin_content_when_available(): void
+    {
+        CollectionPage::query()->create([
+            'meta_title' => ['en' => 'Managed collections title'],
+            'meta_description' => ['en' => 'Managed collections description'],
+            'image_alt' => ['en' => 'Managed hero image alt'],
+            'hero_image_path' => 'images/collections/hero.png',
+            'hero_title' => ['en' => 'Managed Collections'],
+            'hero_body' => ['en' => 'Managed hero body'],
+            'story_headline' => ['en' => "Managed story\nheadline"],
+            'story_paragraph_one' => ['en' => 'Managed story paragraph one'],
+            'story_paragraph_two' => ['en' => 'Managed story paragraph two'],
+            'collections_eyebrow' => ['en' => 'Managed eyebrow'],
+            'collections_cta_label' => ['en' => 'Managed catalog CTA'],
+            'collections_cta_url' => '#managed-catalog',
+            'finish_eyebrow' => ['en' => 'Managed finish eyebrow'],
+            'finish_headline_first' => ['en' => 'Managed finish first'],
+            'finish_headline_emphasis' => ['en' => 'Managed finish emphasis'],
+            'finish_headline_rest' => ['en' => 'Managed finish rest'],
+            'finish_body' => ['en' => 'Managed finish body'],
+            'finish_cta_label' => ['en' => 'Managed samples CTA'],
+            'finish_cta_url' => '#managed-samples',
+            'specifications_eyebrow' => ['en' => 'Managed specifications'],
+            'specifications' => [
+                ['label' => ['en' => 'Managed spec label'], 'value' => ['en' => 'Managed spec value']],
+            ],
+            'is_visible' => true,
+        ]);
+
+        CollectionPageItem::query()->create([
+            'title' => ['en' => 'Managed item'],
+            'description' => ['en' => 'Managed item description'],
+            'image_path' => 'images/collections/wide-planks.png',
+            'layout_variant' => 'featured',
+            'sort_order' => 10,
+            'is_visible' => true,
+        ]);
+
+        $response = $this->get(route('collections'));
+
+        $response->assertOk();
+        $response->assertSee('Managed Collections');
+        $response->assertSee('Managed item');
+        $response->assertSee('Managed spec value');
+        $response->assertSee('#managed-catalog');
     }
 }

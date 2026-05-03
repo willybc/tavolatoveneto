@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+
+#[Fillable([
+    'meta_title',
+    'meta_description',
+    'image_alt',
+    'hero_image_path',
+    'hero_title',
+    'hero_body',
+    'story_headline',
+    'story_paragraph_one',
+    'story_paragraph_two',
+    'collections_eyebrow',
+    'collections_cta_label',
+    'collections_cta_url',
+    'finish_eyebrow',
+    'finish_headline_first',
+    'finish_headline_emphasis',
+    'finish_headline_rest',
+    'finish_body',
+    'finish_cta_label',
+    'finish_cta_url',
+    'specifications_eyebrow',
+    'specifications',
+    'is_visible',
+])]
+class CollectionPage extends Model
+{
+    protected function casts(): array
+    {
+        return [
+            'meta_title' => 'array',
+            'meta_description' => 'array',
+            'image_alt' => 'array',
+            'hero_title' => 'array',
+            'hero_body' => 'array',
+            'story_headline' => 'array',
+            'story_paragraph_one' => 'array',
+            'story_paragraph_two' => 'array',
+            'collections_eyebrow' => 'array',
+            'collections_cta_label' => 'array',
+            'finish_eyebrow' => 'array',
+            'finish_headline_first' => 'array',
+            'finish_headline_emphasis' => 'array',
+            'finish_headline_rest' => 'array',
+            'finish_body' => 'array',
+            'finish_cta_label' => 'array',
+            'specifications_eyebrow' => 'array',
+            'specifications' => 'array',
+            'is_visible' => 'boolean',
+        ];
+    }
+}

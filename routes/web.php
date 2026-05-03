@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Public\AboutController;
+use App\Http\Controllers\Public\CollectionController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\SeoController;
@@ -12,10 +13,15 @@ Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap
 
 Route::middleware('locale')->group(function () {
     Route::get('/', HomeController::class)->name('home');
+    Route::get('/collections', CollectionController::class)->name('collections');
     Route::get('/about-us', AboutController::class)->name('about');
     Route::get('/trade', TradeController::class)->name('trade');
     Route::get('/contact', ContactController::class)->name('contact');
     Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+    Route::get('/{locale}/collections', CollectionController::class)
+        ->whereIn('locale', config('app.supported_locales'))
+        ->name('localized.collections');
 
     Route::get('/{locale}/about-us', AboutController::class)
         ->whereIn('locale', config('app.supported_locales'))

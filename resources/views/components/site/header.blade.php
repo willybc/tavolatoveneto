@@ -9,6 +9,9 @@
     $homeUrl = $locale === $defaultLocale
         ? route('home')
         : route('localized.home', ['locale' => $locale]);
+    $collectionsUrl = $locale === $defaultLocale
+        ? route('collections')
+        : route('localized.collections', ['locale' => $locale]);
     $aboutUrl = $locale === $defaultLocale
         ? route('about')
         : route('localized.about', ['locale' => $locale]);
@@ -18,9 +21,13 @@
     $contactUrl = $locale === $defaultLocale
         ? route('contact')
         : route('localized.contact', ['locale' => $locale]);
-    $resolveLinkUrl = function (?string $url) use ($aboutUrl, $tradeUrl, $contactUrl, $homeUrl): string {
+    $resolveLinkUrl = function (?string $url) use ($aboutUrl, $collectionsUrl, $tradeUrl, $contactUrl, $homeUrl): string {
         if (! is_string($url) || $url === '') {
             return '#';
+        }
+
+        if ($url === '#collections') {
+            return $collectionsUrl;
         }
 
         if ($url === '#about-us') {

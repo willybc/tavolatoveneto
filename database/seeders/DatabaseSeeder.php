@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
         $this->call(HomeHeroSeeder::class);
         $this->call(HomeCollectionSeeder::class);
         $this->call(HomeCollectionItemSeeder::class);
+        $this->call(CollectionPageSeeder::class);
+        $this->call(CollectionPageItemSeeder::class);
         $this->call(HomeFinishSeeder::class);
         $this->call(HomeMaterialSeeder::class);
         $this->call(HomeMaterialItemSeeder::class);
