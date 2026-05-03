@@ -28,7 +28,7 @@ class AboutProcessItemResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'About Us';
 
-    protected static ?int $navigationSort = 80;
+    protected static ?int $navigationSort = 40;
 
     protected static ?string $navigationLabel = 'Process Items';
 

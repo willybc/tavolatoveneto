@@ -27,7 +27,9 @@ class AboutStoryResource extends Resource
 
     protected static ?int $navigationSort = 20;
 
-    protected static ?string $navigationLabel = 'Story';
+    protected static ?string $navigationLabel = 'Story Header';
+
+    protected static ?string $navigationParentItem = 'Page Content';
 
     public static function form(Schema $schema): Schema
     {

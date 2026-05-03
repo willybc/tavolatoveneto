@@ -32,6 +32,8 @@ class AboutStoryParagraphResource extends Resource
 
     protected static ?string $navigationLabel = 'Story Paragraphs';
 
+    protected static ?string $navigationParentItem = 'Page Content';
+
     public static function form(Schema $schema): Schema
     {
         return $schema

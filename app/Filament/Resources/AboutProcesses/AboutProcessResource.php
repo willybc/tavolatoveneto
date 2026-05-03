@@ -27,7 +27,9 @@ class AboutProcessResource extends Resource
 
     protected static ?int $navigationSort = 70;
 
-    protected static ?string $navigationLabel = 'Process';
+    protected static ?string $navigationLabel = 'Process Header';
+
+    protected static ?string $navigationParentItem = 'Page Content';
 
     public static function form(Schema $schema): Schema
     {

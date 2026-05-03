@@ -6,12 +6,8 @@ use App\Filament\Resources\TradeStories\Pages\ManageTradeStories;
 use App\Models\TradeStory;
 use BackedEnum;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
@@ -31,7 +27,7 @@ class TradeStoryResource extends Resource
 
     protected static ?int $navigationSort = 20;
 
-    protected static ?string $navigationLabel = 'Story';
+    protected static ?string $navigationLabel = 'Story Header';
 
     protected static ?string $navigationParentItem = 'Page Content';
 
@@ -44,28 +40,6 @@ class TradeStoryResource extends Resource
                         Tab::make('English')->schema(static::localizedFields('en')),
                         Tab::make('Italian')->schema(static::localizedFields('it')),
                         Tab::make('Russian')->schema(static::localizedFields('ru')),
-                    ])
-                    ->columnSpanFull(),
-                Section::make('Paragraphs')
-                    ->schema([
-                        Repeater::make('paragraphs')
-                            ->relationship('paragraphs')
-                            ->orderColumn('sort_order')
-                            ->schema([
-                                Tabs::make('Paragraph content')
-                                    ->tabs([
-                                        Tab::make('English')->schema(static::paragraphFields('en')),
-                                        Tab::make('Italian')->schema(static::paragraphFields('it')),
-                                        Tab::make('Russian')->schema(static::paragraphFields('ru')),
-                                    ])
-                                    ->columnSpanFull(),
-                                Toggle::make('is_visible')
-                                    ->label('Visible')
-                                    ->default(true),
-                            ])
-                            ->itemLabel(fn (array $state): ?string => $state['body']['en'] ?? null)
-                            ->columns(1)
-                            ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),
             ]);
@@ -120,20 +94,6 @@ class TradeStoryResource extends Resource
             TextInput::make("headline_line_two.{$locale}")->label('Headline line two')->required()->maxLength(120),
             TextInput::make("headline_line_three.{$locale}")->label('Headline line three')->required()->maxLength(120),
             TextInput::make("headline_line_four.{$locale}")->label('Headline line four')->required()->maxLength(120),
-        ];
-    }
-
-    /**
-     * @return array<int, Textarea>
-     */
-    private static function paragraphFields(string $locale): array
-    {
-        return [
-            Textarea::make("body.{$locale}")
-                ->label('Body')
-                ->required()
-                ->rows(4)
-                ->maxLength(520),
         ];
     }
 }

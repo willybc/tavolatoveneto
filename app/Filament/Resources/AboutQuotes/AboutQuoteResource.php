@@ -29,6 +29,8 @@ class AboutQuoteResource extends Resource
 
     protected static ?string $navigationLabel = 'Quote';
 
+    protected static ?string $navigationParentItem = 'Page Content';
+
     public static function form(Schema $schema): Schema
     {
         return $schema

@@ -26,7 +26,7 @@ class AboutCertificationItemResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'About Us';
 
-    protected static ?int $navigationSort = 100;
+    protected static ?int $navigationSort = 50;
 
     protected static ?string $navigationLabel = 'Certification Items';
 

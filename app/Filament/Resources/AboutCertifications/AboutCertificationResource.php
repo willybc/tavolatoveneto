@@ -27,7 +27,9 @@ class AboutCertificationResource extends Resource
 
     protected static ?int $navigationSort = 90;
 
-    protected static ?string $navigationLabel = 'Certifications';
+    protected static ?string $navigationLabel = 'Certifications Header';
+
+    protected static ?string $navigationParentItem = 'Page Content';
 
     public static function form(Schema $schema): Schema
     {

@@ -33,7 +33,7 @@ class AboutHeroResource extends Resource
 
     protected static ?int $navigationSort = 10;
 
-    protected static ?string $navigationLabel = 'Hero';
+    protected static ?string $navigationLabel = 'Page Content';
 
     protected static ?string $modelLabel = 'Hero';
 

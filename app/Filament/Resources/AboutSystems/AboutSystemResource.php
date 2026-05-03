@@ -27,7 +27,9 @@ class AboutSystemResource extends Resource
 
     protected static ?int $navigationSort = 50;
 
-    protected static ?string $navigationLabel = 'System';
+    protected static ?string $navigationLabel = 'System Header';
+
+    protected static ?string $navigationParentItem = 'Page Content';
 
     public static function form(Schema $schema): Schema
     {
