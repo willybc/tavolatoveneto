@@ -28,7 +28,7 @@ class TradeOfferItemResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Trade';
 
-    protected static ?int $navigationSort = 70;
+    protected static ?int $navigationSort = 50;
 
     protected static ?string $navigationLabel = 'Offer Items';
 

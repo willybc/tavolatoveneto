@@ -29,7 +29,7 @@ class TradeHowItWorksResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Trade';
 
-    protected static ?int $navigationSort = 80;
+    protected static ?int $navigationSort = 60;
 
     protected static ?string $navigationLabel = 'How It Works';
 

@@ -30,9 +30,9 @@ class TradeSystemResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Trade';
 
-    protected static ?int $navigationSort = 50;
+    protected static ?int $navigationSort = 30;
 
-    protected static ?string $navigationLabel = 'System';
+    protected static ?string $navigationLabel = 'System Items';
 
     public static function form(Schema $schema): Schema
     {

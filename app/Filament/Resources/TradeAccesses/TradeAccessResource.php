@@ -26,9 +26,11 @@ class TradeAccessResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Trade';
 
-    protected static ?int $navigationSort = 60;
+    protected static ?int $navigationSort = 40;
 
-    protected static ?string $navigationLabel = 'Access';
+    protected static ?string $navigationLabel = 'Trade Access';
+
+    protected static ?string $navigationParentItem = 'Page Content';
 
     public static function form(Schema $schema): Schema
     {

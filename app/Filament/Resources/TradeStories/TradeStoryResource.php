@@ -33,6 +33,8 @@ class TradeStoryResource extends Resource
 
     protected static ?string $navigationLabel = 'Story';
 
+    protected static ?string $navigationParentItem = 'Page Content';
+
     public static function form(Schema $schema): Schema
     {
         return $schema
