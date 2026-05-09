@@ -1,0 +1,63 @@
+name: Deploy
+
+on:
+    push:
+        branches:
+            - main
+
+concurrency:
+    group: deploy-production
+    cancel-in-progress: true
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        environment: Production
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v6
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  tools: composer:v2
+
+            - name: Setup Node
+              uses: actions/setup-node@v6
+              with:
+                  node-version: '22'
+                  cache: npm
+
+            - name: Add Flux Credentials Loaded From ENV
+              run: composer config http-basic.composer.fluxui.dev "${{ secrets.FLUX_USERNAME }}" "${{ secrets.FLUX_LICENSE_KEY }}"
+
+            - name: Install PHP Dependencies
+              run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+            - name: Install Node Dependencies
+              run: npm ci
+
+            - name: Build Assets
+              run: npm run build
+
+            - name: Deploy to VPS
+              uses: easingthemes/ssh-deploy@v4
+              with:
+                  SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+                  REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+                  REMOTE_USER: ${{ secrets.REMOTE_USER }}
+                  REMOTE_PORT: ${{ secrets.REMOTE_PORT }}
+                  SOURCE: ./
+                  TARGET: ${{ secrets.DEPLOY_PATH }}
+                  ARGS: -rlgoDzvc --delete
+                  EXCLUDE: '/.git/, /.github/, /node_modules/, /storage/, /public/storage/, /database/database.sqlite, /.env, /auth.json, /.phpunit.cache/, /.phpunit.result.cache'
+                  SCRIPT_AFTER: |
+                      cd ${{ secrets.DEPLOY_PATH }}
+                      php artisan storage:link --force
+                      php artisan migrate --force
+                      php artisan config:cache
+                      php artisan route:cache
+                      php artisan view:cache
+                      php artisan event:cache
