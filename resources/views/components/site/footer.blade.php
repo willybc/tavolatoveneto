@@ -9,6 +9,21 @@
     $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
     $contactPhoneHref = preg_replace('/[^+0-9]/', '', $contactPhone);
     $copyright = data_get($siteSettings?->copyright, $locale) ?: __('site.footer.copyright');
+    $defaultLocale = config('app.locale');
+    $homeUrl = $locale === $defaultLocale
+        ? route('home')
+        : route('localized.home', ['locale' => $locale]);
+    $resolveLinkUrl = function (?string $url) use ($homeUrl): string {
+        if (! is_string($url) || $url === '') {
+            return '#';
+        }
+
+        if (str_starts_with($url, '#') && ! request()->routeIs('home', 'localized.home')) {
+            return "{$homeUrl}{$url}";
+        }
+
+        return $url;
+    };
 
     $fallbackLinks = fn (string $section, string $url = '#'): \Illuminate\Support\Collection => collect(__('site.footer.'.$section.'.items'))
         ->map(fn (string $label): array => [
@@ -40,7 +55,7 @@
 
                 <nav class="flex max-w-[620px] flex-wrap items-center gap-x-3 gap-y-3 font-alt text-[28px] font-normal leading-[1.2] tracking-normal" aria-label="{{ __('site.footer.collections.heading') }}">
                     @foreach ($collectionsLinks as $link)
-                        <a href="{{ data_get($link, 'url') }}" class="{{ $loop->iteration === 2 ? 'relative pb-3' : '' }}">
+                        <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="{{ $loop->iteration === 2 ? 'relative pb-3' : '' }}">
                             <span class="relative z-10">{{ data_get($link, "label.{$locale}") }}</span>
                             @if ($loop->iteration === 2)
                                 <span class="absolute bottom-0 left-0 h-3 w-full bg-accent-soft/40" aria-hidden="true"></span>
@@ -56,7 +71,7 @@
 
             <nav class="flex flex-wrap gap-x-6 gap-y-3 font-alt text-[12px] font-medium uppercase leading-[1.4] tracking-[0.15em]" aria-label="{{ __('site.footer.legal.heading') }}">
                 @foreach ($legalLinks as $link)
-                    <a href="{{ data_get($link, 'url') }}">{{ data_get($link, "label.{$locale}") }}</a>
+                    <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}">{{ data_get($link, "label.{$locale}") }}</a>
                 @endforeach
             </nav>
         </div>
@@ -81,7 +96,7 @@
 
                     <nav class="flex flex-col gap-5 font-alt text-[14px] font-normal leading-[1.4]" aria-label="{{ __('site.footer.applications.heading') }}">
                         @foreach ($applicationsLinks as $link)
-                            <a href="{{ data_get($link, 'url') }}">{{ data_get($link, "label.{$locale}") }}</a>
+                            <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}">{{ data_get($link, "label.{$locale}") }}</a>
                         @endforeach
                     </nav>
                 </div>
@@ -93,7 +108,7 @@
 
                     <nav class="flex flex-col gap-5 font-alt text-[14px] font-normal leading-[1.4]" aria-label="{{ __('site.footer.trade.heading') }}">
                         @foreach ($tradeLinks as $link)
-                            <a href="{{ data_get($link, 'url') }}">{{ data_get($link, "label.{$locale}") }}</a>
+                            <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}">{{ data_get($link, "label.{$locale}") }}</a>
                         @endforeach
                     </nav>
                 </div>
