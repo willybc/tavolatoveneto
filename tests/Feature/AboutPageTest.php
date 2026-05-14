@@ -38,14 +38,14 @@ class AboutPageTest extends TestCase
         $response->assertSee('Tavolato Veneto was built around a different standard: long-term material performance.');
     }
 
-    public function test_about_page_header_links_collections_back_to_home_and_keeps_about_link_local(): void
+    public function test_about_page_header_links_collections_page_and_keeps_about_link_local(): void
     {
         $this->seedAboutPage();
 
         $response = $this->get(route('about'));
 
         $response->assertOk();
-        $response->assertSee('href="'.route('home').'#collections"', false);
+        $response->assertSee('href="'.route('collections').'"', false);
         $response->assertSee('href="'.route('about').'"', false);
     }
 

@@ -1,0 +1,70 @@
+@props([
+    'images',
+])
+
+@php
+    $locale = app()->getLocale();
+    $fallbackLocale = config('app.fallback_locale');
+    $localized = fn ($value): string => data_get($value, $locale) ?: data_get($value, $fallbackLocale) ?: '';
+    $galleryItems = collect($images)
+        ->map(function ($image) use ($localized): array {
+            if (is_string($image)) {
+                return [
+                    'src' => \App\Support\PublicImage::url($image, 'images/gallery/dining.png'),
+                    'alt' => '',
+                ];
+            }
+
+            return [
+                'src' => \App\Support\PublicImage::url($image->image_path, 'images/gallery/dining.png'),
+                'alt' => $localized($image->alt_text),
+            ];
+        })
+        ->filter(fn (array $slide): bool => $slide['src'] !== '')
+        ->values();
+    $slides = $galleryItems->take(2)->values();
+    $thumbnails = $galleryItems->slice(1, 4)->values();
+@endphp
+
+@if ($slides->isNotEmpty())
+    <section class="bg-surface-dark" data-collection-carousel>
+        <div class="relative h-[560px] overflow-hidden md:h-[800px]">
+            @foreach ($slides as $slide)
+                <img
+                    src="{{ $slide['src'] }}"
+                    alt="{{ $slide['alt'] }}"
+                    class="{{ $loop->first ? 'opacity-100' : 'opacity-0' }} absolute inset-0 size-full object-cover object-center transition-opacity duration-300"
+                    data-carousel-slide
+                >
+            @endforeach
+
+            @if ($slides->count() > 1)
+                <div class="absolute bottom-16 left-1/2 flex -translate-x-1/2 items-center gap-6">
+                    @foreach ($slides as $slide)
+                        <button
+                            type="button"
+                            class="{{ $loop->first ? 'size-5 bg-surface' : 'size-4 border border-surface/80' }} block rounded-full"
+                            aria-label="Show image {{ $loop->iteration }}"
+                            data-carousel-dot
+                        ></button>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
+        @if ($thumbnails->isNotEmpty())
+            <div class="grid gap-0.5 md:grid-cols-4">
+                @foreach ($thumbnails as $thumbnail)
+                    <div class="relative aspect-square overflow-hidden">
+                        <img
+                            src="{{ $thumbnail['src'] }}"
+                            alt="{{ $thumbnail['alt'] }}"
+                            class="absolute inset-0 size-full object-cover object-center"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/0 to-black/60"></div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </section>
+@endif

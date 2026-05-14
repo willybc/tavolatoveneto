@@ -46,35 +46,78 @@ class CollectionPageContentResource extends Resource
     {
         return $schema
             ->components([
-                Tabs::make('Hero content')
+                Tabs::make('Page sections')
                     ->tabs([
-                        Tab::make('English')->schema(static::heroFields('en')),
-                        Tab::make('Italian')->schema(static::heroFields('it')),
-                        Tab::make('Russian')->schema(static::heroFields('ru')),
-                    ])
-                    ->columnSpanFull(),
-                Section::make('Hero media')
-                    ->schema([
-                        Placeholder::make('current_image')
-                            ->label('Current image')
-                            ->content(fn (?CollectionPage $record): HtmlString => static::imagePreview($record?->hero_image_path, 'images/collections/hero.png'))
-                            ->columnSpanFull(),
-                        FileUpload::make('hero_image_path')
-                            ->label('Hero image')
-                            ->disk('public')
-                            ->directory('collections')
-                            ->visibility('public')
-                            ->image()
-                            ->imagePreviewHeight('260')
-                            ->previewable()
-                            ->openable()
-                            ->downloadable()
-                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                            ->maxSize(8192)
-                            ->required(fn (?CollectionPage $record): bool => blank($record?->hero_image_path))
-                            ->dehydrated(fn ($state): bool => filled($state))
-                            ->columnSpanFull(),
-                        Toggle::make('is_visible')->label('Page visible')->default(true),
+                        Tab::make('Hero')
+                            ->schema([
+                                Tabs::make('Hero content')
+                                    ->tabs(static::localizedTabs(fn (string $locale): array => static::heroFields($locale)))
+                                    ->columnSpanFull(),
+                                Section::make('Hero media')
+                                    ->schema([
+                                        Placeholder::make('current_image')
+                                            ->label('Current image')
+                                            ->content(fn (?CollectionPage $record): HtmlString => static::imagePreview($record?->hero_image_path, 'images/collections/hero.png'))
+                                            ->columnSpanFull(),
+                                        FileUpload::make('hero_image_path')
+                                            ->label('Hero image')
+                                            ->disk('public')
+                                            ->directory('collections')
+                                            ->visibility('public')
+                                            ->image()
+                                            ->imagePreviewHeight('260')
+                                            ->previewable()
+                                            ->openable()
+                                            ->downloadable()
+                                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                            ->maxSize(8192)
+                                            ->required(fn (?CollectionPage $record): bool => blank($record?->hero_image_path))
+                                            ->dehydrated(fn ($state): bool => filled($state))
+                                            ->columnSpanFull(),
+                                        Toggle::make('is_visible')->label('Page visible')->default(true),
+                                    ])
+                                    ->columnSpanFull(),
+                            ]),
+                        Tab::make('Story')
+                            ->schema([
+                                Tabs::make('Story content')
+                                    ->tabs(static::localizedTabs(fn (string $locale): array => static::storyFields($locale)))
+                                    ->columnSpanFull(),
+                            ]),
+                        Tab::make('Collections Grid')
+                            ->schema([
+                                Tabs::make('Collections grid content')
+                                    ->tabs(static::localizedTabs(fn (string $locale): array => static::collectionsGridFields($locale)))
+                                    ->columnSpanFull(),
+                                Section::make('Action')
+                                    ->schema([
+                                        TextInput::make('collections_cta_url')->label('CTA URL')->required()->maxLength(255),
+                                    ])
+                                    ->columnSpanFull(),
+                            ]),
+                        Tab::make('Finish')
+                            ->schema([
+                                Tabs::make('Finish content')
+                                    ->tabs(static::localizedTabs(fn (string $locale): array => static::finishFields($locale)))
+                                    ->columnSpanFull(),
+                                Section::make('Action')
+                                    ->schema([
+                                        TextInput::make('finish_cta_url')->label('CTA URL')->required()->maxLength(255),
+                                    ])
+                                    ->columnSpanFull(),
+                            ]),
+                        Tab::make('Specifications')
+                            ->schema([
+                                Tabs::make('Specification heading')
+                                    ->tabs(static::localizedTabs(fn (string $locale): array => static::specificationFields($locale)))
+                                    ->columnSpanFull(),
+                            ]),
+                        Tab::make('SEO')
+                            ->schema([
+                                Tabs::make('SEO content')
+                                    ->tabs(static::localizedTabs(fn (string $locale): array => static::seoFields($locale)))
+                                    ->columnSpanFull(),
+                            ]),
                     ])
                     ->columnSpanFull(),
             ]);
@@ -126,6 +169,79 @@ class CollectionPageContentResource extends Resource
         return [
             TextInput::make("hero_title.{$locale}")->label('Title')->required()->maxLength(120),
             Textarea::make("hero_body.{$locale}")->label('Body')->required()->rows(3)->maxLength(260),
+        ];
+    }
+
+    /**
+     * @return array<int, Textarea>
+     */
+    private static function storyFields(string $locale): array
+    {
+        return [
+            Textarea::make("story_headline.{$locale}")->label('Headline')->required()->rows(3)->maxLength(160),
+            Textarea::make("story_paragraph_one.{$locale}")->label('Paragraph one')->required()->rows(4)->maxLength(420),
+            Textarea::make("story_paragraph_two.{$locale}")->label('Paragraph two')->required()->rows(3)->maxLength(260),
+        ];
+    }
+
+    /**
+     * @return array<int, TextInput>
+     */
+    private static function collectionsGridFields(string $locale): array
+    {
+        return [
+            TextInput::make("collections_eyebrow.{$locale}")->label('Eyebrow')->required()->maxLength(80),
+            TextInput::make("collections_cta_label.{$locale}")->label('CTA label')->required()->maxLength(120),
+        ];
+    }
+
+    /**
+     * @return array<int, TextInput|Textarea>
+     */
+    private static function finishFields(string $locale): array
+    {
+        return [
+            TextInput::make("finish_eyebrow.{$locale}")->label('Eyebrow')->required()->maxLength(80),
+            TextInput::make("finish_headline_first.{$locale}")->label('Headline first line')->required()->maxLength(120),
+            TextInput::make("finish_headline_emphasis.{$locale}")->label('Headline emphasis')->required()->maxLength(120),
+            Textarea::make("finish_headline_rest.{$locale}")->label('Headline rest')->required()->rows(2)->maxLength(160),
+            Textarea::make("finish_body.{$locale}")->label('Body')->required()->rows(4)->maxLength(520),
+            TextInput::make("finish_cta_label.{$locale}")->label('CTA label')->required()->maxLength(120),
+        ];
+    }
+
+    /**
+     * @return array<int, TextInput>
+     */
+    private static function specificationFields(string $locale): array
+    {
+        return [
+            TextInput::make("specifications_eyebrow.{$locale}")->label('Eyebrow')->required()->maxLength(80),
+        ];
+    }
+
+    /**
+     * @return array<int, TextInput|Textarea>
+     */
+    private static function seoFields(string $locale): array
+    {
+        return [
+            TextInput::make("meta_title.{$locale}")->label('Meta title')->required()->maxLength(120),
+            Textarea::make("meta_description.{$locale}")->label('Meta description')->required()->rows(3)->maxLength(220),
+            TextInput::make("image_alt.{$locale}")->label('Hero image alt text')->required()->maxLength(180),
+        ];
+    }
+
+    /**
+     * @param  callable(string): array<int, mixed>  $fields
+     * @return array<int, Tab>
+     */
+    private static function localizedTabs(callable $fields): array
+    {
+        return [
+            Tab::make('English')->schema($fields('en')),
+            Tab::make('Italian')->schema($fields('it')),
+            Tab::make('Russian')->schema($fields('ru')),
         ];
     }
 

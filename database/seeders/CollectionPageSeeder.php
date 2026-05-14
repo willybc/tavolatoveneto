@@ -9,7 +9,7 @@ class CollectionPageSeeder extends Seeder
 {
     public function run(): void
     {
-        CollectionPage::query()->firstOrCreate(
+        CollectionPage::query()->updateOrCreate(
             ['id' => 1],
             [
                 'meta_title' => [
@@ -27,31 +27,31 @@ class CollectionPageSeeder extends Seeder
                     'it' => 'Interno dining con pavimento e arredi in legno Tavolato Veneto',
                     'ru' => 'Обеденный интерьер с деревянным полом и мебелью Tavolato Veneto',
                 ],
-                'hero_image_path' => 'images/collections/hero.png',
+                'hero_image_path' => 'images/collections/wide-planks/hero.png',
                 'hero_title' => [
-                    'en' => 'Collections',
-                    'it' => 'Collezioni',
-                    'ru' => 'Коллекции',
+                    'en' => "One material.\nEvery surface.",
+                    'it' => "Un materiale.\nOgni superficie.",
+                    'ru' => "Один материал.\nЛюбая поверхность.",
                 ],
                 'hero_body' => [
-                    'en' => 'Precision-milled in Veneto — each collection available in custom formats, dimensions, and sapwood-free selection',
-                    'it' => 'Fresate con precisione in Veneto: ogni collezione e disponibile in formati, dimensioni e selezione senza alburno personalizzati',
-                    'ru' => 'Точная обработка в Венето — каждая коллекция доступна в индивидуальных форматах, размерах и отборе без заболони',
+                    'en' => 'Precision-crafted in Veneto — produced from the same batch for complete material continuity.',
+                    'it' => 'Realizzato con precisione in Veneto: prodotto dallo stesso lotto per una continuita materica completa.',
+                    'ru' => 'Точное производство в Венето — из одной партии для полной непрерывности материала.',
                 ],
                 'story_headline' => [
-                    'en' => "One material\nsystem.\nEvery surface.",
-                    'it' => "Un sistema\nmaterico.\nOgni superficie.",
-                    'ru' => "Одна система\nматериала.\nЛюбая поверхность.",
+                    'en' => "Six collections.\nOne material system.",
+                    'it' => "Sei collezioni.\nUn sistema materico.",
+                    'ru' => "Шесть коллекций.\nОдна система материала.",
                 ],
                 'story_paragraph_one' => [
-                    'en' => 'Every collection is produced from the same batch and finish, ensuring complete chromatic continuity across planks, patterns, stairs, and wall panels.',
-                    'it' => 'Ogni collezione e prodotta dallo stesso lotto e con la stessa finitura, assicurando completa continuita cromatica tra listoni, motivi, scale e pannelli parete.',
-                    'ru' => 'Каждая коллекция производится из одной партии и с одним покрытием, обеспечивая полную хроматическую непрерывность между досками, узорами, лестницами и стеновыми панелями.',
+                    'en' => "One material. One production run.\nContinuity across every surface.",
+                    'it' => "Un materiale. Un unico lotto produttivo.\nContinuita su ogni superficie.",
+                    'ru' => "Один материал. Один производственный цикл.\nНепрерывность на каждой поверхности.",
                 ],
                 'story_paragraph_two' => [
-                    'en' => 'This is what makes Tavolato Veneto a material system — not a product catalogue.',
-                    'it' => 'Questo rende Tavolato Veneto un sistema materico, non un catalogo prodotti.',
-                    'ru' => 'Именно это делает Tavolato Veneto системой материала, а не каталогом продуктов.',
+                    'en' => null,
+                    'it' => null,
+                    'ru' => null,
                 ],
                 'collections_eyebrow' => [
                     'en' => 'Collections',
@@ -59,42 +59,42 @@ class CollectionPageSeeder extends Seeder
                     'ru' => 'Коллекции',
                 ],
                 'collections_cta_label' => [
-                    'en' => 'Explore the design catalog',
-                    'it' => 'Esplora il catalogo design',
-                    'ru' => 'Открыть дизайн-каталог',
+                    'en' => 'Request trade access',
+                    'it' => 'Richiedi accesso trade',
+                    'ru' => 'Запросить trade access',
                 ],
-                'collections_cta_url' => '#contact',
+                'collections_cta_url' => '/trade',
                 'finish_eyebrow' => [
-                    'en' => 'The finish',
-                    'it' => 'La finitura',
-                    'ru' => 'Покрытие',
+                    'en' => '',
+                    'it' => '',
+                    'ru' => '',
                 ],
                 'finish_headline_first' => [
-                    'en' => 'Naturally',
-                    'it' => 'Naturalmente',
-                    'ru' => 'Естественно',
+                    'en' => 'One batch.',
+                    'it' => 'Un lotto.',
+                    'ru' => 'Одна партия.',
                 ],
                 'finish_headline_emphasis' => [
-                    'en' => 'dried.',
-                    'it' => 'essiccata.',
-                    'ru' => 'высушено.',
+                    'en' => 'Every surface.',
+                    'it' => 'Ogni superficie.',
+                    'ru' => 'Любая поверхность.',
                 ],
                 'finish_headline_rest' => [
-                    'en' => "Integrated,\nnot coated.",
-                    'it' => "Integrata,\nnon rivestita.",
-                    'ru' => "Интегрировано,\nне нанесено.",
+                    'en' => null,
+                    'it' => null,
+                    'ru' => null,
                 ],
                 'finish_body' => [
-                    'en' => "A slow-curing process that allows the finish to penetrate the wood fiber — becoming part of the material rather than sitting on the surface.\nNo artificial surface film. Greater resistance to stains and everyday wear.",
-                    'it' => "Un processo di lenta maturazione che consente alla finitura di penetrare nella fibra del legno, diventando parte del materiale invece di restare in superficie.\nNessun film superficiale artificiale. Maggiore resistenza alle macchie e all’usura quotidiana.",
-                    'ru' => "Медленный процесс отверждения позволяет покрытию проникать в волокна древесины и становиться частью материала, а не оставаться на поверхности.\nБез искусственной поверхностной пленки. Более высокая стойкость к пятнам и ежедневному износу.",
+                    'en' => 'All collections are produced from the same batch of European Oak for each project — ensuring complete consistency across floors, vertical surfaces, stairs, and patterns.',
+                    'it' => 'Tutte le collezioni sono prodotte dallo stesso lotto di rovere europeo per ogni progetto, garantendo coerenza completa tra pavimenti, superfici verticali, scale e motivi.',
+                    'ru' => 'Все коллекции производятся из одной партии европейского дуба для каждого проекта, обеспечивая полную согласованность полов, вертикальных поверхностей, лестниц и узоров.',
                 ],
                 'finish_cta_label' => [
-                    'en' => 'Request samples',
-                    'it' => 'Richiedi campioni',
-                    'ru' => 'Запросить образцы',
+                    'en' => '',
+                    'it' => '',
+                    'ru' => '',
                 ],
-                'finish_cta_url' => '#contact',
+                'finish_cta_url' => '/trade',
                 'specifications_eyebrow' => [
                     'en' => 'Specification data',
                     'it' => 'Dati di specifica',

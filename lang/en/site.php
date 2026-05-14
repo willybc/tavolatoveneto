@@ -358,6 +358,7 @@ return [
         'end' => ', not just how they look on installation day."',
     ],
     'collections' => [
+        'all' => 'All collections',
         'eyebrow' => 'Collections',
         'cta' => 'Explore the design catalog',
         'items' => [

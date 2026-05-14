@@ -16,39 +16,37 @@ class CollectionSpecificationItemSeeder extends Seeder
             return;
         }
 
-        $items = $collectionPage->specifications ?: [
+        $items = [
             [
-                'label' => ['en' => 'Drying process', 'it' => 'Processo di essiccazione', 'ru' => 'Процесс сушки'],
-                'value' => ['en' => 'Natural dry — 36 hours', 'it' => 'Essiccazione naturale — 36 ore', 'ru' => 'Естественная сушка — 36 часов'],
+                'label' => ['en' => 'Same oak · Same finish · Same production run', 'it' => 'Stesso rovere · Stessa finitura · Stesso lotto produttivo', 'ru' => 'Тот же дуб · Та же отделка · Та же производственная партия'],
+                'value' => ['en' => null, 'it' => null, 'ru' => null],
             ],
             [
-                'label' => ['en' => 'Surface treatment', 'it' => 'Trattamento superficie', 'ru' => 'Обработка поверхности'],
-                'value' => ['en' => 'Integrated, not surface-applied', 'it' => 'Integrato, non applicato in superficie', 'ru' => 'Интегрированная, не поверхностная'],
+                'label' => ['en' => 'Custom formats and dimensions on request', 'it' => 'Formati e dimensioni personalizzati su richiesta', 'ru' => 'Индивидуальные форматы и размеры по запросу'],
+                'value' => ['en' => null, 'it' => null, 'ru' => null],
             ],
             [
-                'label' => ['en' => 'Origin', 'it' => 'Origine', 'ru' => 'Происхождение'],
-                'value' => ['en' => '100% crafted in Veneto, Italy', 'it' => '100% realizzato in Veneto, Italia', 'ru' => '100% изготовлено в Венето, Италия'],
+                'label' => ['en' => '10-12 week production timeline', 'it' => 'Tempistiche produttive 10-12 settimane', 'ru' => 'Срок производства 10-12 недель'],
+                'value' => ['en' => null, 'it' => null, 'ru' => null],
             ],
             [
-                'label' => ['en' => 'Grading', 'it' => 'Selezione', 'ru' => 'Сортировка'],
-                'value' => ['en' => 'Sapwood-free European oak selection', 'it' => 'Rovere europeo senza alburno', 'ru' => 'Европейский дуб без заболони'],
-            ],
-            [
-                'label' => ['en' => 'Production', 'it' => 'Produzione', 'ru' => 'Производство'],
-                'value' => ['en' => 'Per project · 10-12 week timeline', 'it' => 'Per progetto · tempistiche 10-12 settimane', 'ru' => 'Под проект · срок 10-12 недель'],
-            ],
-            [
-                'label' => ['en' => 'Certification', 'it' => 'Certificazione', 'ru' => 'Сертификация'],
-                'value' => ['en' => 'CARB Phase 2 Certified', 'it' => 'CARB Phase 2 Certified', 'ru' => 'CARB Phase 2 Certified'],
-            ],
-            [
-                'label' => ['en' => 'Custom formats', 'it' => 'Formati personalizzati', 'ru' => 'Индивидуальные форматы'],
-                'value' => ['en' => 'Available on request', 'it' => 'Disponibili su richiesta', 'ru' => 'Доступны по запросу'],
+                'label' => ['en' => 'CARB Phase 2 · FSC Certified · Made in Veneto', 'it' => 'CARB Phase 2 · FSC Certified · Made in Veneto', 'ru' => 'CARB Phase 2 · FSC Certified · Made in Veneto'],
+                'value' => ['en' => null, 'it' => null, 'ru' => null],
             ],
         ];
 
+        $sortOrders = collect($items)
+            ->keys()
+            ->map(fn (int $index): int => ($index + 1) * 10)
+            ->all();
+
+        CollectionSpecificationItem::query()
+            ->whereBelongsTo($collectionPage, 'page')
+            ->whereNotIn('sort_order', $sortOrders)
+            ->update(['is_visible' => false]);
+
         foreach ($items as $index => $item) {
-            CollectionSpecificationItem::query()->firstOrCreate(
+            CollectionSpecificationItem::query()->updateOrCreate(
                 [
                     'collection_page_id' => $collectionPage->id,
                     'sort_order' => ($index + 1) * 10,

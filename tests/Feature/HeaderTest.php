@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Collection;
+use App\Models\CollectionDetailSpecification;
+use App\Models\CollectionFinish;
+use App\Models\CollectionGalleryItem;
 use App\Models\CollectionPage;
-use App\Models\CollectionPageItem;
 use App\Models\CollectionSpecificationItem;
 use App\Models\HeaderLink;
 use App\Models\HomePhrase;
@@ -133,7 +136,8 @@ class HeaderTest extends TestCase
             'is_visible' => true,
         ]);
 
-        CollectionPageItem::query()->create([
+        Collection::query()->create([
+            'slug' => 'managed-item',
             'title' => ['en' => 'Managed item'],
             'description' => ['en' => 'Managed item description'],
             'image_path' => 'images/collections/wide-planks.png',
@@ -146,8 +150,84 @@ class HeaderTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Managed Collections');
+        $response->assertSee('All collections');
+        $response->assertSee('Managed story paragraph one');
+        $response->assertSee('Managed finish first');
         $response->assertSee('Managed item');
         $response->assertSee('Managed spec value');
         $response->assertSee('#managed-catalog');
+    }
+
+    public function test_collection_detail_page_uses_collection_specific_content(): void
+    {
+        CollectionPage::query()->create([
+            'meta_title' => ['en' => 'Managed collections title'],
+            'meta_description' => ['en' => 'Managed collections description'],
+            'image_alt' => ['en' => 'Managed hero image alt'],
+            'hero_image_path' => 'images/collections/hero.png',
+            'hero_title' => ['en' => "Managed hero\nheadline"],
+            'hero_body' => ['en' => 'Managed hero body'],
+            'collections_cta_label' => ['en' => 'Managed hero CTA'],
+            'collections_cta_url' => '#managed-hero',
+            'specifications_eyebrow' => ['en' => 'Managed specifications'],
+            'is_visible' => true,
+        ]);
+
+        $collection = Collection::query()->create([
+            'slug' => 'wide-planks',
+            'title' => ['en' => 'Wide Planks'],
+            'description' => ['en' => 'Managed detail description'],
+            'image_path' => 'images/collections/wide-planks.png',
+            'layout_variant' => 'featured',
+            'detail_eyebrow' => ['en' => '01 — Wide Planks'],
+            'detail_headline' => ['en' => "Extended format.\nUninterrupted surfaces."],
+            'detail_body' => ['en' => 'Managed detail body'],
+            'detail_cta_label' => ['en' => 'Managed samples CTA'],
+            'detail_cta_url' => '#managed-samples',
+            'finishes_headline' => ['en' => 'Managed finishes'],
+            'finishes_body' => ['en' => 'Managed finishes body'],
+            'quote_image_path' => 'images/collections/wide-planks.png',
+            'quote_text' => ['en' => 'Managed quote'],
+            'quote_context' => ['en' => 'Managed quote context'],
+            'quote_details' => ['en' => 'Managed quote details'],
+            'sort_order' => 10,
+            'is_visible' => true,
+        ]);
+
+        CollectionDetailSpecification::query()->create([
+            'collection_id' => $collection->id,
+            'label' => ['en' => 'Managed construction'],
+            'value' => ['en' => 'Managed construction value'],
+            'sort_order' => 10,
+            'is_visible' => true,
+        ]);
+
+        CollectionGalleryItem::query()->create([
+            'collection_id' => $collection->id,
+            'image_path' => 'images/gallery/dining.png',
+            'alt_text' => ['en' => 'Managed gallery image'],
+            'sort_order' => 10,
+            'is_visible' => true,
+        ]);
+
+        CollectionFinish::query()->create([
+            'collection_id' => $collection->id,
+            'name' => ['en' => 'Managed finish'],
+            'subtitle' => ['en' => 'Managed finish subtitle'],
+            'description' => ['en' => 'Managed finish description'],
+            'image_path' => 'images/collections/wide-planks.png',
+            'sort_order' => 10,
+            'is_visible' => true,
+        ]);
+
+        $response = $this->get(route('collections.show', ['collection' => $collection]));
+
+        $response->assertOk();
+        $response->assertSee('01 — Wide Planks');
+        $response->assertSee('Managed detail body');
+        $response->assertSee('Managed construction value');
+        $response->assertSee('Managed finishes');
+        $response->assertSee('Managed quote');
+        $response->assertSee('href="'.route('collections.show', ['collection' => $collection]).'"', false);
     }
 }

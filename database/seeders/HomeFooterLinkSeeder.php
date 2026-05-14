@@ -10,10 +10,10 @@ class HomeFooterLinkSeeder extends Seeder
     public function run(): void
     {
         $links = [
-            ['section' => 'collections', 'label' => ['en' => 'Wide Planks', 'it' => 'Tavole larghe', 'ru' => 'Широкие доски'], 'url' => '#collections', 'sort_order' => 10],
-            ['section' => 'collections', 'label' => ['en' => 'White Oak Series', 'it' => 'Serie rovere bianco', 'ru' => 'Серия белого дуба'], 'url' => '#collections', 'sort_order' => 20],
-            ['section' => 'collections', 'label' => ['en' => 'Geometric Inlays', 'it' => 'Intarsi geometrici', 'ru' => 'Геометрические инкрустации'], 'url' => '#collections', 'sort_order' => 30],
-            ['section' => 'collections', 'label' => ['en' => 'Stairs & Treads', 'it' => 'Scale e gradini', 'ru' => 'Лестницы и ступени'], 'url' => '#collections', 'sort_order' => 40],
+            ['section' => 'collections', 'label' => ['en' => 'Wide Planks', 'it' => 'Tavole larghe', 'ru' => 'Широкие доски'], 'url' => '/collections/wide-planks', 'sort_order' => 10],
+            ['section' => 'collections', 'label' => ['en' => 'White Oak Series', 'it' => 'Serie rovere bianco', 'ru' => 'Серия белого дуба'], 'url' => '/collections/white-oak-series', 'sort_order' => 20],
+            ['section' => 'collections', 'label' => ['en' => 'Geometric Inlays', 'it' => 'Intarsi geometrici', 'ru' => 'Геометрические инкрустации'], 'url' => '/collections/geometric-inlays', 'sort_order' => 30],
+            ['section' => 'collections', 'label' => ['en' => 'Stairs & Treads', 'it' => 'Scale e gradini', 'ru' => 'Лестницы и ступени'], 'url' => '/collections/stairs-treads', 'sort_order' => 40],
 
             ['section' => 'applications', 'label' => ['en' => 'Parquet Patterns', 'it' => 'Motivi parquet', 'ru' => 'Паркетные узоры'], 'url' => '#applications', 'sort_order' => 10],
             ['section' => 'applications', 'label' => ['en' => 'Wood Panels', 'it' => 'Pannelli in legno', 'ru' => 'Деревянные панели'], 'url' => '#applications', 'sort_order' => 20],

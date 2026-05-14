@@ -1,6 +1,7 @@
 @props([
     'siteSettings' => null,
     'homeFooterLinks' => collect(),
+    'footerCollections' => collect(),
     'locale' => 'en',
 ])
 
@@ -31,9 +32,23 @@
             'url' => $url,
         ]);
 
-    $collectionsLinks = $homeFooterLinks->get('collections', collect())->isNotEmpty()
+    $localizedValue = fn (mixed $value): ?string => data_get($value, $locale)
+        ?: data_get($value, $defaultLocale)
+        ?: (is_string($value) ? $value : null);
+    $collectionRoute = fn ($collection): string => $locale === $defaultLocale
+        ? route('collections.show', ['collection' => $collection])
+        : route('localized.collections.show', ['locale' => $locale, 'collection' => $collection]);
+    $footerCollectionLinks = collect($footerCollections)
+        ->map(fn ($collection): array => [
+            'label' => [$locale => str_replace("\n", ' ', $localizedValue($collection->title) ?: $collection->slug)],
+            'url' => $collectionRoute($collection),
+        ]);
+
+    $collectionsLinks = $footerCollectionLinks->isNotEmpty()
+        ? $footerCollectionLinks
+        : ($homeFooterLinks->get('collections', collect())->isNotEmpty()
         ? $homeFooterLinks->get('collections')
-        : $fallbackLinks('collections', '#collections');
+        : $fallbackLinks('collections', route('collections')));
     $applicationsLinks = $homeFooterLinks->get('applications', collect())->isNotEmpty()
         ? $homeFooterLinks->get('applications')
         : $fallbackLinks('applications', '#applications');

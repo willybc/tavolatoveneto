@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Collection;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -24,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureViewComposers();
     }
 
     /**
@@ -46,5 +49,21 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    /**
+     * Configure shared data for public Blade components.
+     */
+    protected function configureViewComposers(): void
+    {
+        View::composer('components.site.footer', function ($view): void {
+            $view->with('footerCollections', Collection::query()
+                ->where('is_visible', true)
+                ->where('show_in_footer', true)
+                ->orderBy('footer_sort_order')
+                ->orderBy('sort_order')
+                ->limit(4)
+                ->get());
+        });
     }
 }
