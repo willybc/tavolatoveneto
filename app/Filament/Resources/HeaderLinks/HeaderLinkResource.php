@@ -68,7 +68,8 @@ class HeaderLinkResource extends Resource
                             ->label('Visible')
                             ->default(true),
                     ])
-                    ->columns(4),
+                    ->columns(4)
+                    ->columnSpanFull(),
             ]);
     }
 

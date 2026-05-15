@@ -71,11 +71,9 @@
 
                 <nav class="flex max-w-[690px] flex-wrap items-center gap-x-3 gap-y-3 font-alt text-[25px] font-normal leading-[1.2] tracking-[-0.01em]" aria-label="{{ __('site.footer.collections.heading') }}">
                     @foreach ($collectionsLinks as $link)
-                        <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="{{ $loop->iteration === 3 ? 'relative pb-3' : '' }}">
+                        <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="group relative pb-3">
                             <span class="relative z-10">{{ data_get($link, "label.{$locale}") }}</span>
-                            @if ($loop->iteration === 3)
-                                <span class="absolute bottom-0 left-0 h-3 w-full bg-accent-soft/40" aria-hidden="true"></span>
-                            @endif
+                            <span class="absolute bottom-0 left-0 h-3 w-full bg-accent-soft/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"></span>
                         </a>
 
                         @unless ($loop->last)
@@ -87,7 +85,7 @@
 
             <nav class="flex flex-wrap gap-x-6 gap-y-3 font-alt text-[12px] font-medium uppercase leading-[1.4] tracking-[0.15em]" aria-label="{{ __('site.footer.legal.heading') }}">
                 @foreach ($legalLinks as $link)
-                    <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}">{{ data_get($link, "label.{$locale}") }}</a>
+                    <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors duration-200 hover:text-white">{{ data_get($link, "label.{$locale}") }}</a>
                 @endforeach
             </nav>
         </div>
@@ -101,7 +99,7 @@
 
                     <div class="flex flex-col gap-1 font-alt text-[16px] font-normal leading-normal tracking-[0.15em]">
                         <a href="tel:{{ $contactPhoneHref }}" class="text-accent-deep">{{ $contactPhone }}</a>
-                        <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
+                        <a href="mailto:{{ $contactEmail }}" class="transition-colors duration-200 hover:text-white">{{ $contactEmail }}</a>
                     </div>
                 </div>
 
@@ -112,7 +110,7 @@
 
                     <nav class="flex flex-col gap-5 font-alt text-[14px] font-normal leading-[1.4]" aria-label="{{ __('site.footer.applications.heading') }}">
                         @foreach ($applicationsLinks as $link)
-                            <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}">{{ data_get($link, "label.{$locale}") }}</a>
+                            <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors duration-200 hover:text-white">{{ data_get($link, "label.{$locale}") }}</a>
                         @endforeach
                     </nav>
                 </div>
@@ -124,7 +122,7 @@
 
                     <nav class="flex flex-col gap-5 font-alt text-[14px] font-normal leading-[1.4]" aria-label="{{ __('site.footer.trade.heading') }}">
                         @foreach ($tradeLinks as $link)
-                            <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}">{{ data_get($link, "label.{$locale}") }}</a>
+                            <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors duration-200 hover:text-white">{{ data_get($link, "label.{$locale}") }}</a>
                         @endforeach
                     </nav>
                 </div>

@@ -52,6 +52,7 @@ class CollectionResource extends Resource
                         Tab::make('Russian')->schema(static::localizedFields('ru')),
                     ])
                     ->columnSpanFull(),
+
                 Section::make('Image')
                     ->schema([
                         Placeholder::make('current_image')
@@ -75,6 +76,7 @@ class CollectionResource extends Resource
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),
+
                 Section::make('Detail hero')
                     ->schema([
                         Placeholder::make('current_hero_image')
@@ -97,6 +99,69 @@ class CollectionResource extends Resource
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),
+
+                Section::make('Detail section')
+                    ->description('Content for the left panel of the detail/specifications section.')
+                    ->schema([
+                        TextInput::make('detail_cta_url')
+                            ->label('CTA URL')
+                            ->maxLength(120)
+                            ->placeholder('/contact')
+                            ->columnSpanFull(),
+                        Tabs::make('detail_locale')
+                            ->tabs([
+                                Tab::make('English')->schema(static::detailLocalizedFields('en')),
+                                Tab::make('Italian')->schema(static::detailLocalizedFields('it')),
+                                Tab::make('Russian')->schema(static::detailLocalizedFields('ru')),
+                            ])
+                            ->columnSpanFull(),
+                    ])
+                    ->columnSpanFull(),
+
+                Section::make('Finishes / Patterns section')
+                    ->description('Leave empty to hide this section on the detail page.')
+                    ->schema([
+                        Tabs::make('finishes_locale')
+                            ->tabs([
+                                Tab::make('English')->schema(static::finishesLocalizedFields('en')),
+                                Tab::make('Italian')->schema(static::finishesLocalizedFields('it')),
+                                Tab::make('Russian')->schema(static::finishesLocalizedFields('ru')),
+                            ])
+                            ->columnSpanFull(),
+                    ])
+                    ->columnSpanFull(),
+
+                Section::make('Quote / Phrase section')
+                    ->description('Leave quote text empty to hide this section.')
+                    ->schema([
+                        Placeholder::make('current_quote_image')
+                            ->label('Current quote image')
+                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->quote_image_path, $record?->image_path ?: 'images/collections/wide-planks.png'))
+                            ->columnSpanFull(),
+                        FileUpload::make('quote_image_path')
+                            ->label('Quote background image')
+                            ->disk('public')
+                            ->directory('collections/quotes')
+                            ->visibility('public')
+                            ->image()
+                            ->imagePreviewHeight('220')
+                            ->previewable()
+                            ->openable()
+                            ->downloadable()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->maxSize(8192)
+                            ->dehydrated(fn ($state): bool => filled($state))
+                            ->columnSpanFull(),
+                        Tabs::make('quote_locale')
+                            ->tabs([
+                                Tab::make('English')->schema(static::quoteLocalizedFields('en')),
+                                Tab::make('Italian')->schema(static::quoteLocalizedFields('it')),
+                                Tab::make('Russian')->schema(static::quoteLocalizedFields('ru')),
+                            ])
+                            ->columnSpanFull(),
+                    ])
+                    ->columnSpanFull(),
+
                 Section::make('Layout')
                     ->schema([
                         Select::make('layout_variant')
@@ -115,6 +180,10 @@ class CollectionResource extends Resource
                             ->label('Sort order')
                             ->numeric()
                             ->required(),
+                        Toggle::make('detail_inverted')
+                            ->label('Detail inverted')
+                            ->helperText('Swap panel colors: light left / dark right (used for Stairs, White Oak, Inlays).')
+                            ->default(false),
                         Toggle::make('show_on_home')
                             ->label('Show on home')
                             ->helperText('The home Collections section renders the first 3 visible items by home order.')
@@ -147,10 +216,20 @@ class CollectionResource extends Resource
                 TextColumn::make('title.en')->label('Title')->searchable(),
                 TextColumn::make('layout_variant')->label('Layout')->badge(),
                 TextColumn::make('sort_order')->label('Order')->sortable(),
+                IconColumn::make('has_detail')
+                    ->label('Detail')
+                    ->boolean()
+                    ->getStateUsing(fn (Collection $record): bool => filled(data_get($record->detail_headline, 'en'))),
+                IconColumn::make('has_finishes')
+                    ->label('Finishes')
+                    ->boolean()
+                    ->getStateUsing(fn (Collection $record): bool => filled(data_get($record->finishes_headline, 'en'))),
+                IconColumn::make('has_quote')
+                    ->label('Quote')
+                    ->boolean()
+                    ->getStateUsing(fn (Collection $record): bool => filled(data_get($record->quote_text, 'en'))),
                 IconColumn::make('show_on_home')->label('Home')->boolean(),
-                TextColumn::make('home_sort_order')->label('Home order')->sortable(),
                 IconColumn::make('show_in_footer')->label('Footer')->boolean(),
-                TextColumn::make('footer_sort_order')->label('Footer order')->sortable(),
                 IconColumn::make('is_visible')->label('Visible')->boolean(),
             ])
             ->filters([])
@@ -168,15 +247,44 @@ class CollectionResource extends Resource
         ];
     }
 
-    /**
-     * @return array<int, TextInput|Textarea>
-     */
+    /** @return array<int, TextInput|Textarea> */
     private static function localizedFields(string $locale): array
     {
         return [
             TextInput::make("title.{$locale}")->label('Title')->required()->maxLength(120),
             Textarea::make("description.{$locale}")->label('Description')->required()->maxLength(220)->rows(2),
             TextInput::make("hero_image_alt.{$locale}")->label('Detail hero alt text')->maxLength(180),
+        ];
+    }
+
+    /** @return array<int, TextInput|Textarea> */
+    private static function detailLocalizedFields(string $locale): array
+    {
+        return [
+            TextInput::make("detail_eyebrow.{$locale}")->label('Eyebrow')->maxLength(120),
+            Textarea::make("detail_headline.{$locale}")->label('Headline')->rows(3)
+                ->helperText('HTML allowed — use <span class="font-semibold italic text-accent-deep"> or text-accent-soft for styled emphasis.'),
+            Textarea::make("detail_body.{$locale}")->label('Body')->rows(5),
+            TextInput::make("detail_cta_label.{$locale}")->label('CTA label')->maxLength(80),
+        ];
+    }
+
+    /** @return array<int, TextInput|Textarea> */
+    private static function finishesLocalizedFields(string $locale): array
+    {
+        return [
+            TextInput::make("finishes_headline.{$locale}")->label('Section headline')->maxLength(120),
+            Textarea::make("finishes_body.{$locale}")->label('Section body')->rows(3),
+        ];
+    }
+
+    /** @return array<int, TextInput|Textarea> */
+    private static function quoteLocalizedFields(string $locale): array
+    {
+        return [
+            Textarea::make("quote_text.{$locale}")->label('Quote text')->rows(3),
+            TextInput::make("quote_context.{$locale}")->label('Context line')->maxLength(120),
+            Textarea::make("quote_details.{$locale}")->label('Details')->rows(2),
         ];
     }
 

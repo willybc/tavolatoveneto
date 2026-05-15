@@ -19,9 +19,9 @@ class HomeFooterLinkSeeder extends Seeder
             ['section' => 'applications', 'label' => ['en' => 'Wood Panels', 'it' => 'Pannelli in legno', 'ru' => 'Деревянные панели'], 'url' => '#applications', 'sort_order' => 20],
             ['section' => 'applications', 'label' => ['en' => 'Floors', 'it' => 'Pavimenti', 'ru' => 'Полы'], 'url' => '#applications', 'sort_order' => 30],
 
-            ['section' => 'trade', 'label' => ['en' => 'Designer', 'it' => 'Designer', 'ru' => 'Дизайнер'], 'url' => '#trade', 'sort_order' => 10],
-            ['section' => 'trade', 'label' => ['en' => 'Builder & Architects', 'it' => 'Costruttori e architetti', 'ru' => 'Строители и архитекторы'], 'url' => '#trade', 'sort_order' => 20],
-            ['section' => 'trade', 'label' => ['en' => 'Dealers', 'it' => 'Rivenditori', 'ru' => 'Дилеры'], 'url' => '#trade', 'sort_order' => 30],
+            ['section' => 'trade', 'label' => ['en' => 'Designer', 'it' => 'Designer', 'ru' => 'Дизайнер'], 'url' => '/trade', 'sort_order' => 10],
+            ['section' => 'trade', 'label' => ['en' => 'Builder & Architects', 'it' => 'Costruttori e architetti', 'ru' => 'Строители и архитекторы'], 'url' => '/trade', 'sort_order' => 20],
+            ['section' => 'trade', 'label' => ['en' => 'Dealers', 'it' => 'Rivenditori', 'ru' => 'Дилеры'], 'url' => '/contact', 'sort_order' => 30],
 
             ['section' => 'legal', 'label' => ['en' => 'Image Use', 'it' => 'Uso delle immagini', 'ru' => 'Использование изображений'], 'url' => '#', 'sort_order' => 10],
             ['section' => 'legal', 'label' => ['en' => 'Privacy Policy', 'it' => 'Privacy policy', 'ru' => 'Политика конфиденциальности'], 'url' => '#', 'sort_order' => 20],

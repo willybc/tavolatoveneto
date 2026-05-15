@@ -16,6 +16,12 @@
         $heroImageUrl = \App\Support\PublicImage::url($collection->hero_image_path, $collection->image_path);
         $heroImageAlt = $localized($collection->hero_image_alt) ?: str_replace("\n", ' ', $localized($collection->title));
         $galleryImages = $collection->galleryItems->values();
+        $inverted = $collection->detail_inverted;
+        $leftPanelClass = $inverted ? 'bg-surface-secondary text-surface-dark' : 'bg-surface-dark text-surface-tertiary';
+        $rightPanelClass = $inverted ? 'bg-surface-dark text-surface-tertiary' : 'bg-surface-secondary text-surface-dark';
+        $headlineTextClass = $inverted ? 'text-surface-dark' : 'text-surface-tertiary';
+        $specBorderClass = $inverted ? 'border-surface-tertiary/20' : 'border-surface-dark/20';
+        $specValueClass = $inverted ? 'text-surface-tertiary' : 'text-surface-dark';
     @endphp
 
     <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:min-h-[1100px] lg:px-[80px] lg:pb-[150px] lg:pt-0">
@@ -53,14 +59,14 @@
     <x-collection-nav :collections="$collections" :active="$collection->slug" />
 
     <section class="grid bg-surface text-surface-dark lg:grid-cols-2">
-        <div class="bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
+        <div class="{{ $leftPanelClass }} px-6 py-20 md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
             <div class="flex max-w-[637px] flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collection->detail_eyebrow) }}
                 </p>
 
-                <h2 class="font-serif text-[58px] font-medium leading-[0.95] text-surface-tertiary sm:text-[76px] lg:text-[100px] lg:leading-none">
-                    {!! nl2br(e($localized($collection->detail_headline))) !!}
+                <h2 class="font-serif text-[58px] font-medium leading-[0.95] {{ $headlineTextClass }} sm:text-[76px] lg:text-[100px] lg:leading-none">
+                    {!! nl2br($localized($collection->detail_headline)) !!}
                 </h2>
 
                 <div class="whitespace-pre-line font-alt text-[22px] leading-[1.6] sm:text-[25px] sm:leading-[1.4]">
@@ -75,7 +81,7 @@
             </div>
         </div>
 
-        <div class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
+        <div class="{{ $rightPanelClass }} px-6 py-20 md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
             <div class="flex max-w-[560px] flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collectionPage->specifications_eyebrow) }}
@@ -83,16 +89,16 @@
 
                 <div>
                     @foreach ($collection->specifications as $specification)
-                        <div class="border-t border-surface-dark/20 py-10 lg:py-[50px]">
+                        <div class="border-t {{ $specBorderClass }} py-10 lg:py-[50px]">
                             <p class="font-alt text-base uppercase leading-none text-accent-deep">
                                 {{ $localized($specification->label) }}
                             </p>
-                            <p class="mt-5 font-alt text-[22px] leading-[1.5] text-surface-dark sm:text-[25px] sm:leading-[2]">
+                            <p class="mt-5 font-alt text-[22px] leading-[1.5] {{ $specValueClass }} sm:text-[25px] sm:leading-[2]">
                                 {{ $localized($specification->value) }}
                             </p>
                         </div>
                     @endforeach
-                    <div class="border-t border-surface-dark/20"></div>
+                    <div class="border-t {{ $specBorderClass }}"></div>
                 </div>
             </div>
         </div>
@@ -100,18 +106,23 @@
 
     <x-collection-gallery-carousel :images="$galleryImages" />
 
+    @php
+        $finishCount = $collection->finishes->count();
+        $finishesGridCols = $finishCount <= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-5';
+    @endphp
+    @if ($finishCount > 0 || $localized($collection->finishes_headline) !== '')
     <section class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-16 lg:gap-20">
             <div class="flex flex-col gap-6">
                 <h2 class="font-serif text-[52px] font-semibold italic leading-none sm:text-[65px]">
                     {{ $localized($collection->finishes_headline) }}
                 </h2>
-                <p class="max-w-[900px] font-alt text-[18px] leading-[1.6] sm:text-[20px]">
+                <p class="max-w-[900px] font-alt text-[20px] leading-[1.5]">
                     {{ $localized($collection->finishes_body) }}
                 </p>
             </div>
 
-            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+            <div class="grid gap-8 md:grid-cols-2 {{ $finishesGridCols }} lg:gap-5">
                 @foreach ($collection->finishes as $finish)
                     <article class="flex flex-col gap-5">
                         <div class="relative h-[250px] overflow-hidden">
@@ -125,10 +136,12 @@
                             <h3 class="font-alt text-[30px] uppercase leading-none tracking-[0.1em]">
                                 {{ $localized($finish->name) }}
                             </h3>
-                            <p class="font-alt text-base uppercase leading-none tracking-[0.15em]">
-                                {{ $localized($finish->subtitle) }}
-                            </p>
-                            <p class="font-alt text-[18px] leading-[1.5]">
+                            @if ($localized($finish->subtitle) !== '')
+                                <p class="font-alt text-base uppercase leading-none tracking-[0.15em]">
+                                    {{ $localized($finish->subtitle) }}
+                                </p>
+                            @endif
+                            <p class="font-alt text-[20px] leading-[1.5]">
                                 {{ $localized($finish->description) }}
                             </p>
                         </div>
@@ -137,6 +150,7 @@
             </div>
         </div>
     </section>
+    @endif
 
     @if ($localized($collection->quote_text) !== '')
         <section class="relative overflow-hidden px-6 py-24 text-surface md:px-12 lg:px-[65px] lg:py-[150px]">
@@ -145,18 +159,17 @@
                 alt=""
                 class="absolute inset-0 size-full object-cover object-center"
             >
-            <div class="absolute inset-0 bg-black/25"></div>
 
-            <div class="relative mx-auto flex max-w-[1280px] flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-                <blockquote class="max-w-[766px] font-serif text-[32px] font-medium leading-[1.2] sm:text-[35px]">
+            <div class="relative mx-auto flex max-w-[1280px] flex-col items-end gap-10 lg:flex-row lg:items-end lg:justify-between">
+                <blockquote class="max-w-[766px] font-serif text-[32px] font-medium leading-[50px] sm:text-[35px]">
                     {{ $localized($collection->quote_text) }}
                 </blockquote>
 
-                <div class="max-w-[504px] text-left font-alt text-surface lg:text-right">
+                <div class="max-w-[504px] shrink-0 text-left font-alt text-surface lg:text-right">
                     <p class="text-base font-medium uppercase tracking-[0.15em]">
                         {{ $localized($collection->quote_context) }}
                     </p>
-                    <p class="mt-5 whitespace-pre-line text-[20px] leading-[1.5]">
+                    <p class="mt-5 whitespace-pre-line text-[20px] leading-[30px]">
                         {{ $localized($collection->quote_details) }}
                     </p>
                 </div>

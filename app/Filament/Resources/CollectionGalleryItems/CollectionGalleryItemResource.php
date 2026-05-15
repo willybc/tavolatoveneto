@@ -87,15 +87,16 @@ class CollectionGalleryItemResource extends Resource
                         Select::make('layout_variant')
                             ->label('Layout')
                             ->options([
-                                'standard' => 'Standard',
-                                'wide' => 'Wide',
+                                'featured' => 'Featured (main slide)',
+                                'standard' => 'Standard (thumbnail)',
                             ])
                             ->default('standard')
                             ->required(),
                         TextInput::make('sort_order')->label('Sort order')->numeric()->required()->default(10),
                         Toggle::make('is_visible')->label('Visible')->default(true),
                     ])
-                    ->columns(4),
+                    ->columns(4)
+                    ->columnSpanFull(),
             ]);
     }
 

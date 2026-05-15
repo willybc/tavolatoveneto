@@ -96,7 +96,8 @@ class HomeMaterialItemResource extends Resource
                             ->label('Visible')
                             ->default(true),
                     ])
-                    ->columns(3),
+                    ->columns(3)
+                    ->columnSpanFull(),
             ]);
     }
 

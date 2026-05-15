@@ -60,7 +60,8 @@ class CollectionDetailSpecificationResource extends Resource
                         TextInput::make('sort_order')->label('Sort order')->numeric()->required()->default(10),
                         Toggle::make('is_visible')->label('Visible')->default(true),
                     ])
-                    ->columns(3),
+                    ->columns(3)
+                    ->columnSpanFull(),
             ]);
     }
 

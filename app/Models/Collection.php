@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'detail_body',
     'detail_cta_label',
     'detail_cta_url',
+    'detail_inverted',
     'finishes_headline',
     'finishes_body',
     'quote_image_path',
@@ -74,6 +75,7 @@ class Collection extends Model
             'home_sort_order' => 'integer',
             'show_in_footer' => 'boolean',
             'footer_sort_order' => 'integer',
+            'detail_inverted' => 'boolean',
             'is_visible' => 'boolean',
         ];
     }

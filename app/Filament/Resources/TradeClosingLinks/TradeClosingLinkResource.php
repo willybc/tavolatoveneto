@@ -55,7 +55,8 @@ class TradeClosingLinkResource extends Resource
                         TextInput::make('sort_order')->label('Sort order')->numeric()->required(),
                         Toggle::make('is_visible')->label('Visible')->default(true),
                     ])
-                    ->columns(4),
+                    ->columns(4)
+                    ->columnSpanFull(),
             ]);
     }
 

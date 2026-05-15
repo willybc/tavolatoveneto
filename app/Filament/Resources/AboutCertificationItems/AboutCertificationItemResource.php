@@ -45,7 +45,8 @@ class AboutCertificationItemResource extends Resource
                         TextInput::make('sort_order')->label('Sort order')->numeric()->required(),
                         Toggle::make('is_visible')->label('Visible')->default(true),
                     ])
-                    ->columns(2),
+                    ->columns(2)
+                    ->columnSpanFull(),
             ]);
     }
 
