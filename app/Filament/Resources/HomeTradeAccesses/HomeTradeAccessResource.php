@@ -136,6 +136,7 @@ class HomeTradeAccessResource extends Resource
             Textarea::make("body.{$locale}")
                 ->label('Body')
                 ->required()
+                ->helperText('Line breaks are preserved on the public page.')
                 ->maxLength(420)
                 ->rows(4),
             TagsInput::make("items.{$locale}")

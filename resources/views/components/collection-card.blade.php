@@ -11,7 +11,9 @@
 @endphp
 
 <{{ $tag }}
-    {{ isset($collection['url']) ? 'href="'.e($collection['url']).'"' : '' }}
+    @if (isset($collection['url']))
+        href="{{ $collection['url'] }}"
+    @endif
     {{ $attributes->merge(['class' => "{$heightClass} {$paddingClass} group relative flex min-h-[386px] overflow-hidden p-8 md:p-10"]) }}
 >
     <img

@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\HomeMaterial;
 use App\Models\HomeMaterialItem;
+use Database\Seeders\HomeMaterialItemSeeder;
+use Database\Seeders\HomeMaterialSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -32,5 +34,21 @@ class HomeMaterialsTest extends TestCase
         $response->assertSee('Custom material headline');
         $response->assertSee('Custom material body');
         $response->assertSee('Custom material');
+    }
+
+    public function test_home_material_seeded_content_matches_current_design_copy(): void
+    {
+        $this->seed([
+            HomeMaterialSeeder::class,
+            HomeMaterialItemSeeder::class,
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('One material. Every surface.');
+        $response->assertSee('Produced from the same batch and finish for complete visual continuity across every element.');
+        $response->assertSee('Wall Panels');
+        $response->assertDontSee('No variation. No approximation.');
     }
 }

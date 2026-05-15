@@ -62,7 +62,7 @@ class CollectionShowController extends Controller
             'canonical' => $alternateUrls[$locale],
             'alternates' => $alternateUrls,
             'xDefault' => $alternateUrls[$defaultLocale],
-            'ogImage' => PublicImage::url($collection->image_path, 'images/collections/hero.png'),
+            'ogImage' => PublicImage::url($collection->hero_image_path, $collection->image_path),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,
             'homeFooterLinks' => $homeFooterLinks,

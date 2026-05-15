@@ -20,7 +20,7 @@ class HomeCollectionSeeder extends Seeder
                 'it' => 'Esplora il catalogo design',
                 'ru' => 'Открыть дизайн-каталог',
             ],
-            'cta_url' => '#collections',
+            'cta_url' => '/collections',
         ]);
     }
 }

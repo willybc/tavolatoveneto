@@ -87,8 +87,12 @@ class HomeGalleryItemResource extends Resource
                             ])
                             ->required(),
                         Select::make('image_position')
-                            ->label('Image position')
+                            ->label('Image crop')
                             ->options([
+                                'h-[135.16%] w-[112.5%] left-0 top-[-19.41%] object-cover' => 'Gallery featured crop',
+                                'inset-0 size-full object-cover' => 'Gallery bottom left crop',
+                                'h-[169.88%] w-[106.36%] left-[-2.54%] top-[-40.02%] object-cover' => 'Gallery bottom center crop',
+                                'h-[160.41%] w-full left-0 top-[-36.29%] object-cover' => 'Gallery bottom right crop',
                                 'object-center' => 'Center',
                                 'object-[50%_50%]' => 'Center 50%',
                                 'object-[50%_55%]' => 'Center 55%',

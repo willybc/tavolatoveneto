@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\HomeTradeAccess;
+use Database\Seeders\HomeTradeAccessSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -33,5 +34,20 @@ class HomeTradeAccessTest extends TestCase
         $response->assertSee('Custom trade item');
         $response->assertSee('Open trade form');
         $response->assertSee('#custom-trade');
+    }
+
+    public function test_home_uses_seeded_trade_access_copy(): void
+    {
+        $this->seed(HomeTradeAccessSeeder::class);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('Trade access');
+        $response->assertSee('specify');
+        $response->assertSee('—not shop.');
+        $response->assertSee('Every project is approached with a focus on control');
+        $response->assertSee('10–12 week production timeline');
+        $response->assertSee('Request trade access');
     }
 }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\HomeHero;
+use Database\Seeders\HomeHeroSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -34,5 +35,21 @@ class HomeHeroTest extends TestCase
         $response->assertSee('Custom hero body for the administrable section.');
         $response->assertSee('Open trade form');
         $response->assertSee('#custom-trade');
+    }
+
+    public function test_seeded_home_hero_matches_current_design_copy(): void
+    {
+        $this->seed(HomeHeroSeeder::class);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('Crafted in Italy');
+        $response->assertSee('Engineered to');
+        $response->assertSee('age');
+        $response->assertSee('beautifully');
+        $response->assertSee('Naturally dried finishes — not UV-cured.');
+        $response->assertSee('Designed to perform beautifully over time.');
+        $response->assertSee('images/home/hero.png');
     }
 }

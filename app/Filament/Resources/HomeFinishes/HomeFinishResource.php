@@ -6,7 +6,6 @@ use App\Filament\Resources\HomeFinishes\Pages\ManageHomeFinishes;
 use App\Models\HomeFinish;
 use BackedEnum;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
@@ -102,7 +101,7 @@ class HomeFinishResource extends Resource
     }
 
     /**
-     * @return array<int, TextInput|Textarea|TagsInput>
+     * @return array<int, TextInput|Textarea>
      */
     private static function localizedFields(string $locale): array
     {
@@ -126,12 +125,17 @@ class HomeFinishResource extends Resource
             Textarea::make("body.{$locale}")
                 ->label('Body')
                 ->required()
-                ->maxLength(320)
+                ->maxLength(420)
                 ->rows(4),
-            TagsInput::make("features.{$locale}")
-                ->label('Features')
+            TextInput::make("process_headline.{$locale}")
+                ->label('Process headline')
                 ->required()
-                ->helperText('Add one feature per tag.')
+                ->maxLength(160),
+            Textarea::make("process_body.{$locale}")
+                ->label('Process body')
+                ->required()
+                ->rows(7)
+                ->maxLength(620)
                 ->columnSpanFull(),
         ];
     }

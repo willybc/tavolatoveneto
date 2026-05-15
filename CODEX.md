@@ -27,11 +27,174 @@ Once the page layout is complete and approved:
 After the page content structure exists in the database:
 
 - Add Filament resources for the new page sections.
-- Follow the same structure already used for the Home Page:
-  - singular section resources for one-off sections
-  - item resources for repeatable cards, paragraphs, or rows
+- Follow the same structure used by Home Page, Collections, Trade, and About Us:
+  - one main `Page Content` resource for the page hero or primary singleton record
+  - tabs inside `Page Content` for small fixed sections that edit the same singleton record
+  - child resources under `Page Content` only when a fixed section has enough fields or behavior to justify its own screen
+  - top-level item resources for repeatable cards, rows, gallery images, specifications, process steps, or collection items
 - Group the new resources under the correct navigation group in `/admin`.
 - If the page is a new top-level public section, make sure its admin group is also added explicitly in the Filament panel menu order.
+
+## Admin Resource Structure
+
+Use this structure for every administrable public page:
+
+### Page Content
+
+`Page Content` is the primary entry in the Filament sidebar for a public page.
+
+- It should represent the main singleton page record, usually the hero section.
+- It should contain the fields that live on the same singleton database record.
+- Use tabs by page section when several fixed blocks are stored on that same record.
+- It may include the main hero image, page visibility, hero title/body, section headings, simple CTA fields, and SEO fields when those belong to the same singleton record.
+- Do not split tiny fixed sections into separate sidebar screens just to edit one or two fields.
+
+Examples:
+
+- `Home Page > Page Content`
+- `Collections > Page Content`
+- `Trade > Page Content`
+- `About Us > Page Content`
+
+### Fixed Sections And Headers
+
+Fixed sections can be tabs inside `Page Content` or child navigation items under `Page Content`.
+
+Use tabs inside `Page Content` when the section:
+
+- edits the same singleton record as the hero
+- has only a few text, image, visibility, CTA, or SEO fields
+- would otherwise create an admin screen with a single row and a tiny form
+
+Use child navigation items when the section:
+
+- has its own table or model
+- has many fields, conditional controls, or section-specific behavior
+- would be clearer as its own focused screen
+
+Use these for sections that appear once on the page:
+
+- `Story Header`
+- `Story Section`
+- `Collections Header`
+- `System Header`
+- `Process Header`
+- `Finish Section`
+- `Specification Header`
+- `Trade Access`
+- `Closing Header`
+
+These sections should edit only the fixed content for that section, such as:
+
+- eyebrow
+- headline
+- body copy
+- CTA label and URL
+- section-level visibility when supported
+
+Do not put repeatable item lists inside fixed-section tabs or singleton resources.
+
+### Repeatable Items
+
+Repeatable content must be managed by separate item resources, not repeaters inside a page content tab.
+
+Use top-level resources for:
+
+- `Collection Items`
+- `Specification Items`
+- `System Items`
+- `Process Items`
+- `Certification Items`
+- `Material Items`
+- `Application Items`
+- `For Who Items`
+- `Gallery Items`
+- `Closing Links`
+
+Each item resource should include:
+
+- translated content fields in language tabs
+- `sort_order`
+- `is_visible`
+- image upload fields when the item owns an image
+- any layout controls needed by the public view
+
+Avoid repeaters for content that non-developers will manage regularly. A dedicated resource is easier to understand, sort, search, and edit.
+
+### Tabs
+
+Tabs should be used primarily for translations:
+
+- `English`
+- `Italian`
+- `Russian`
+
+Use tabs for translations and, when practical, for fixed sections that live on the same singleton record.
+
+Do not use tabs to hide repeatable item lists or unrelated models inside one resource. Repeatable content should stay in dedicated item resources.
+
+### Visibility
+
+`is_visible` must match administrator expectations.
+
+- If a record is hidden, the public page should not render that section or item.
+- Do not render static translation fallback text when a hidden record is absent.
+- For singleton optional sections, wrap the component in Blade so it only renders when the visible record exists.
+- For repeatable items, query only visible records and render only those records.
+
+Example:
+
+```blade
+@if ($homePhrases->has('intro'))
+    <x-site.phrase :phrase="$homePhrases->get('intro')" />
+@endif
+```
+
+### Text Fallbacks
+
+Administrable page content should not rely on hardcoded text fallbacks in Blade.
+
+- If text is administrable, the database is the source of truth.
+- Do not use `__('site...')` as a public fallback for administrable section copy.
+- If required content is missing, render an empty value or hide the relevant optional block.
+- Static translation fallbacks are acceptable only for technical/global UI that is not yet admin-managed, such as default navigation labels, aria labels, or legacy footer labels.
+
+### Image Uploads
+
+Image upload fields must preserve the current image when the administrator edits other fields.
+
+For any Filament `FileUpload` paired with a `Current image` preview:
+
+- require the upload only when the record has no existing image
+- do not dehydrate the upload field when no new file is selected
+
+Use this pattern:
+
+```php
+FileUpload::make('image_path')
+    ->required(fn (?ModelName $record): bool => blank($record?->image_path))
+    ->dehydrated(fn ($state): bool => filled($state));
+```
+
+This prevents updates from writing `image_path = null` when the administrator wants to keep the existing image.
+
+### Fixed Placement Records
+
+Some records represent fixed page blocks and should not behave like free-form list items.
+
+Example: Home phrase records use fixed placements:
+
+- `intro`
+- `closing`
+
+For these records:
+
+- prevent changing `placement` after creation
+- prevent deleting fixed records unless the page design intentionally supports removing that block
+- limit creation to the known placements
+- show only the fields used by the selected placement
+
+Do not let an administrator change an `intro` block into a `closing` block. That is a fixed page structure, not a content category.
 
 ### 4. Navigation and menu updates
 

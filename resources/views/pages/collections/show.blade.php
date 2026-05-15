@@ -13,7 +13,8 @@
         $locale = app()->getLocale();
         $fallbackLocale = config('app.fallback_locale');
         $localized = fn ($value): string => data_get($value, $locale) ?: data_get($value, $fallbackLocale) ?: '';
-        $heroImageUrl = \App\Support\PublicImage::url($collectionPage->hero_image_path, $collectionPage->hero_image_path);
+        $heroImageUrl = \App\Support\PublicImage::url($collection->hero_image_path, $collection->image_path);
+        $heroImageAlt = $localized($collection->hero_image_alt) ?: str_replace("\n", ' ', $localized($collection->title));
         $galleryImages = $collection->galleryItems->values();
     @endphp
 
@@ -21,7 +22,7 @@
         <div class="absolute inset-0">
             <img
                 src="{{ $heroImageUrl }}"
-                alt="{{ $localized($collectionPage->image_alt) }}"
+                alt="{{ $heroImageAlt }}"
                 class="absolute left-0 top-0 h-full w-full object-cover object-center lg:h-[196%] lg:-translate-y-[34%]"
             >
             <div

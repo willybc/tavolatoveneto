@@ -136,7 +136,7 @@ class HeaderTest extends TestCase
             'is_visible' => true,
         ]);
 
-        Collection::query()->create([
+        $collection = Collection::query()->create([
             'slug' => 'managed-item',
             'title' => ['en' => 'Managed item'],
             'description' => ['en' => 'Managed item description'],
@@ -156,6 +156,8 @@ class HeaderTest extends TestCase
         $response->assertSee('Managed item');
         $response->assertSee('Managed spec value');
         $response->assertSee('#managed-catalog');
+        $response->assertSee('href="'.route('collections.show', ['collection' => $collection]).'"', false);
+        $response->assertDontSee('%22');
     }
 
     public function test_collection_detail_page_uses_collection_specific_content(): void
@@ -178,6 +180,8 @@ class HeaderTest extends TestCase
             'title' => ['en' => 'Wide Planks'],
             'description' => ['en' => 'Managed detail description'],
             'image_path' => 'images/collections/wide-planks.png',
+            'hero_image_path' => 'images/collections/wide-planks/hero.png',
+            'hero_image_alt' => ['en' => 'Managed collection hero alt'],
             'layout_variant' => 'featured',
             'detail_eyebrow' => ['en' => '01 — Wide Planks'],
             'detail_headline' => ['en' => "Extended format.\nUninterrupted surfaces."],
@@ -223,6 +227,8 @@ class HeaderTest extends TestCase
         $response = $this->get(route('collections.show', ['collection' => $collection]));
 
         $response->assertOk();
+        $response->assertSee('images/collections/wide-planks/hero.png');
+        $response->assertSee('Managed collection hero alt');
         $response->assertSee('01 — Wide Planks');
         $response->assertSee('Managed detail body');
         $response->assertSee('Managed construction value');

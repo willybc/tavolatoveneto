@@ -18,25 +18,25 @@ class HomeForWhoItemSeeder extends Seeder
                     'ru' => "Стабильность\nматериала",
                 ],
                 'body' => [
-                    'en' => "Naturally dried wood designed to stabilize over time.\nThe finish becomes part of the material itself - not a surface layer that wears away.",
-                    'it' => "Legno essiccato naturalmente e progettato per stabilizzarsi nel tempo.\nLa finitura diventa parte del materiale stesso, non uno strato superficiale che si consuma.",
-                    'ru' => "Древесина естественной сушки, созданная для стабильности со временем.\nПокрытие становится частью самого материала, а не поверхностным слоем, который стирается.",
+                    'en' => "Naturally dried wood floors\nDesigned for predictable\nlong term performance.\nThe finish integrates into the material itself— not a surface layer that wears away.",
+                    'it' => "Pavimenti in legno essiccato naturalmente\nProgettati per prestazioni prevedibili nel lungo periodo.\nLa finitura si integra nel materiale stesso, non e uno strato superficiale che si consuma.",
+                    'ru' => "Деревянные полы естественной сушки\nСозданы для предсказуемых долгосрочных характеристик.\nПокрытие интегрируется в сам материал, а не остается поверхностным слоем, который стирается.",
                 ],
                 'bullets' => [
                     'en' => [
-                        'No forced curing processes',
-                        'Predictable long-term behavior',
-                        'Suitable for demanding environments',
+                        'Stable color and performance over time',
+                        'Greater resistance to staining and daily use',
+                        'Suitable for demanding residential environments',
                     ],
                     'it' => [
-                        'Nessun processo di polimerizzazione forzata',
-                        'Comportamento prevedibile nel lungo periodo',
-                        'Adatto ad ambienti esigenti',
+                        'Colore e prestazioni stabili nel tempo',
+                        'Maggiore resistenza a macchie e uso quotidiano',
+                        'Adatto ad ambienti residenziali esigenti',
                     ],
                     'ru' => [
-                        'Без принудительных процессов отверждения',
-                        'Предсказуемое поведение в долгосрочной перспективе',
-                        'Подходит для требовательных интерьеров',
+                        'Стабильный цвет и характеристики со временем',
+                        'Повышенная стойкость к пятнам и ежедневному использованию',
+                        'Подходит для требовательных жилых интерьеров',
                     ],
                 ],
                 'cta_label' => [
@@ -60,17 +60,17 @@ class HomeForWhoItemSeeder extends Seeder
                 ],
                 'bullets' => [
                     'en' => [
-                        '4.5 mm European oak wear layer',
+                        'Precision milling for tighter joints and minimal gaps',
                         'Compatible across planks, patterns, and vertical surfaces',
                         'Custom formats and dimensions available',
                     ],
                     'it' => [
-                        'Strato nobile in rovere europeo da 4.5 mm',
+                        'Lavorazione di precisione per giunti piu stretti e fughe minime',
                         'Compatibile con listoni, motivi e superfici verticali',
                         'Formati e dimensioni personalizzate disponibili',
                     ],
                     'ru' => [
-                        'Верхний слой европейского дуба 4.5 мм',
+                        'Точная фрезеровка для более плотных соединений и минимальных зазоров',
                         'Совместимо с досками, узорами и вертикальными поверхностями',
                         'Доступны индивидуальные форматы и размеры',
                     ],
@@ -97,17 +97,17 @@ class HomeForWhoItemSeeder extends Seeder
                 'bullets' => [
                     'en' => [
                         'Selected grading with no sapwood',
-                        'Consistent tone within each batch',
+                        'Controlled tone within each batch',
                         'Produced per project in Italy',
                     ],
                     'it' => [
                         'Selezione con assenza di alburno',
-                        'Tono coerente all’interno di ogni lotto',
+                        'Tono controllato all’interno di ogni lotto',
                         'Prodotto per progetto in Italia',
                     ],
                     'ru' => [
                         'Отбор древесины без заболони',
-                        'Стабильный тон внутри каждой партии',
+                        'Контролируемый тон внутри каждой партии',
                         'Производится под проект в Италии',
                     ],
                 ],
@@ -121,7 +121,7 @@ class HomeForWhoItemSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
-            HomeForWhoItem::query()->firstOrCreate(
+            HomeForWhoItem::query()->updateOrCreate(
                 ['sort_order' => $item['sort_order']],
                 [...$item, 'cta_url' => '#trade', 'is_visible' => true],
             );

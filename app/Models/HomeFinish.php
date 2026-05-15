@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['eyebrow', 'headline_first', 'headline_emphasis', 'headline_rest', 'body', 'features'])]
+#[Fillable(['eyebrow', 'headline_first', 'headline_emphasis', 'headline_rest', 'body', 'process_headline', 'process_body', 'features'])]
 class HomeFinish extends Model
 {
     protected function casts(): array
@@ -16,6 +16,8 @@ class HomeFinish extends Model
             'headline_emphasis' => 'array',
             'headline_rest' => 'array',
             'body' => 'array',
+            'process_headline' => 'array',
+            'process_body' => 'array',
             'features' => 'array',
         ];
     }

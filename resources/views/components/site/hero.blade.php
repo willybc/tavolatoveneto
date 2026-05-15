@@ -14,10 +14,9 @@
         <img
             src="{{ $imageUrl }}"
             alt=""
-            class="absolute left-0 top-[-22%] h-[145%] w-full max-w-none object-cover md:top-[-36%] md:h-[160%] lg:top-[-48%] lg:h-[175%]"
+            class="absolute inset-0 size-full max-w-none object-cover object-center"
         >
-        <div class="absolute inset-0 bg-black/20"></div>
-        <div class="absolute inset-0 bg-accent-deep/20"></div>
+        <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-surface-dark/20 to-transparent"></div>
     </div>
 
     <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-end gap-16 lg:flex-row lg:items-end lg:justify-between">
@@ -34,7 +33,7 @@
         </div>
 
         <div class="flex max-w-[450px] flex-col items-start gap-10 font-alt text-left lg:items-end lg:gap-[50px] lg:text-right">
-            <p class="text-lg leading-[1.5] md:text-xl md:leading-[1.5]">
+            <p class="whitespace-pre-line text-lg leading-[1.5] md:text-xl md:leading-[1.5]">
                 {{ data_get($hero?->body, $locale) }}
             </p>
 

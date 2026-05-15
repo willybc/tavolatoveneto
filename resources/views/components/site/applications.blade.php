@@ -20,7 +20,7 @@
     });
 @endphp
 
-<section id="applications" class="border-b border-surface-dark bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
+<section id="applications" class="border-b border-surface-dark/20 bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
     <div class="mx-auto w-full max-w-[1280px]">
         <p class="font-alt text-base uppercase leading-none tracking-[0.15em] text-surface-dark">
             {{ data_get($section?->eyebrow, $locale) }}

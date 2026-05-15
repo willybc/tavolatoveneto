@@ -62,7 +62,7 @@ class AppServiceProvider extends ServiceProvider
                 ->where('show_in_footer', true)
                 ->orderBy('footer_sort_order')
                 ->orderBy('sort_order')
-                ->limit(4)
+                ->limit(6)
                 ->get());
         });
     }

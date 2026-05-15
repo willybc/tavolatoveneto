@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Collection;
 use App\Models\HeaderLink;
 use App\Models\HomeApplication;
 use App\Models\HomeApplicationItem;
 use App\Models\HomeCollection;
-use App\Models\HomeCollectionItem;
 use App\Models\HomeFinish;
 use App\Models\HomeFooterLink;
 use App\Models\HomeForWho;
@@ -39,9 +39,12 @@ class HomeController extends Controller
             ->where('is_visible', true)
             ->first();
         $homeCollection = HomeCollection::query()->first();
-        $homeCollectionItems = HomeCollectionItem::query()
+        $homeCollectionItems = Collection::query()
             ->where('is_visible', true)
+            ->where('show_on_home', true)
+            ->orderBy('home_sort_order')
             ->orderBy('sort_order')
+            ->limit(3)
             ->get();
         $homeFinish = HomeFinish::query()->first();
         $homeMaterial = HomeMaterial::query()->first();

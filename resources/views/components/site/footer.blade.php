@@ -39,6 +39,7 @@
         ? route('collections.show', ['collection' => $collection])
         : route('localized.collections.show', ['locale' => $locale, 'collection' => $collection]);
     $footerCollectionLinks = collect($footerCollections)
+        ->take(6)
         ->map(fn ($collection): array => [
             'label' => [$locale => str_replace("\n", ' ', $localizedValue($collection->title) ?: $collection->slug)],
             'url' => $collectionRoute($collection),
@@ -47,8 +48,8 @@
     $collectionsLinks = $footerCollectionLinks->isNotEmpty()
         ? $footerCollectionLinks
         : ($homeFooterLinks->get('collections', collect())->isNotEmpty()
-        ? $homeFooterLinks->get('collections')
-        : $fallbackLinks('collections', route('collections')));
+        ? $homeFooterLinks->get('collections')->take(6)
+        : $fallbackLinks('collections', route('collections'))->take(6));
     $applicationsLinks = $homeFooterLinks->get('applications', collect())->isNotEmpty()
         ? $homeFooterLinks->get('applications')
         : $fallbackLinks('applications', '#applications');
@@ -68,11 +69,11 @@
                     {{ __('site.footer.collections.heading') }}
                 </p>
 
-                <nav class="flex max-w-[620px] flex-wrap items-center gap-x-3 gap-y-3 font-alt text-[28px] font-normal leading-[1.2] tracking-normal" aria-label="{{ __('site.footer.collections.heading') }}">
+                <nav class="flex max-w-[690px] flex-wrap items-center gap-x-3 gap-y-3 font-alt text-[25px] font-normal leading-[1.2] tracking-[-0.01em]" aria-label="{{ __('site.footer.collections.heading') }}">
                     @foreach ($collectionsLinks as $link)
-                        <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="{{ $loop->iteration === 2 ? 'relative pb-3' : '' }}">
+                        <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="{{ $loop->iteration === 3 ? 'relative pb-3' : '' }}">
                             <span class="relative z-10">{{ data_get($link, "label.{$locale}") }}</span>
-                            @if ($loop->iteration === 2)
+                            @if ($loop->iteration === 3)
                                 <span class="absolute bottom-0 left-0 h-3 w-full bg-accent-soft/40" aria-hidden="true"></span>
                             @endif
                         </a>

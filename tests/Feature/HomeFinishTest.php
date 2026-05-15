@@ -18,7 +18,9 @@ class HomeFinishTest extends TestCase
             'headline_emphasis' => ['en' => 'custom emphasis'],
             'headline_rest' => ['en' => 'custom rest.'],
             'body' => ['en' => 'Custom finish body.'],
-            'features' => ['en' => ['Custom finish feature', 'Another finish feature']],
+            'process_headline' => ['en' => 'Custom process headline'],
+            'process_body' => ['en' => "Custom process intro.\n- Custom process feature"],
+            'features' => ['en' => ['Legacy finish feature']],
         ]);
 
         $response = $this->get(route('home'));
@@ -29,6 +31,9 @@ class HomeFinishTest extends TestCase
         $response->assertSee('custom emphasis');
         $response->assertSee('custom rest.');
         $response->assertSee('Custom finish body.');
-        $response->assertSee('Custom finish feature');
+        $response->assertSee('Custom process headline');
+        $response->assertSee('Custom process intro.');
+        $response->assertSee('- Custom process feature');
+        $response->assertDontSee('Legacy finish feature');
     }
 }

@@ -9,7 +9,7 @@ class HomeHeroSeeder extends Seeder
 {
     public function run(): void
     {
-        HomeHero::query()->firstOrCreate([], [
+        HomeHero::query()->updateOrCreate([], [
             'eyebrow' => [
                 'en' => 'Crafted in Italy',
                 'it' => 'Realizzato in Italia',
@@ -31,9 +31,9 @@ class HomeHeroSeeder extends Seeder
                 'ru' => ' красиво',
             ],
             'body' => [
-                'en' => 'Naturally dried finishes - not UV-cured - designed for long-term performance.',
-                'it' => 'Finiture essiccate naturalmente, non polimerizzate UV, pensate per prestazioni durature.',
-                'ru' => 'Покрытия естественной сушки, не UV-отверждения, рассчитанные на долгий срок службы.',
+                'en' => "Naturally dried finishes — not UV-cured.\nDesigned to perform beautifully over time.",
+                'it' => "Finiture essiccate naturalmente — non UV.\nProgettate per performare magnificamente nel tempo.",
+                'ru' => "Покрытия естественной сушки — без UV-отверждения.\nСозданы, чтобы красиво служить со временем.",
             ],
             'cta_label' => [
                 'en' => 'Request trade access',

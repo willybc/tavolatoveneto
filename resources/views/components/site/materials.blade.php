@@ -12,30 +12,31 @@
     ]);
 @endphp
 
-<section class="bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
+<section class="border-b border-surface-dark/20 bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
     <div class="mx-auto w-full max-w-[1280px]">
         <div class="max-w-[1280px] text-surface-dark">
             <h2 class="font-serif text-[42px] font-semibold italic leading-none md:text-[56px] lg:text-[65px]">
                 {{ data_get($material?->headline, $locale) }}
             </h2>
 
-            <p class="mt-8 max-w-[980px] whitespace-pre-line font-alt text-base uppercase leading-normal tracking-[0.15em]">
+            <p class="mt-8 whitespace-pre-line font-alt text-base uppercase leading-normal tracking-[0.15em]">
                 {{ data_get($material?->body, $locale) }}
             </p>
         </div>
 
         <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
             @foreach ($materials as $material)
-                <article class="group relative flex min-h-[460px] overflow-hidden lg:h-[650px]">
+                <article class="group relative flex min-h-[460px] overflow-hidden bg-surface-dark lg:h-[650px]">
                     <img
                         src="{{ \App\Support\PublicImage::url($material['image'], 'images/materials/planks.png') }}"
                         alt=""
-                        class="absolute inset-0 size-full max-w-none transition-transform duration-700 group-hover:scale-105 {{ $material['class'] }}"
+                        class="absolute inset-0 size-full max-w-none transition-transform duration-[1200ms] ease-out group-hover:scale-110 group-hover:brightness-105 {{ $material['class'] }}"
                     >
-                    <div class="absolute inset-0 bg-black/5"></div>
+                    <div class="absolute inset-0 bg-black/5 transition-colors duration-700 group-hover:bg-accent-deep/10"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-surface-dark/45 to-transparent opacity-80 transition-opacity duration-700 group-hover:opacity-100"></div>
 
-                    <div class="relative z-10 mt-auto w-full px-8 pb-16 text-center text-surface">
-                        <h3 class="font-alt text-[32px] uppercase leading-none tracking-[0.15em] md:text-[35px]">
+                    <div class="relative z-10 mt-auto w-full px-8 pb-16 text-center text-surface transition-transform duration-700 ease-out group-hover:-translate-y-3">
+                        <h3 class="font-alt text-[30px] uppercase leading-none tracking-[0.1em] transition-[letter-spacing] duration-700 group-hover:tracking-[0.16em]">
                             {{ $material['label'] }}
                         </h3>
                     </div>

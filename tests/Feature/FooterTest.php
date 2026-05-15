@@ -60,6 +60,42 @@ class FooterTest extends TestCase
             'is_visible' => true,
         ]);
 
+        $wallPanels = Collection::query()->create([
+            'slug' => 'wall-panels',
+            'title' => ['en' => 'Wall Panels'],
+            'description' => ['en' => 'Wall panels description'],
+            'image_path' => 'images/collections/wall-panels.png',
+            'layout_variant' => 'standard',
+            'sort_order' => 30,
+            'show_in_footer' => true,
+            'footer_sort_order' => 50,
+            'is_visible' => true,
+        ]);
+
+        $parquetPatterns = Collection::query()->create([
+            'slug' => 'parquet-patterns',
+            'title' => ['en' => 'Parquet & Patterns'],
+            'description' => ['en' => 'Parquet description'],
+            'image_path' => 'images/collections/parquet-patterns.png',
+            'layout_variant' => 'standard',
+            'sort_order' => 20,
+            'show_in_footer' => true,
+            'footer_sort_order' => 60,
+            'is_visible' => true,
+        ]);
+
+        Collection::query()->create([
+            'slug' => 'footer-overflow',
+            'title' => ['en' => 'Footer Overflow'],
+            'description' => ['en' => 'Footer overflow description'],
+            'image_path' => 'images/collections/footer-overflow.png',
+            'layout_variant' => 'standard',
+            'sort_order' => 70,
+            'show_in_footer' => true,
+            'footer_sort_order' => 70,
+            'is_visible' => true,
+        ]);
+
         Collection::query()->create([
             'slug' => 'not-footer',
             'title' => ['en' => 'Do Not Footer'],
@@ -80,11 +116,16 @@ class FooterTest extends TestCase
             'White Oak Series',
             'Geometric Inlays',
             'Stairs & Treads',
+            'Wall Panels',
+            'Parquet & Patterns',
         ]);
         $response->assertSee('href="'.route('collections.show', ['collection' => $widePlanks]).'"', false);
         $response->assertSee('href="'.route('collections.show', ['collection' => $whiteOak]).'"', false);
         $response->assertSee('href="'.route('collections.show', ['collection' => $geometricInlays]).'"', false);
         $response->assertSee('href="'.route('collections.show', ['collection' => $stairsTreads]).'"', false);
+        $response->assertSee('href="'.route('collections.show', ['collection' => $wallPanels]).'"', false);
+        $response->assertSee('href="'.route('collections.show', ['collection' => $parquetPatterns]).'"', false);
+        $response->assertDontSee('Footer Overflow');
         $response->assertDontSee('Do Not Footer');
     }
 }

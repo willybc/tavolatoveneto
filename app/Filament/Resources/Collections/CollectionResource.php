@@ -75,6 +75,28 @@ class CollectionResource extends Resource
                             ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),
+                Section::make('Detail hero')
+                    ->schema([
+                        Placeholder::make('current_hero_image')
+                            ->label('Current hero image')
+                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->hero_image_path, $record?->image_path ?: 'images/collections/wide-planks.png'))
+                            ->columnSpanFull(),
+                        FileUpload::make('hero_image_path')
+                            ->label('Detail page hero image')
+                            ->disk('public')
+                            ->directory('collections/heroes')
+                            ->visibility('public')
+                            ->image()
+                            ->imagePreviewHeight('260')
+                            ->previewable()
+                            ->openable()
+                            ->downloadable()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->maxSize(8192)
+                            ->dehydrated(fn ($state): bool => filled($state))
+                            ->columnSpanFull(),
+                    ])
+                    ->columnSpanFull(),
                 Section::make('Layout')
                     ->schema([
                         Select::make('layout_variant')
@@ -93,8 +115,17 @@ class CollectionResource extends Resource
                             ->label('Sort order')
                             ->numeric()
                             ->required(),
+                        Toggle::make('show_on_home')
+                            ->label('Show on home')
+                            ->helperText('The home Collections section renders the first 3 visible items by home order.')
+                            ->default(false),
+                        TextInput::make('home_sort_order')
+                            ->label('Home order')
+                            ->numeric()
+                            ->nullable(),
                         Toggle::make('show_in_footer')
                             ->label('Show in footer')
+                            ->helperText('The footer renders the first 6 visible items by footer order.')
                             ->default(false),
                         TextInput::make('footer_sort_order')
                             ->label('Footer order')
@@ -104,7 +135,8 @@ class CollectionResource extends Resource
                             ->label('Visible')
                             ->default(true),
                     ])
-                    ->columns(3),
+                    ->columns(3)
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -115,6 +147,8 @@ class CollectionResource extends Resource
                 TextColumn::make('title.en')->label('Title')->searchable(),
                 TextColumn::make('layout_variant')->label('Layout')->badge(),
                 TextColumn::make('sort_order')->label('Order')->sortable(),
+                IconColumn::make('show_on_home')->label('Home')->boolean(),
+                TextColumn::make('home_sort_order')->label('Home order')->sortable(),
                 IconColumn::make('show_in_footer')->label('Footer')->boolean(),
                 TextColumn::make('footer_sort_order')->label('Footer order')->sortable(),
                 IconColumn::make('is_visible')->label('Visible')->boolean(),
@@ -142,6 +176,7 @@ class CollectionResource extends Resource
         return [
             TextInput::make("title.{$locale}")->label('Title')->required()->maxLength(120),
             Textarea::make("description.{$locale}")->label('Description')->required()->maxLength(220)->rows(2),
+            TextInput::make("hero_image_alt.{$locale}")->label('Detail hero alt text')->maxLength(180),
         ];
     }
 

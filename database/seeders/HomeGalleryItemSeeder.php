@@ -18,7 +18,7 @@ class HomeGalleryItemSeeder extends Seeder
                     'ru' => 'Кухня с деревянными поверхностями Tavolato Veneto',
                 ],
                 'layout_variant' => 'featured',
-                'image_position' => 'object-center',
+                'image_position' => 'h-[135.16%] w-[112.5%] left-0 top-[-19.41%] object-cover',
                 'sort_order' => 10,
             ],
             [
@@ -29,7 +29,7 @@ class HomeGalleryItemSeeder extends Seeder
                     'ru' => 'Обеденный интерьер с деревянным полом',
                 ],
                 'layout_variant' => 'standard',
-                'image_position' => 'object-center',
+                'image_position' => 'inset-0 size-full object-cover',
                 'sort_order' => 20,
             ],
             [
@@ -40,7 +40,7 @@ class HomeGalleryItemSeeder extends Seeder
                     'ru' => 'Деревянные лестницы и ступени',
                 ],
                 'layout_variant' => 'standard',
-                'image_position' => 'object-[50%_58%]',
+                'image_position' => 'h-[169.88%] w-[106.36%] left-[-2.54%] top-[-40.02%] object-cover',
                 'sort_order' => 30,
             ],
             [
@@ -51,13 +51,13 @@ class HomeGalleryItemSeeder extends Seeder
                     'ru' => 'Монтаж деревянных стеновых панелей',
                 ],
                 'layout_variant' => 'standard',
-                'image_position' => 'object-[50%_55%]',
+                'image_position' => 'h-[160.41%] w-full left-0 top-[-36.29%] object-cover',
                 'sort_order' => 40,
             ],
         ];
 
         foreach ($items as $item) {
-            HomeGalleryItem::query()->firstOrCreate(
+            HomeGalleryItem::query()->updateOrCreate(
                 ['sort_order' => $item['sort_order']],
                 [...$item, 'is_visible' => true],
             );

@@ -11,9 +11,16 @@ class CollectionSeeder extends Seeder
     {
         $footerSortOrders = [
             'wide-planks' => 10,
-            'white-oak-series' => 20,
-            'geometric-inlays' => 30,
+            'parquet-patterns' => 20,
+            'wall-panels' => 30,
             'stairs-treads' => 40,
+            'white-oak-series' => 50,
+            'geometric-inlays' => 60,
+        ];
+        $homeSortOrders = [
+            'wide-planks' => 10,
+            'parquet-patterns' => 20,
+            'stairs-treads' => 30,
         ];
 
         $collections = [
@@ -26,6 +33,8 @@ class CollectionSeeder extends Seeder
                     'ru' => 'Удлиненные форматы для непрерывных поверхностей',
                 ],
                 'image_path' => 'images/collections/wide-planks/gallery-featured.png',
+                'hero_image_path' => 'images/collections/wide-planks/hero.png',
+                'hero_image_alt' => ['en' => 'Wide Planks interior with continuous oak flooring', 'it' => 'Interno Wide Planks con pavimento continuo in rovere', 'ru' => 'Интерьер Wide Planks с непрерывным дубовым полом'],
                 'layout_variant' => 'featured',
                 'detail_eyebrow' => ['en' => '01 — Wide Planks', 'it' => '01 — Listoni larghi', 'ru' => '01 — Широкие доски'],
                 'detail_headline' => [
@@ -64,6 +73,7 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => "Parquet &\nGeometric Patterns", 'it' => "Parquet e\nmotivi geometrici", 'ru' => "Паркет и\nгеометрические узоры"],
                 'description' => ['en' => 'Precision-laid compositions with exact alignment in tone and proportion', 'it' => 'Composizioni posate con precisione e allineamento esatto di tono e proporzione', 'ru' => 'Точные композиции с выверенным совпадением тона и пропорций'],
                 'image_path' => 'images/collections/parquet-patterns.png',
+                'hero_image_path' => 'images/collections/parquet-patterns.png',
                 'layout_variant' => 'standard',
             ],
             30 => [
@@ -71,13 +81,15 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => 'Wall Panels', 'it' => 'Pannelli parete', 'ru' => 'Стеновые панели'],
                 'description' => ['en' => 'Vertical surface applications', 'it' => 'Applicazioni per superfici verticali', 'ru' => 'Применение на вертикальных поверхностях'],
                 'image_path' => 'images/collections/stairs-surfaces.png',
+                'hero_image_path' => 'images/collections/stairs-surfaces.png',
                 'layout_variant' => 'standard',
             ],
             40 => [
                 'slug' => 'stairs-treads',
-                'title' => ['en' => "Stairs &\nTreads", 'it' => "Scale e\npedate", 'ru' => "Лестницы и\nступени"],
+                'title' => ['en' => "Stairs &\nVertical Surfaces", 'it' => "Scale e\nsuperfici verticali", 'ru' => "Лестницы и\nвертикальные поверхности"],
                 'description' => ['en' => 'Integrated material solutions across every plane', 'it' => 'Soluzioni materiche integrate su ogni piano', 'ru' => 'Интегрированные материальные решения для каждой плоскости'],
                 'image_path' => 'images/collections/stairs-surfaces.png',
+                'hero_image_path' => 'images/collections/stairs-surfaces.png',
                 'layout_variant' => 'standard',
             ],
             50 => [
@@ -85,6 +97,7 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => 'White Oak Series', 'it' => 'Serie rovere bianco', 'ru' => 'Серия белого дуба'],
                 'description' => ['en' => 'Color collections · 12 finishes', 'it' => 'Collezioni colore · 12 finiture', 'ru' => 'Цветовые коллекции · 12 покрытий'],
                 'image_path' => 'images/collections/stairs-surfaces.png',
+                'hero_image_path' => 'images/collections/stairs-surfaces.png',
                 'layout_variant' => 'standard',
             ],
             60 => [
@@ -92,18 +105,22 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => 'Geometric Inlays', 'it' => 'Intarsi geometrici', 'ru' => 'Геометрические инкрустации'],
                 'description' => ['en' => 'Metal · Glass · Stone', 'it' => 'Metallo · Vetro · Pietra', 'ru' => 'Металл · Стекло · Камень'],
                 'image_path' => 'images/collections/stairs-surfaces.png',
+                'hero_image_path' => 'images/collections/stairs-surfaces.png',
                 'layout_variant' => 'standard',
             ],
         ];
 
         foreach ($collections as $sortOrder => $collection) {
             $footerSortOrder = $footerSortOrders[$collection['slug']] ?? null;
+            $homeSortOrder = $homeSortOrders[$collection['slug']] ?? null;
 
             Collection::query()->updateOrCreate(
                 ['slug' => $collection['slug']],
                 [
                     ...$collection,
                     'sort_order' => $sortOrder,
+                    'show_on_home' => $homeSortOrder !== null,
+                    'home_sort_order' => $homeSortOrder,
                     'show_in_footer' => $footerSortOrder !== null,
                     'footer_sort_order' => $footerSortOrder,
                     'is_visible' => true,

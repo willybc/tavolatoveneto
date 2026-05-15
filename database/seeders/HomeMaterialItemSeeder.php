@@ -29,7 +29,7 @@ class HomeMaterialItemSeeder extends Seeder
                 'sort_order' => 30,
             ],
             [
-                'title' => ['en' => 'Wall', 'it' => 'Parete', 'ru' => 'Стена'],
+                'title' => ['en' => 'Wall Panels', 'it' => 'Pannelli parete', 'ru' => 'Стеновые панели'],
                 'image_path' => 'images/materials/wall.png',
                 'image_position' => 'object-[50%_30%]',
                 'sort_order' => 40,
@@ -37,7 +37,7 @@ class HomeMaterialItemSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
-            HomeMaterialItem::query()->firstOrCreate(
+            HomeMaterialItem::query()->updateOrCreate(
                 ['sort_order' => $item['sort_order']],
                 [...$item, 'is_visible' => true],
             );

@@ -129,7 +129,7 @@ class HomeForWhoItemResource extends Resource
             TagsInput::make("bullets.{$locale}")
                 ->label('Bullets')
                 ->required()
-                ->helperText('Add one bullet per tag.')
+                ->helperText('Add one dash line per tag; the public page adds the dash automatically.')
                 ->columnSpanFull(),
             TextInput::make("cta_label.{$locale}")
                 ->label('CTA label')
