@@ -1,0 +1,154 @@
+<x-layouts.site
+    :title="$title"
+    :description="$description"
+    :canonical="$canonical"
+    :alternates="$alternates"
+    :x-default="$xDefault"
+    :og-image="$ogImage"
+    :site-settings="$siteSettings"
+    :header-links="$headerLinks"
+    :home-footer-links="$homeFooterLinks"
+>
+    @php
+        $locale = app()->getLocale();
+        $defaultLocale = config('app.locale');
+        $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
+        $formAction = $locale === $defaultLocale
+            ? route('request-samples.store')
+            : route('localized.request-samples.store', ['locale' => $locale]);
+        $profileOptions = data_get($contactPage?->form_profile_options, $locale) ?: __('site.contact.form.profile_options');
+        $summaryItemsData = $summaryItems->isNotEmpty()
+            ? $summaryItems->map(fn ($item): array => [
+                'title' => data_get($item->title, $locale) ?: '',
+                'body' => data_get($item->body, $locale) ?: '',
+            ])
+            : collect(__('site.contact.summary.items'));
+    @endphp
+
+    <section class="h-[220px] overflow-hidden bg-surface-dark md:h-[300px] lg:h-[400px]">
+        <img
+            src="{{ \App\Support\PublicImage::url(null, 'images/contact/samples-hero.png') }}"
+            alt="{{ __('site.request_samples.image_alt') }}"
+            class="h-full w-full object-cover object-center"
+        >
+    </section>
+
+    <section class="grid bg-surface-secondary lg:grid-cols-2">
+        <div class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:min-h-[1040px] lg:px-20 lg:py-[150px]">
+            <div class="mx-auto flex w-full max-w-[560px] flex-col gap-[50px] lg:mx-0">
+                <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em]">
+                    {{ __('site.request_samples.info.eyebrow') }}
+                </p>
+
+                <h1 class="font-serif text-[56px] font-medium leading-[0.92] sm:text-[72px] lg:text-[95px] lg:leading-[0.95]">
+                    {{ __('site.request_samples.info.headline') }}
+                </h1>
+
+                <div class="space-y-8 font-alt text-[18px] leading-[1.8] sm:text-[20px] lg:text-[25px] lg:leading-[2]">
+                    <p>{{ __('site.request_samples.info.paragraph_one') }}</p>
+                    <p>{{ __('site.request_samples.info.paragraph_two') }}</p>
+                </div>
+
+                <div class="border-y border-surface-dark/20 py-6 font-alt text-surface-dark">
+                    <p class="text-[16px] uppercase leading-none tracking-[0.15em]">
+                        {{ __('site.request_samples.info.email_label') }}
+                    </p>
+                    <a href="mailto:{{ $contactEmail }}" class="mt-4 block text-[20px] leading-[1.5] lg:text-[25px]">
+                        {{ $contactEmail }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:min-h-[1040px] lg:px-20 lg:py-[150px]">
+            <form method="POST" action="{{ $formAction }}" class="mx-auto flex w-full max-w-[560px] flex-col gap-20 lg:mx-0" aria-label="{{ __('site.request_samples.form.eyebrow') }}">
+                @csrf
+
+                <div class="flex flex-col gap-[30px]">
+                    <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em]">
+                        {{ __('site.request_samples.form.eyebrow') }}
+                    </p>
+
+                    @if (session('samples_status'))
+                        <p class="border border-accent-deep/60 px-4 py-3 font-alt text-[16px] uppercase leading-[1.4] tracking-[0.15em] text-accent-soft">
+                            {{ session('samples_status') }}
+                        </p>
+                    @endif
+
+                    <div class="flex flex-col gap-[25px]">
+                        <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-2 font-alt">
+                            <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ __('site.contact.form.full_name') }}</span>
+                            <input type="text" name="name" value="{{ old('name') }}" placeholder="{{ __('site.contact.form.full_name_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">
+                            @error('name')
+                                <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
+                            @enderror
+                        </label>
+
+                        <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
+                            <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ __('site.contact.form.email') }}</span>
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="{{ __('site.contact.form.email_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">
+                            @error('email')
+                                <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
+                            @enderror
+                        </label>
+
+                        <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
+                            <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ __('site.contact.form.company') }}</span>
+                            <input type="text" name="company" value="{{ old('company') }}" placeholder="{{ __('site.contact.form.company_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">
+                            @error('company')
+                                <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
+                            @enderror
+                        </label>
+
+                        <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
+                            <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ __('site.contact.form.role') }}</span>
+                            <select name="role" class="w-full appearance-none bg-transparent text-[20px] leading-[1.5] text-surface-tertiary/70 outline-none lg:text-[25px]">
+                                <option value="" class="bg-surface-dark text-surface-tertiary">{{ __('site.contact.form.role_placeholder') }}</option>
+                                @foreach ($profileOptions as $option)
+                                    <option value="{{ $option }}" @selected(old('role') === $option) class="bg-surface-dark text-surface-tertiary">{{ $option }}</option>
+                                @endforeach
+                            </select>
+                            @error('role')
+                                <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
+                            @enderror
+                        </label>
+
+                        <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
+                            <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ __('site.request_samples.form.project_details') }}</span>
+                            <textarea name="project_details" rows="3" placeholder="{{ __('site.request_samples.form.project_placeholder') }}" class="w-full resize-none bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">{{ old('project_details') }}</textarea>
+                            @error('project_details')
+                                <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
+                            @enderror
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-10 font-alt text-[16px] uppercase tracking-[0.15em]">
+                    <button type="submit" class="group inline-flex w-fit cursor-pointer items-center gap-3 text-left leading-none underline underline-offset-4 transition-colors hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
+                        <span>{{ __('site.request_samples.form.submit') }}</span>
+                        <span class="transition-transform group-hover:translate-x-2" aria-hidden="true">&rarr;</span>
+                    </button>
+
+                    <p class="max-w-[560px] leading-[1.4] text-surface-tertiary/50">
+                        {{ __('site.request_samples.form.note') }}
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+        <div class="mx-auto grid w-full max-w-[1280px] gap-12 lg:grid-cols-3 lg:gap-0">
+            @foreach ($summaryItemsData as $item)
+                <article class="flex flex-col gap-8 lg:min-h-[133px] lg:px-[50px] {{ ! $loop->first ? 'lg:border-l lg:border-surface-dark/20' : '' }}">
+                    <h2 class="font-serif text-[34px] font-semibold italic leading-[1.12] lg:text-[40px]">
+                        {{ $item['title'] }}
+                    </h2>
+                    <p class="font-alt text-[18px] leading-[1.5] lg:text-[20px]">
+                        {{ $item['body'] }}
+                    </p>
+                </article>
+            @endforeach
+        </div>
+    </section>
+</x-layouts.site>

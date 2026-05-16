@@ -68,6 +68,7 @@ class ContactController extends Controller
     {
         $contactInquiry = ContactInquiry::query()->create([
             ...$request->validated(),
+            'type' => 'general',
             'locale' => app()->getLocale(),
             'ip_address' => $request->ip(),
             'user_agent' => $request->userAgent(),

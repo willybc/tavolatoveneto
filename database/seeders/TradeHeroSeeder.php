@@ -9,7 +9,7 @@ class TradeHeroSeeder extends Seeder
 {
     public function run(): void
     {
-        TradeHero::query()->firstOrCreate(
+        TradeHero::query()->updateOrCreate(
             ['id' => 1],
             [
                 'eyebrow' => [

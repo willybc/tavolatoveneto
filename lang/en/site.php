@@ -63,6 +63,28 @@ return [
             ],
         ],
     ],
+    'request_samples' => [
+        'meta' => [
+            'title' => 'Request Samples | Tavolato Veneto',
+            'description' => 'Request architectural-grade material samples from Tavolato Veneto — for designers, architects, and builders.',
+        ],
+        'image_alt' => 'Kitchen interior with Tavolato Veneto wood flooring',
+        'info' => [
+            'eyebrow' => 'Contact information',
+            'headline' => 'Request architectural samples.',
+            'paragraph_one' => 'We provide architectural-grade material samples directly to designers, architects, and builders operating at a high level of execution.',
+            'paragraph_two' => 'Sample distribution is structured for specification-driven residential projects. Each request is reviewed to ensure alignment with our specification process and project standards.',
+            'email_label' => 'Email',
+        ],
+        'form' => [
+            'eyebrow' => 'Send an inquiry',
+            'project_details' => 'Project details & shipping address',
+            'project_placeholder' => 'Project details, specified surfaces, and shipping address.',
+            'submit' => 'Request samples',
+            'note' => 'All sample requests are reviewed to ensure alignment with our specification process.',
+            'success' => 'Thank you. Your sample request has been received.',
+        ],
+    ],
     'about' => [
         'meta' => [
             'title' => 'About Us | Tavolato Veneto',

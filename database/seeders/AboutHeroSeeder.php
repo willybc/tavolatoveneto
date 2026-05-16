@@ -9,7 +9,7 @@ class AboutHeroSeeder extends Seeder
 {
     public function run(): void
     {
-        AboutHero::query()->firstOrCreate(
+        AboutHero::query()->updateOrCreate(
             ['id' => 1],
             [
                 'headline_line_one' => ['en' => 'The', 'it' => 'The', 'ru' => 'The'],

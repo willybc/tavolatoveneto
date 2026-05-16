@@ -24,12 +24,12 @@ class TradeClosingLinkSeeder extends Seeder
                     'it' => 'Richiedi campioni →',
                     'ru' => 'Запросить образцы →',
                 ],
-                'url' => '#contact',
+                'url' => '/request-samples',
             ],
         ];
 
         foreach ($links as $sortOrder => $link) {
-            TradeClosingLink::query()->firstOrCreate(
+            TradeClosingLink::query()->updateOrCreate(
                 ['sort_order' => $sortOrder],
                 [...$link, 'trade_closing_id' => 1, 'is_visible' => true],
             );

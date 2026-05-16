@@ -48,7 +48,7 @@ class CollectionSeeder extends Seeder
                     'ru' => "Инженерные и массивные широкие доски из европейского белого дуба, другие породы доступны по запросу.\n\nSelect · Balanced · Character — подобраны для тональной непрерывности.\n\nДоступны стандартные и индивидуальные размеры — от жилых форматов до крупных архитектурных масштабов.",
                 ],
                 'detail_cta_label' => ['en' => 'Request samples', 'it' => 'Richiedi campioni', 'ru' => 'Запросить образцы'],
-                'detail_cta_url' => '/contact',
+                'detail_cta_url' => '/request-samples',
                 'finishes_headline' => ['en' => 'Curated finishes', 'it' => 'Finiture selezionate', 'ru' => 'Отобранные покрытия'],
                 'finishes_body' => [
                     'en' => 'Five finishes shown. Full collection available. Each produced through the same naturally dried process — never UV-cured.',
@@ -87,7 +87,7 @@ class CollectionSeeder extends Seeder
                     'ru' => "Шеврон, елочка и индивидуальные геометрии — все из той же партии, что и широкие доски.\n\nНикакого отдельного производства. Никакой вариации тона. Единая непрерывная система материала.\n\nКаждый элемент вырезан с точностью для идеального совпадения масштаба, пропорции и покрытия.",
                 ],
                 'detail_cta_label' => ['en' => 'Request samples', 'it' => 'Richiedi campioni', 'ru' => 'Запросить образцы'],
-                'detail_cta_url' => '/contact',
+                'detail_cta_url' => '/request-samples',
                 'finishes_headline' => ['en' => 'Pattern options', 'it' => 'Opzioni di motivo', 'ru' => 'Варианты узора'],
                 'finishes_body' => [
                     'en' => 'All three patterns are available in the same finish and batch as your wide planks — no separate order required.',
@@ -114,7 +114,7 @@ class CollectionSeeder extends Seeder
                     'ru' => "Стеновые панели — это не отдельный продукт, они являются продолжением того же материала.\n\nПроизводятся как часть непрерывной системы материалов вместе с полом для полной непрерывности тона, текстуры и покрытия.",
                 ],
                 'detail_cta_label' => ['en' => 'Request samples', 'it' => 'Richiedi campioni', 'ru' => 'Запросить образцы'],
-                'detail_cta_url' => '/contact',
+                'detail_cta_url' => '/request-samples',
                 'quote_image_path' => 'images/collections/wall-panels/quote.png',
                 'quote_text' => [
                     'en' => '"The same grain and finish rising from the floor to the wall — uninterrupted."',
@@ -151,7 +151,7 @@ class CollectionSeeder extends Seeder
                     'ru' => "Ступени, подступенки и переходные профили из той же партии, что и пол.\n\nНепрерывность через каждый переход — с компонентами, фрезерованными с точностью для точной подгонки и структурной стабильности.",
                 ],
                 'detail_cta_label' => ['en' => 'Request samples', 'it' => 'Richiedi campioni', 'ru' => 'Запросить образцы'],
-                'detail_cta_url' => '/contact',
+                'detail_cta_url' => '/request-samples',
                 'detail_inverted' => true,
             ],
             50 => [
@@ -173,7 +173,7 @@ class CollectionSeeder extends Seeder
                     'ru' => "Кураторская палитра покрытий — от наиболее естественного выражения до более глубоких архитектурных тонов.\n\nКаждое покрытие производится по одному и тому же процессу естественной сушки и доступно для всех типов поверхностей.",
                 ],
                 'detail_cta_label' => ['en' => 'Request samples', 'it' => 'Richiedi campioni', 'ru' => 'Запросить образцы'],
-                'detail_cta_url' => '/contact',
+                'detail_cta_url' => '/request-samples',
                 'detail_inverted' => true,
                 'finishes_headline' => ['en' => 'Curated finishes', 'it' => 'Finiture selezionate', 'ru' => 'Отобранные покрытия'],
                 'finishes_body' => [
@@ -201,7 +201,7 @@ class CollectionSeeder extends Seeder
                     'ru' => "Инкрустации, точно интегрированные в поверхности из европейского дуба.\n\nКаждая композиция проектируется и производится под конкретный проект — с точным контролем выравнивания и интеграции материала.",
                 ],
                 'detail_cta_label' => ['en' => 'Request samples', 'it' => 'Richiedi campioni', 'ru' => 'Запросить образцы'],
-                'detail_cta_url' => '/contact',
+                'detail_cta_url' => '/request-samples',
                 'detail_inverted' => true,
             ],
         ];

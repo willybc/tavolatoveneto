@@ -19,6 +19,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class ContactInquiryResource extends Resource
 {
@@ -35,6 +36,11 @@ class ContactInquiryResource extends Resource
     protected static ?string $modelLabel = 'Inquiry';
 
     protected static ?string $pluralModelLabel = 'Inquiries';
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->where('type', 'general');
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -153,6 +159,7 @@ class ContactInquiryResource extends Resource
     public static function getNavigationBadge(): ?string
     {
         $count = ContactInquiry::query()
+            ->where('type', 'general')
             ->whereNull('reviewed_at')
             ->count();
 

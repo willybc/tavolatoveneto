@@ -63,6 +63,28 @@ return [
             ],
         ],
     ],
+    'request_samples' => [
+        'meta' => [
+            'title' => 'Richiedi Campioni | Tavolato Veneto',
+            'description' => 'Richiedi campioni di materiale di livello architettonico da Tavolato Veneto — per designer, architetti e costruttori.',
+        ],
+        'image_alt' => 'Cucina con pavimento in legno Tavolato Veneto',
+        'info' => [
+            'eyebrow' => 'Informazioni di contatto',
+            'headline' => 'Richiedi campioni architettonici.',
+            'paragraph_one' => 'Forniamo campioni di materiale di livello architettonico direttamente a designer, architetti e costruttori che operano ad alto livello di esecuzione.',
+            'paragraph_two' => 'La distribuzione dei campioni è strutturata per progetti residenziali guidati dalla specifica. Ogni richiesta viene esaminata per garantire l\'allineamento con il nostro processo di specifica e gli standard di progetto.',
+            'email_label' => 'Email',
+        ],
+        'form' => [
+            'eyebrow' => 'Invia una richiesta',
+            'project_details' => 'Dettagli progetto e indirizzo di spedizione',
+            'project_placeholder' => 'Dettagli del progetto, superfici specificate e indirizzo di spedizione.',
+            'submit' => 'Richiedi campioni',
+            'note' => 'Tutte le richieste di campioni vengono esaminate per garantire l\'allineamento con il nostro processo di specifica.',
+            'success' => 'Grazie. La tua richiesta di campioni è stata ricevuta.',
+        ],
+    ],
     'about' => [
         'meta' => [
             'title' => 'Chi siamo | Tavolato Veneto',
