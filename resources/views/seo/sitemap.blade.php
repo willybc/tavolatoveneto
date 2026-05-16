@@ -6,7 +6,9 @@
 @foreach ($url['alternates'] as $locale => $alternateUrl)
         <xhtml:link rel="alternate" hreflang="{{ $locale }}" href="{{ $alternateUrl }}" />
 @endforeach
+@if ($xDefault)
         <xhtml:link rel="alternate" hreflang="x-default" href="{{ $xDefault }}" />
+@endif
         <lastmod>{{ $url['lastmod'] }}</lastmod>
         <changefreq>{{ $url['changefreq'] }}</changefreq>
         <priority>{{ $url['priority'] }}</priority>

@@ -5,12 +5,9 @@
 
 @php
     $locale = app()->getLocale();
-    $defaultLocale = config('app.locale');
     $fallbackLocale = config('app.fallback_locale');
     $localized = fn ($value): string => data_get($value, $locale) ?: data_get($value, $fallbackLocale) ?: '';
-    $indexUrl = $locale === $defaultLocale
-        ? route('collections')
-        : route('localized.collections', ['locale' => $locale]);
+    $indexUrl = route('collections');
 @endphp
 
 <section class="bg-surface text-surface-dark">
@@ -22,9 +19,7 @@
 
             @foreach ($collections as $collection)
                 @php
-                    $url = $locale === $defaultLocale
-                        ? route('collections.show', ['collection' => $collection])
-                        : route('localized.collections.show', ['locale' => $locale, 'collection' => $collection]);
+                    $url = route('collections.show', ['collection' => $collection]);
                 @endphp
 
                 <a href="{{ $url }}" class="{{ $active === $collection->slug ? 'bg-surface-dark text-surface' : 'text-surface-dark' }} flex h-[90px] w-[183px] shrink-0 items-center justify-center border-r border-surface-dark px-2 text-center font-alt text-[14px] font-normal uppercase leading-normal tracking-[0.05em]">

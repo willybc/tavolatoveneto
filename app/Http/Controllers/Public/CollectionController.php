@@ -16,7 +16,6 @@ class CollectionController extends Controller
 {
     public function __invoke(): View
     {
-        $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
         $collectionPage = CollectionPage::query()
@@ -47,20 +46,14 @@ class CollectionController extends Controller
             ->get()
             ->groupBy('section');
 
-        $alternateUrls = collect(config('app.supported_locales'))
-            ->mapWithKeys(fn (string $supportedLocale): array => [
-                $supportedLocale => $supportedLocale === $defaultLocale
-                    ? route('collections')
-                    : route('localized.collections', ['locale' => $supportedLocale]),
-            ])
-            ->all();
+        $canonical = route('collections');
 
         return view('pages.collections', [
             'title' => data_get($collectionPage->meta_title, $locale),
             'description' => data_get($collectionPage->meta_description, $locale),
-            'canonical' => $alternateUrls[$locale],
-            'alternates' => $alternateUrls,
-            'xDefault' => $alternateUrls[$defaultLocale],
+            'canonical' => $canonical,
+            'alternates' => [],
+            'xDefault' => null,
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/collections/hero.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

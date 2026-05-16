@@ -26,7 +26,6 @@ class HomeController extends Controller
 {
     public function __invoke(): View
     {
-        $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
         $headerLinks = HeaderLink::query()
@@ -79,20 +78,14 @@ class HomeController extends Controller
             ->get()
             ->groupBy('section');
 
-        $alternateUrls = collect(config('app.supported_locales'))
-            ->mapWithKeys(fn (string $supportedLocale): array => [
-                $supportedLocale => $supportedLocale === $defaultLocale
-                    ? url('/')
-                    : route('localized.home', ['locale' => $supportedLocale]),
-            ])
-            ->all();
+        $canonical = route('home');
 
         return view('pages.home', [
             'title' => data_get($siteSettings?->seo_title, $locale) ?: __('site.meta.title'),
             'description' => data_get($siteSettings?->seo_description, $locale) ?: __('site.meta.description'),
-            'canonical' => $alternateUrls[$locale],
-            'alternates' => $alternateUrls,
-            'xDefault' => $alternateUrls[$defaultLocale],
+            'canonical' => $canonical,
+            'alternates' => [],
+            'xDefault' => null,
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

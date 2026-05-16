@@ -5,52 +5,20 @@
 
 @php
     $locale = app()->getLocale();
-    $defaultLocale = config('app.locale');
-    $homeUrl = $locale === $defaultLocale
-        ? route('home')
-        : route('localized.home', ['locale' => $locale]);
-    $collectionsUrl = $locale === $defaultLocale
-        ? route('collections')
-        : route('localized.collections', ['locale' => $locale]);
-    $aboutUrl = $locale === $defaultLocale
-        ? route('about')
-        : route('localized.about', ['locale' => $locale]);
-    $tradeUrl = $locale === $defaultLocale
-        ? route('trade')
-        : route('localized.trade', ['locale' => $locale]);
-    $contactUrl = $locale === $defaultLocale
-        ? route('contact')
-        : route('localized.contact', ['locale' => $locale]);
-    $requestSamplesUrl = $locale === $defaultLocale
-        ? route('request-samples')
-        : route('localized.request-samples', ['locale' => $locale]);
-    $resolveLinkUrl = function (?string $url) use ($aboutUrl, $collectionsUrl, $tradeUrl, $contactUrl, $homeUrl): string {
+
+    $resolveLinkUrl = function (?string $url): string {
         if (! is_string($url) || $url === '') {
             return '#';
         }
-
-        if ($url === '#collections') {
-            return $collectionsUrl;
-        }
-
-        if ($url === '#about-us') {
-            return $aboutUrl;
-        }
-
-        if ($url === '#trade') {
-            return $tradeUrl;
-        }
-
-        if ($url === '#contact') {
-            return $contactUrl;
-        }
-
-        if (str_starts_with($url, '#') && request()->routeIs('about', 'localized.about', 'trade', 'localized.trade', 'contact', 'localized.contact')) {
-            return "{$homeUrl}{$url}";
-        }
-
-        return $url;
+        return match ($url) {
+            '#collections' => route('collections'),
+            '#about-us'   => route('about'),
+            '#trade'      => route('trade'),
+            '#contact'    => route('contact'),
+            default       => $url,
+        };
     };
+
     $fallbackLinks = collect([
         'left' => collect([
             ['label' => [$locale => __('site.nav.collections')], 'url' => '#collections'],
@@ -61,6 +29,7 @@
             ['label' => [$locale => __('site.nav.contact')], 'url' => '#contact'],
         ]),
     ]);
+
     $leftLinks = $headerLinks->get('left', collect())->isNotEmpty()
         ? $headerLinks->get('left')
         : $fallbackLinks->get('left');
@@ -68,6 +37,7 @@
         ? $headerLinks->get('right')
         : $fallbackLinks->get('right');
     $allLinks = $leftLinks->merge($rightLinks);
+
     $logoUrl = \App\Support\PublicImage::url($siteSettings?->logo_path, 'images/logo.svg');
 @endphp
 
@@ -91,13 +61,15 @@
             @foreach ($rightLinks as $link)
                 <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
             @endforeach
+
+            {{-- Language switcher dropdown --}}
             <div class="relative" x-data="{ langOpen: false }" @click.outside="langOpen = false" aria-label="{{ __('site.nav.language') }}">
                 <button
                     type="button"
                     @click="langOpen = !langOpen"
                     class="flex cursor-pointer items-center gap-2 text-sm font-bold tracking-[0.15em] transition-colors hover:text-accent-soft"
                 >
-                    <span>{{ strtoupper(app()->getLocale()) }}</span>
+                    <span>{{ strtoupper($locale) }}</span>
                     <svg class="h-4 w-4 transition-transform duration-200" :class="langOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
@@ -113,15 +85,11 @@
                     class="absolute right-0 top-full mt-3 flex min-w-[56px] flex-col bg-surface-dark py-2 font-alt text-sm font-bold tracking-[0.15em]"
                     style="display: none;"
                 >
-                    @if(app()->getLocale() !== 'en')
-                        <a href="{{ route('home') }}" class="px-4 py-2 uppercase transition-colors hover:text-accent-soft">EN</a>
-                    @endif
-                    @if(app()->getLocale() !== 'it')
-                        <a href="{{ route('localized.home', ['locale' => 'it']) }}" class="px-4 py-2 uppercase transition-colors hover:text-accent-soft">IT</a>
-                    @endif
-                    @if(app()->getLocale() !== 'ru')
-                        <a href="{{ route('localized.home', ['locale' => 'ru']) }}" class="px-4 py-2 uppercase transition-colors hover:text-accent-soft">RU</a>
-                    @endif
+                    @foreach (config('app.supported_locales') as $lang)
+                        @if ($lang !== $locale)
+                            <a href="{{ route('locale.set', $lang) }}" class="px-4 py-2 uppercase transition-colors hover:text-accent-soft">{{ strtoupper($lang) }}</a>
+                        @endif
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -165,7 +133,7 @@
     >
         {{-- Top bar: logo + close --}}
         <div class="flex h-20 shrink-0 items-center justify-between px-6 md:px-12">
-            <a href="{{ $homeUrl }}" onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))">
+            <a href="{{ route('home') }}" onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))">
                 <img src="{{ $logoUrl }}" alt="Tavolato Veneto" class="h-[52px] w-auto" />
             </a>
             <button
@@ -194,23 +162,16 @@
 
             {{-- Language switcher — right after Contact --}}
             <div class="flex border-b border-surface-tertiary/10 font-alt text-base font-bold uppercase tracking-[0.15em]" aria-label="{{ __('site.nav.language') }}">
-                <a
-                    href="{{ route('home') }}"
-                    onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))"
-                    class="flex flex-1 items-center justify-center py-7 transition-colors {{ app()->getLocale() === 'en' ? 'text-accent-soft' : 'text-surface-tertiary/40 hover:text-surface-tertiary' }}"
-                >EN</a>
-                <span class="flex items-center text-surface-tertiary/20" aria-hidden="true">/</span>
-                <a
-                    href="{{ route('localized.home', ['locale' => 'it']) }}"
-                    onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))"
-                    class="flex flex-1 items-center justify-center py-7 transition-colors {{ app()->getLocale() === 'it' ? 'text-accent-soft' : 'text-surface-tertiary/40 hover:text-surface-tertiary' }}"
-                >IT</a>
-                <span class="flex items-center text-surface-tertiary/20" aria-hidden="true">/</span>
-                <a
-                    href="{{ route('localized.home', ['locale' => 'ru']) }}"
-                    onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))"
-                    class="flex flex-1 items-center justify-center py-7 transition-colors {{ app()->getLocale() === 'ru' ? 'text-accent-soft' : 'text-surface-tertiary/40 hover:text-surface-tertiary' }}"
-                >RU</a>
+                @foreach (config('app.supported_locales') as $lang)
+                    @if (! $loop->first)
+                        <span class="flex items-center text-surface-tertiary/20" aria-hidden="true">/</span>
+                    @endif
+                    <a
+                        href="{{ route('locale.set', $lang) }}"
+                        onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))"
+                        class="flex flex-1 items-center justify-center py-7 transition-colors {{ $locale === $lang ? 'text-accent-soft' : 'text-surface-tertiary/40 hover:text-surface-tertiary' }}"
+                    >{{ strtoupper($lang) }}</a>
+                @endforeach
             </div>
         </nav>
     </div>

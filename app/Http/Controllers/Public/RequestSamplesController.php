@@ -19,7 +19,6 @@ class RequestSamplesController extends Controller
 {
     public function __invoke(): View
     {
-        $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
         $contactPage = ContactPage::query()->where('is_visible', true)->first();
@@ -39,20 +38,14 @@ class RequestSamplesController extends Controller
             ->get()
             ->groupBy('section');
 
-        $alternateUrls = collect(config('app.supported_locales'))
-            ->mapWithKeys(fn (string $supportedLocale): array => [
-                $supportedLocale => $supportedLocale === $defaultLocale
-                    ? route('request-samples')
-                    : route('localized.request-samples', ['locale' => $supportedLocale]),
-            ])
-            ->all();
+        $canonical = route('request-samples');
 
         return view('pages.request-samples', [
             'title' => __('site.request_samples.meta.title'),
             'description' => __('site.request_samples.meta.description'),
-            'canonical' => $alternateUrls[$locale],
-            'alternates' => $alternateUrls,
-            'xDefault' => $alternateUrls[$defaultLocale],
+            'canonical' => $canonical,
+            'alternates' => [],
+            'xDefault' => null,
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/contact/hero.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

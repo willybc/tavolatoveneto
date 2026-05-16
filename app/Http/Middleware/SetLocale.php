@@ -5,19 +5,20 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\URL;
 use Symfony\Component\HttpFoundation\Response;
 
-class SetLocale {
-    public function handle(Request $request, Closure $next): Response {
-        $locale = $request->route('locale') ?: config('app.locale');
+class SetLocale
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $fallback = config('app.fallback_locale', 'en');
+        $locale = $request->cookie('locale', $fallback);
 
-        if (!in_array($locale, config('app.supported_locales'), true)) {
-            abort(404);
+        if (! in_array($locale, config('app.supported_locales'), true)) {
+            $locale = $fallback;
         }
 
         App::setLocale($locale);
-        URL::defaults(['locale' => $locale]);
 
         return $next($request);
     }

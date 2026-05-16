@@ -23,7 +23,6 @@ class AboutController extends Controller
 {
     public function __invoke(): View
     {
-        $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
         $headerLinks = HeaderLink::query()
@@ -61,20 +60,14 @@ class AboutController extends Controller
             ->get()
             ->groupBy('section');
 
-        $alternateUrls = collect(config('app.supported_locales'))
-            ->mapWithKeys(fn (string $supportedLocale): array => [
-                $supportedLocale => $supportedLocale === $defaultLocale
-                    ? route('about')
-                    : route('localized.about', ['locale' => $supportedLocale]),
-            ])
-            ->all();
+        $canonical = route('about');
 
         return view('pages.about', [
             'title' => __('site.about.meta.title'),
             'description' => __('site.about.meta.description'),
-            'canonical' => $alternateUrls[$locale],
-            'alternates' => $alternateUrls,
-            'xDefault' => $alternateUrls[$defaultLocale],
+            'canonical' => $canonical,
+            'alternates' => [],
+            'xDefault' => null,
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

@@ -5,7 +5,6 @@
 
 @php
     $locale = app()->getLocale();
-    $defaultLocale = config('app.locale');
     $fallbackLocale = config('app.fallback_locale');
     $localized = fn (mixed $value): ?string => data_get($value, $locale)
         ?: data_get($value, $fallbackLocale)
@@ -13,7 +12,7 @@
     $collections = $items
         ->take(3)
         ->values()
-        ->map(function ($item, int $index) use ($defaultLocale, $locale, $localized) {
+        ->map(function ($item, int $index) use ($locale, $localized) {
             $isFeatured = $index === 0;
             $isFirstSideCard = $index === 1;
 
@@ -21,9 +20,7 @@
                 'image' => $item->image_path,
                 'title' => $localized($item->title),
                 'description' => $localized($item->description),
-                'url' => $locale === $defaultLocale
-                    ? route('collections.show', ['collection' => $item])
-                    : route('localized.collections.show', ['locale' => $locale, 'collection' => $item]),
+                'url' => route('collections.show', ['collection' => $item]),
                 'class' => $isFeatured ? 'lg:h-[782px] lg:w-[800px]' : 'lg:h-[386px] lg:w-full',
                 'imageClass' => $isFeatured
                     ? 'h-[107.53%] w-[148.04%] max-w-none -left-[18.83%] -top-[7.53%] object-cover'

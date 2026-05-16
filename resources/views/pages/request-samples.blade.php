@@ -11,11 +11,8 @@
 >
     @php
         $locale = app()->getLocale();
-        $defaultLocale = config('app.locale');
         $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
-        $formAction = $locale === $defaultLocale
-            ? route('request-samples.store')
-            : route('localized.request-samples.store', ['locale' => $locale]);
+        $formAction = route('request-samples.store');
         $profileOptions = data_get($contactPage?->form_profile_options, $locale) ?: __('site.contact.form.profile_options');
         $summaryItemsData = $summaryItems->isNotEmpty()
             ? $summaryItems->map(fn ($item): array => [

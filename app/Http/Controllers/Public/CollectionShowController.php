@@ -17,7 +17,6 @@ class CollectionShowController extends Controller
     {
         abort_if(! $collection->is_visible, 404);
 
-        $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
         $collectionPage = CollectionPage::query()
@@ -48,20 +47,14 @@ class CollectionShowController extends Controller
             ->get()
             ->groupBy('section');
 
-        $alternateUrls = collect(config('app.supported_locales'))
-            ->mapWithKeys(fn (string $supportedLocale): array => [
-                $supportedLocale => $supportedLocale === $defaultLocale
-                    ? route('collections.show', ['collection' => $collection])
-                    : route('localized.collections.show', ['locale' => $supportedLocale, 'collection' => $collection]),
-            ])
-            ->all();
+        $canonical = route('collections.show', ['collection' => $collection]);
 
         return view('pages.collections.show', [
             'title' => data_get($collection->title, $locale).' | Tavolato Veneto',
             'description' => data_get($collection->description, $locale),
-            'canonical' => $alternateUrls[$locale],
-            'alternates' => $alternateUrls,
-            'xDefault' => $alternateUrls[$defaultLocale],
+            'canonical' => $canonical,
+            'alternates' => [],
+            'xDefault' => null,
             'ogImage' => PublicImage::url($collection->hero_image_path, $collection->image_path),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

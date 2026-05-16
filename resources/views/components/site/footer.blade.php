@@ -10,16 +10,13 @@
     $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
     $contactPhoneHref = preg_replace('/[^+0-9]/', '', $contactPhone);
     $copyright = data_get($siteSettings?->copyright, $locale) ?: __('site.footer.copyright');
-    $defaultLocale = config('app.locale');
-    $homeUrl = $locale === $defaultLocale
-        ? route('home')
-        : route('localized.home', ['locale' => $locale]);
+    $homeUrl = route('home');
     $resolveLinkUrl = function (?string $url) use ($homeUrl): string {
         if (! is_string($url) || $url === '') {
             return '#';
         }
 
-        if (str_starts_with($url, '#') && ! request()->routeIs('home', 'localized.home')) {
+        if (str_starts_with($url, '#') && ! request()->routeIs('home')) {
             return "{$homeUrl}{$url}";
         }
 
@@ -33,11 +30,8 @@
         ]);
 
     $localizedValue = fn (mixed $value): ?string => data_get($value, $locale)
-        ?: data_get($value, $defaultLocale)
         ?: (is_string($value) ? $value : null);
-    $collectionRoute = fn ($collection): string => $locale === $defaultLocale
-        ? route('collections.show', ['collection' => $collection])
-        : route('localized.collections.show', ['locale' => $locale, 'collection' => $collection]);
+    $collectionRoute = fn ($collection): string => route('collections.show', ['collection' => $collection]);
     $footerCollectionLinks = collect($footerCollections)
         ->take(6)
         ->map(fn ($collection): array => [

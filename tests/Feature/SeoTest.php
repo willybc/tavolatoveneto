@@ -17,7 +17,7 @@ class SeoTest extends TestCase
         $response->assertSee('Sitemap: '.url('/sitemap.xml'), false);
     }
 
-    public function test_sitemap_lists_home_with_locale_alternates(): void
+    public function test_sitemap_lists_all_public_pages(): void
     {
         $response = $this->get('/sitemap.xml');
 
@@ -25,14 +25,12 @@ class SeoTest extends TestCase
         $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
         $response->assertSee('<urlset', false);
         $response->assertSee('<loc>'.route('home').'</loc>', false);
-        $response->assertSee('hreflang="en"', false);
-        $response->assertSee('href="'.route('home').'"', false);
-        $response->assertSee('hreflang="it"', false);
-        $response->assertSee('href="'.route('localized.home', ['locale' => 'it']).'"', false);
-        $response->assertSee('hreflang="ru"', false);
-        $response->assertSee('href="'.route('localized.home', ['locale' => 'ru']).'"', false);
-        $response->assertSee('hreflang="x-default"', false);
+        $response->assertSee('<loc>'.route('collections').'</loc>', false);
+        $response->assertSee('<loc>'.route('about').'</loc>', false);
+        $response->assertSee('<loc>'.route('trade').'</loc>', false);
+        $response->assertSee('<loc>'.route('contact').'</loc>', false);
         $response->assertSee('<changefreq>weekly</changefreq>', false);
         $response->assertSee('<priority>1.0</priority>', false);
+        $response->assertDontSee('hreflang', false);
     }
 }

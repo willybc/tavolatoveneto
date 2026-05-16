@@ -11,11 +11,8 @@
 >
     @php
         $locale = app()->getLocale();
-        $defaultLocale = config('app.locale');
         $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
-        $contactFormAction = $locale === $defaultLocale
-            ? route('contact.store')
-            : route('localized.contact.store', ['locale' => $locale]);
+        $contactFormAction = route('contact.store');
         $heroImageUrl = \App\Support\PublicImage::url($contactPage?->image_path, 'images/contact/hero.png');
         $infoParagraphs = [
             data_get($contactPage?->info_paragraph_one, $locale) ?: __('site.contact.info.paragraphs.0'),

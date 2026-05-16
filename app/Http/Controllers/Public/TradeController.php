@@ -20,7 +20,6 @@ class TradeController extends Controller
 {
     public function __invoke(): View
     {
-        $defaultLocale = config('app.locale');
         $locale = app()->getLocale();
         $siteSettings = SiteSetting::query()->first();
         $headerLinks = HeaderLink::query()
@@ -58,20 +57,14 @@ class TradeController extends Controller
             ->get()
             ->groupBy('section');
 
-        $alternateUrls = collect(config('app.supported_locales'))
-            ->mapWithKeys(fn (string $supportedLocale): array => [
-                $supportedLocale => $supportedLocale === $defaultLocale
-                    ? route('trade')
-                    : route('localized.trade', ['locale' => $supportedLocale]),
-            ])
-            ->all();
+        $canonical = route('trade');
 
         return view('pages.trade', [
             'title' => __('site.trade.meta.title'),
             'description' => __('site.trade.meta.description'),
-            'canonical' => $alternateUrls[$locale],
-            'alternates' => $alternateUrls,
-            'xDefault' => $alternateUrls[$defaultLocale],
+            'canonical' => $canonical,
+            'alternates' => [],
+            'xDefault' => null,
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

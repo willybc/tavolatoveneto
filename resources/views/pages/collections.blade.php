@@ -11,7 +11,6 @@
 >
     @php
         $locale = app()->getLocale();
-        $defaultLocale = config('app.locale');
         $fallbackLocale = config('app.fallback_locale');
         $localized = fn ($value): string => data_get($value, $locale) ?: data_get($value, $fallbackLocale) ?: '';
         $heroImageUrl = \App\Support\PublicImage::url($collectionPage->hero_image_path, $collectionPage->hero_image_path);
@@ -21,9 +20,7 @@
                 'description' => $localized($item->description),
                 'image' => $item->image_path,
                 'layout_variant' => $item->layout_variant,
-                'url' => $locale === $defaultLocale
-                    ? route('collections.show', ['collection' => $item])
-                    : route('localized.collections.show', ['locale' => $locale, 'collection' => $item]),
+                'url' => route('collections.show', ['collection' => $item]),
             ])
             ->filter(fn (array $collection): bool => $collection['title'] !== '')
             ->values();
