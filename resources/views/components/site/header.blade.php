@@ -72,62 +72,83 @@
 @endphp
 
 <header
-    class="relative z-40 w-full bg-surface-dark text-surface-tertiary"
+    class="relative z-40 h-20 w-full bg-surface-dark text-surface-tertiary"
     x-data="{ open: false }"
     x-on:toggle-mobile-menu.window="open = !open"
 >
-    <nav class="mx-auto w-full max-w-[1440px] px-6 font-alt text-base font-normal uppercase leading-none tracking-[0.15em] md:px-12 lg:px-[100px]">
-        {{-- Main row --}}
-        <div class="relative flex h-20 items-center justify-between">
-            <div class="hidden items-center gap-[30px] lg:flex">
-                @foreach ($leftLinks as $link)
-                    <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
-                @endforeach
-            </div>
-
-            <a href="{{ route('home') }}" aria-label="{{ __('site.nav.home') }}" class="absolute left-1/2 top-1/2 flex h-20 w-[220px] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-                <img src="{{ $logoUrl }}" alt="Tavolato Veneto" class="h-[52px] w-auto" />
-            </a>
-
-            <div class="ml-auto hidden items-center gap-[30px] lg:flex">
-                @foreach ($rightLinks as $link)
-                    <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
-                @endforeach
-            </div>
-
-            {{-- Burger button — mobile only --}}
-            <button
-                type="button"
-                onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))"
-                class="relative ml-auto flex size-10 cursor-pointer items-center justify-center lg:hidden"
-                :aria-expanded="open"
-                aria-label="{{ __('site.nav.open_menu') }}"
-            >
-                <span class="flex w-6 flex-col gap-[6px]">
-                    <span
-                        class="block h-px w-full origin-center bg-current transition-all duration-300"
-                        :class="open ? 'translate-y-[7px] rotate-45' : ''"
-                    ></span>
-                    <span
-                        class="block h-px w-full origin-center bg-current transition-all duration-300"
-                        :class="open ? 'opacity-0' : ''"
-                    ></span>
-                    <span
-                        class="block h-px w-full origin-center bg-current transition-all duration-300"
-                        :class="open ? '-translate-y-[7px] -rotate-45' : ''"
-                    ></span>
-                </span>
-            </button>
+    <nav class="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-6 font-alt text-base font-normal uppercase leading-none tracking-[0.15em] md:px-12 lg:px-[100px]">
+        <div class="hidden items-center gap-[30px] lg:flex">
+            @foreach ($leftLinks as $link)
+                <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
+            @endforeach
         </div>
 
-        {{-- Language switcher — desktop only, centered below nav --}}
-        <div class="hidden items-center justify-center gap-2 pb-3 text-sm font-bold tracking-[0.15em] lg:flex" aria-label="{{ __('site.nav.language') }}">
-            <a href="{{ route('home') }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'en' ? 'text-accent-soft' : '' }}">EN</a>
-            <span class="text-surface-tertiary/50">/</span>
-            <a href="{{ route('localized.home', ['locale' => 'it']) }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'it' ? 'text-accent-soft' : '' }}">IT</a>
-            <span class="text-surface-tertiary/50">/</span>
-            <a href="{{ route('localized.home', ['locale' => 'ru']) }}" class="transition-colors hover:text-accent-soft {{ app()->getLocale() === 'ru' ? 'text-accent-soft' : '' }}">RU</a>
+        <a href="{{ route('home') }}" aria-label="{{ __('site.nav.home') }}" class="absolute left-1/2 top-1/2 flex h-20 w-[220px] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+            <img src="{{ $logoUrl }}" alt="Tavolato Veneto" class="h-[52px] w-auto" />
+        </a>
+
+        <div class="ml-auto hidden items-center gap-[30px] lg:flex">
+            @foreach ($rightLinks as $link)
+                <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="transition-colors hover:text-accent-soft">{{ data_get($link, "label.{$locale}") }}</a>
+            @endforeach
+            <div class="relative" x-data="{ langOpen: false }" @click.outside="langOpen = false" aria-label="{{ __('site.nav.language') }}">
+                <button
+                    type="button"
+                    @click="langOpen = !langOpen"
+                    class="flex cursor-pointer items-center gap-2 text-sm font-bold tracking-[0.15em] transition-colors hover:text-accent-soft"
+                >
+                    <span>{{ strtoupper(app()->getLocale()) }}</span>
+                    <svg class="h-4 w-4 transition-transform duration-200" :class="langOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
+                <div
+                    x-show="langOpen"
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="opacity-0 -translate-y-1"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-100"
+                    x-transition:leave-start="opacity-100 translate-y-0"
+                    x-transition:leave-end="opacity-0 -translate-y-1"
+                    class="absolute right-0 top-full mt-3 flex min-w-[56px] flex-col bg-surface-dark py-2 font-alt text-sm font-bold tracking-[0.15em]"
+                    style="display: none;"
+                >
+                    @if(app()->getLocale() !== 'en')
+                        <a href="{{ route('home') }}" class="px-4 py-2 uppercase transition-colors hover:text-accent-soft">EN</a>
+                    @endif
+                    @if(app()->getLocale() !== 'it')
+                        <a href="{{ route('localized.home', ['locale' => 'it']) }}" class="px-4 py-2 uppercase transition-colors hover:text-accent-soft">IT</a>
+                    @endif
+                    @if(app()->getLocale() !== 'ru')
+                        <a href="{{ route('localized.home', ['locale' => 'ru']) }}" class="px-4 py-2 uppercase transition-colors hover:text-accent-soft">RU</a>
+                    @endif
+                </div>
+            </div>
         </div>
+
+        {{-- Burger button — mobile only --}}
+        <button
+            type="button"
+            onclick="window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))"
+            class="relative ml-auto flex size-10 cursor-pointer items-center justify-center lg:hidden"
+            :aria-expanded="open"
+            aria-label="{{ __('site.nav.open_menu') }}"
+        >
+            <span class="flex w-6 flex-col gap-[6px]">
+                <span
+                    class="block h-px w-full origin-center bg-current transition-all duration-300"
+                    :class="open ? 'translate-y-[7px] rotate-45' : ''"
+                ></span>
+                <span
+                    class="block h-px w-full origin-center bg-current transition-all duration-300"
+                    :class="open ? 'opacity-0' : ''"
+                ></span>
+                <span
+                    class="block h-px w-full origin-center bg-current transition-all duration-300"
+                    :class="open ? '-translate-y-[7px] -rotate-45' : ''"
+                ></span>
+            </span>
+        </button>
     </nav>
 
     {{-- Mobile fullscreen menu overlay --}}
