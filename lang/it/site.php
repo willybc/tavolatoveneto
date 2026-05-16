@@ -12,6 +12,8 @@ return [
         'contact' => 'Contatti',
         'language' => 'Lingua',
         'open_menu' => 'Apri menu',
+        'close_menu' => 'Chiudi menu',
+        'request_samples' => 'Richiedi campioni',
         'home' => 'Home Tavolato Veneto',
     ],
     'contact' => [

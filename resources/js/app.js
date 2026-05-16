@@ -1,3 +1,7 @@
+import Alpine from 'alpinejs';
+window.Alpine = Alpine;
+Alpine.start();
+
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-collection-carousel]').forEach((carousel) => {
         const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));

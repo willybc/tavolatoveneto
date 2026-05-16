@@ -12,6 +12,8 @@ return [
         'contact' => 'Контакты',
         'language' => 'Язык',
         'open_menu' => 'Открыть меню',
+        'close_menu' => 'Закрыть меню',
+        'request_samples' => 'Запросить образцы',
         'home' => 'Главная Tavolato Veneto',
     ],
     'contact' => [

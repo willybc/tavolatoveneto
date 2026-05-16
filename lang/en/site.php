@@ -12,6 +12,8 @@ return [
         'contact' => 'Contact',
         'language' => 'Language',
         'open_menu' => 'Open menu',
+        'close_menu' => 'Close menu',
+        'request_samples' => 'Request Samples',
         'home' => 'Tavolato Veneto home',
     ],
     'contact' => [
