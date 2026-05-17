@@ -48,7 +48,7 @@ class ContactController extends Controller
             'canonical' => $canonical,
             'alternates' => [],
             'xDefault' => null,
-            'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/contact/hero.png'),
+            'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_01.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,
             'homeFooterLinks' => $homeFooterLinks,

@@ -86,7 +86,7 @@ class HomeController extends Controller
             'canonical' => $canonical,
             'alternates' => [],
             'xDefault' => null,
-            'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
+            'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_01.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,
             'homeHero' => $homeHero,

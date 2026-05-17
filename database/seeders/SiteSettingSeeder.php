@@ -27,7 +27,7 @@ class SiteSettingSeeder extends Seeder
                 'it' => '© 2026 Tavolato Veneto',
                 'ru' => '© 2026 Tavolato Veneto',
             ],
-            'og_image' => 'images/home/hero.png',
+            'og_image' => 'images/og/OA 1200x630_01.png',
             'logo_path' => 'images/logo.svg',
         ]);
 

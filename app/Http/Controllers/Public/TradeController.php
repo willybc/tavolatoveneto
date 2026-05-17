@@ -65,7 +65,7 @@ class TradeController extends Controller
             'canonical' => $canonical,
             'alternates' => [],
             'xDefault' => null,
-            'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/home/hero.png'),
+            'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_03.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,
             'tradeHero' => $tradeHero,
