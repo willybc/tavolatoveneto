@@ -6,7 +6,7 @@
     $locale = app()->getLocale();
     $imagePath = $hero?->image_path ?: 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp';
     $imageUrl = \App\Support\PublicImage::url($imagePath, 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp');
-    $ctaUrl = $hero?->cta_url ?: '#trade';
+    $ctaUrl = $hero?->cta_url ?: route('trade');
 @endphp
 
 <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:px-[80px] lg:pb-[150px] lg:pt-0">

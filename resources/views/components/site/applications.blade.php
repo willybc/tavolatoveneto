@@ -51,7 +51,7 @@
                                 {{ $applicationItem['body'] }}
                             </p>
 
-                            <a href="{{ $section?->cta_url ?: '#trade' }}" class="mt-[50px] inline-block font-alt text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft">
+                            <a href="{{ $section?->cta_url ?: route('request-samples') }}" class="mt-[50px] inline-block font-alt text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft">
                                 {{ data_get($section?->cta_label, $locale) }} &rarr;
                             </a>
                         </div>

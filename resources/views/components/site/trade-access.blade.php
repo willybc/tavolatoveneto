@@ -33,7 +33,7 @@
             @endforeach
         </div>
 
-        <a href="{{ $tradeAccess?->cta_url ?: '#contact' }}" class="font-alt text-[16px] font-normal uppercase leading-none tracking-[0.15em] text-accent-deep underline decoration-accent-deep/60 underline-offset-4">
+        <a href="{{ $tradeAccess?->cta_url ?: route('contact') }}" class="font-alt text-[16px] font-normal uppercase leading-none tracking-[0.15em] text-accent-deep underline decoration-accent-deep/60 underline-offset-4">
             {{ data_get($tradeAccess?->cta_label, $locale) }} &rarr;
         </a>
     </div>

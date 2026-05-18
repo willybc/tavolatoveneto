@@ -8,7 +8,7 @@
     $materials = $items->map(fn ($item) => [
         'image' => $item->image_path,
         'label' => data_get($item->title, $locale),
-        'url' => $item->cta_url ?: '#collections',
+        'url' => $item->cta_url ?: route('collections'),
         'class' => 'object-cover '.$item->image_position,
     ]);
 @endphp

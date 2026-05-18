@@ -9,7 +9,7 @@
         'body' => data_get($item->body, $locale) ?: '',
         'bullets' => data_get($item->bullets, $locale) ?: [],
         'cta' => data_get($item->cta_label, $locale) ?: '',
-        'cta_url' => $item->cta_url ?: '#trade',
+        'cta_url' => $item->cta_url ?: route('trade'),
     ]);
 @endphp
 
