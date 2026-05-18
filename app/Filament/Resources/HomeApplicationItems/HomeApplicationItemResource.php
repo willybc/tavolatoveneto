@@ -59,7 +59,7 @@ class HomeApplicationItemResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?HomeApplicationItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/applications/parquet-patterns.png'))
+                            ->content(fn (?HomeApplicationItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/applications/1280x600_home_application_parquet_patterns_wood-flooring.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Application image')

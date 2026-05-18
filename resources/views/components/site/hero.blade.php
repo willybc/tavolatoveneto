@@ -4,8 +4,8 @@
 
 @php
     $locale = app()->getLocale();
-    $imagePath = $hero?->image_path ?: 'images/home/hero.png';
-    $imageUrl = \App\Support\PublicImage::url($imagePath, 'images/home/hero.png');
+    $imagePath = $hero?->image_path ?: 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp';
+    $imageUrl = \App\Support\PublicImage::url($imagePath, 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp');
     $ctaUrl = $hero?->cta_url ?: '#trade';
 @endphp
 

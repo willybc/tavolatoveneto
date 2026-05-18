@@ -21,7 +21,7 @@ class HomeHeroTest extends TestCase
             'body' => ['en' => 'Custom hero body for the administrable section.'],
             'cta_label' => ['en' => 'Open trade form'],
             'cta_url' => '#custom-trade',
-            'image_path' => 'images/home/hero.png',
+            'image_path' => 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp',
             'is_visible' => true,
         ]);
 
@@ -50,6 +50,6 @@ class HomeHeroTest extends TestCase
         $response->assertSee('beautifully');
         $response->assertSee('Naturally dried finishes — not UV-cured.');
         $response->assertSee('Designed to perform beautifully over time.');
-        $response->assertSee('images/home/hero.png');
+        $response->assertSee('images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp');
     }
 }

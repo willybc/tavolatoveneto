@@ -57,7 +57,7 @@ class HomeHeroResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?HomeHero $record): HtmlString => static::imagePreview($record?->image_path, 'images/home/hero.png'))
+                            ->content(fn (?HomeHero $record): HtmlString => static::imagePreview($record?->image_path, 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Hero image')

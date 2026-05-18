@@ -58,7 +58,7 @@ class HomeGalleryItemResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?HomeGalleryItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/gallery/kitchen.png'))
+                            ->content(fn (?HomeGalleryItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/gallery/1920x1000_carrousel_home_1_luxury-wood-flooring-naples-fl.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Gallery image')

@@ -22,7 +22,7 @@ class HomeMaterialsTest extends TestCase
 
         HomeMaterialItem::query()->create([
             'title' => ['en' => 'Custom material'],
-            'image_path' => 'images/materials/planks.png',
+            'image_path' => 'images/materials/800x1200_card_vertical_planks_engineered-european-oak-flooring.webp',
             'image_position' => 'object-[50%_50%]',
             'sort_order' => 10,
             'is_visible' => true,

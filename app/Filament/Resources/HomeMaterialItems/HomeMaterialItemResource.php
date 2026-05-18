@@ -58,7 +58,7 @@ class HomeMaterialItemResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?HomeMaterialItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/materials/planks.png'))
+                            ->content(fn (?HomeMaterialItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/materials/800x1200_card_vertical_planks_engineered-european-oak-flooring.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Material image')

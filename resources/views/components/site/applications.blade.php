@@ -30,7 +30,7 @@
             @foreach ($applications as $applicationItem)
                 <article class="relative flex min-h-[520px] overflow-hidden px-8 py-16 md:px-16 lg:h-[600px] lg:px-[100px] lg:py-0 {{ $applicationItem['align'] }}">
                     <img
-                        src="{{ \App\Support\PublicImage::url($applicationItem['image'], 'images/applications/parquet-patterns.png') }}"
+                        src="{{ \App\Support\PublicImage::url($applicationItem['image'], 'images/applications/1280x600_home_application_parquet_patterns_wood-flooring.webp') }}"
                         alt=""
                         class="absolute inset-0 size-full max-w-none {{ $applicationItem['imageClass'] }}"
                     >

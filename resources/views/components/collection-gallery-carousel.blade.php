@@ -10,13 +10,13 @@
         ->map(function ($image) use ($localized): array {
             if (is_string($image)) {
                 return [
-                    'src' => \App\Support\PublicImage::url($image, 'images/gallery/dining.png'),
+                    'src' => \App\Support\PublicImage::url($image, 'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp'),
                     'alt' => '',
                 ];
             }
 
             return [
-                'src' => \App\Support\PublicImage::url($image->image_path, 'images/gallery/dining.png'),
+                'src' => \App\Support\PublicImage::url($image->image_path, 'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp'),
                 'alt' => $localized($image->alt_text),
             ];
         })

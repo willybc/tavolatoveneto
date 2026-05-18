@@ -11,7 +11,7 @@ class HomeGalleryItemSeeder extends Seeder
     {
         $items = [
             [
-                'image_path' => 'images/gallery/kitchen.png',
+                'image_path' => 'images/gallery/1920x1000_carrousel_home_1_luxury-wood-flooring-naples-fl.webp',
                 'alt_text' => [
                     'en' => 'Kitchen with Tavolato Veneto wood surfaces',
                     'it' => 'Cucina con superfici in legno Tavolato Veneto',
@@ -22,7 +22,7 @@ class HomeGalleryItemSeeder extends Seeder
                 'sort_order' => 10,
             ],
             [
-                'image_path' => 'images/gallery/dining.png',
+                'image_path' => 'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp',
                 'alt_text' => [
                     'en' => 'Dining interior with wood flooring',
                     'it' => 'Interno dining con pavimento in legno',
@@ -33,7 +33,7 @@ class HomeGalleryItemSeeder extends Seeder
                 'sort_order' => 20,
             ],
             [
-                'image_path' => 'images/gallery/stairs.png',
+                'image_path' => 'images/gallery/900x900_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
                 'alt_text' => [
                     'en' => 'Wood stairs and treads',
                     'it' => 'Scale e gradini in legno',
@@ -44,7 +44,7 @@ class HomeGalleryItemSeeder extends Seeder
                 'sort_order' => 30,
             ],
             [
-                'image_path' => 'images/gallery/wall.png',
+                'image_path' => 'images/gallery/900x900_carrousel_collections_all_4_architectural-specification-flooring.webp',
                 'alt_text' => [
                     'en' => 'Wood wall panel installation',
                     'it' => 'Installazione di pannelli parete in legno',

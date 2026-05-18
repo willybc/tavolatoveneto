@@ -20,7 +20,7 @@ return new class extends Migration
             $table->json('body')->nullable();
             $table->json('cta_label')->nullable();
             $table->string('cta_url')->default('#trade');
-            $table->string('image_path')->default('images/home/hero.png');
+            $table->string('image_path')->default('images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp');
             $table->boolean('is_visible')->default(true);
             $table->timestamps();
         });

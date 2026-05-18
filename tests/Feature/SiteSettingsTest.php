@@ -25,7 +25,7 @@ class SiteSettingsTest extends TestCase
             ],
             'contact_phone' => '+1 111-222-3333',
             'contact_email' => 'trade@example.com',
-            'og_image' => 'images/home/hero.png',
+            'og_image' => 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp',
         ]);
 
         $response = $this->get(route('home'));

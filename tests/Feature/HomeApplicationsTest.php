@@ -23,7 +23,7 @@ class HomeApplicationsTest extends TestCase
             'eyebrow' => ['en' => 'Custom application eyebrow'],
             'title' => ['en' => 'Custom application'],
             'body' => ['en' => 'Custom application body'],
-            'image_path' => 'images/applications/parquet-patterns.png',
+            'image_path' => 'images/applications/1280x600_home_application_parquet_patterns_wood-flooring.webp',
             'alignment' => 'left',
             'content_offset' => 'lg:ml-16',
             'image_position' => 'object-[50%_54%]',

@@ -208,7 +208,7 @@ class HeaderTest extends TestCase
 
         CollectionGalleryItem::query()->create([
             'collection_id' => $collection->id,
-            'image_path' => 'images/gallery/dining.png',
+            'image_path' => 'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp',
             'alt_text' => ['en' => 'Managed gallery image'],
             'sort_order' => 10,
             'is_visible' => true,

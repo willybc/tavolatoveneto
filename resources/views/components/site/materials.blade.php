@@ -28,7 +28,7 @@
             @foreach ($materials as $material)
                 <article class="group relative flex min-h-[460px] overflow-hidden bg-surface-dark lg:h-[650px]">
                     <img
-                        src="{{ \App\Support\PublicImage::url($material['image'], 'images/materials/planks.png') }}"
+                        src="{{ \App\Support\PublicImage::url($material['image'], 'images/materials/800x1200_card_vertical_planks_engineered-european-oak-flooring.webp') }}"
                         alt=""
                         class="absolute inset-0 size-full max-w-none transition-transform duration-[1200ms] ease-out group-hover:scale-110 group-hover:brightness-105 {{ $material['class'] }}"
                     >

@@ -80,7 +80,7 @@ class SiteSettingResource extends Resource
                     ->schema([
                         Placeholder::make('current_og_image')
                             ->label('Current Open Graph image')
-                            ->content(fn (?SiteSetting $record): HtmlString => static::imagePreview($record?->og_image, 'images/home/hero.png')),
+                            ->content(fn (?SiteSetting $record): HtmlString => static::imagePreview($record?->og_image, 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp')),
                         FileUpload::make('og_image')
                             ->label('Open Graph image')
                             ->disk('public')

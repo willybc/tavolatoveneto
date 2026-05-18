@@ -35,10 +35,10 @@
             ->filter(fn (array $specification): bool => $specification['label'] !== '' || $specification['value'] !== '')
             ->values();
         $galleryImages = collect([
-            $featuredCollection['image'] ?? 'images/gallery/stairs.png',
-            'images/gallery/dining.png',
-            'images/gallery/kitchen.png',
-            'images/gallery/wall.png',
+            $featuredCollection['image'] ?? 'images/gallery/900x900_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
+            'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp',
+            'images/gallery/1920x1000_carrousel_home_1_luxury-wood-flooring-naples-fl.webp',
+            'images/gallery/900x900_carrousel_collections_all_4_architectural-specification-flooring.webp',
             'images/collections/stairs-surfaces.png',
         ]);
     @endphp

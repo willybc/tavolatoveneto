@@ -4,25 +4,25 @@
     $locale = app()->getLocale();
     $fallbackItems = collect([
         [
-            'image_path' => 'images/gallery/kitchen.png',
+            'image_path' => 'images/gallery/1920x1000_carrousel_home_1_luxury-wood-flooring-naples-fl.webp',
             'alt_text' => [],
             'layout_variant' => 'featured',
             'image_position' => 'h-[135.16%] w-[112.5%] left-0 top-[-19.41%] object-cover',
         ],
         [
-            'image_path' => 'images/gallery/dining.png',
+            'image_path' => 'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp',
             'alt_text' => [],
             'layout_variant' => 'standard',
             'image_position' => 'inset-0 size-full object-cover',
         ],
         [
-            'image_path' => 'images/gallery/stairs.png',
+            'image_path' => 'images/gallery/900x900_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
             'alt_text' => [],
             'layout_variant' => 'standard',
             'image_position' => 'h-[169.88%] w-[106.36%] left-[-2.54%] top-[-40.02%] object-cover',
         ],
         [
-            'image_path' => 'images/gallery/wall.png',
+            'image_path' => 'images/gallery/900x900_carrousel_collections_all_4_architectural-specification-flooring.webp',
             'alt_text' => [],
             'layout_variant' => 'standard',
             'image_position' => 'h-[160.41%] w-full left-0 top-[-36.29%] object-cover',
@@ -67,7 +67,7 @@
         @if ($featured)
             <div class="relative h-[520px] overflow-hidden lg:h-[800px]">
                 <img
-                    src="{{ \App\Support\PublicImage::url($featured['image_path'], 'images/gallery/kitchen.png') }}"
+                    src="{{ \App\Support\PublicImage::url($featured['image_path'], 'images/gallery/1920x1000_carrousel_home_1_luxury-wood-flooring-naples-fl.webp') }}"
                     alt="{{ data_get($featured['alt_text'], $locale) ?: '' }}"
                     class="absolute max-w-none {{ $imageClass($featuredImageClass, 'h-[135.16%] w-[112.5%] left-0 top-[-19.41%] object-cover') }}"
                 >
@@ -78,7 +78,7 @@
             @foreach ($secondaryItems as $image)
                 <div class="relative h-[320px] overflow-hidden lg:h-[394px]">
                     <img
-                        src="{{ \App\Support\PublicImage::url($image['image_path'], 'images/gallery/dining.png') }}"
+                        src="{{ \App\Support\PublicImage::url($image['image_path'], 'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp') }}"
                         alt="{{ data_get($image['alt_text'], $locale) ?: '' }}"
                         class="absolute max-w-none {{ $imageClass($image['image_position'], $secondaryImageClasses[$loop->index]) }}"
                     >
