@@ -10,6 +10,7 @@ use App\Models\HeaderLink;
 use App\Models\HomeFooterLink;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
+use App\Support\SeoLocaleUrls;
 use Illuminate\View\View;
 
 class CollectionController extends Controller
@@ -51,14 +52,14 @@ class CollectionController extends Controller
             ->get()
             ->groupBy('section');
 
-        $canonical = route('collections');
+        $seoUrls = SeoLocaleUrls::forRoute('collections');
 
         return view('pages.collections', [
             'title' => data_get($collectionPage->meta_title, $locale),
             'description' => data_get($collectionPage->meta_description, $locale),
-            'canonical' => $canonical,
-            'alternates' => [],
-            'xDefault' => null,
+            'canonical' => $seoUrls['canonical'],
+            'alternates' => $seoUrls['alternates'],
+            'xDefault' => $seoUrls['xDefault'],
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_04.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

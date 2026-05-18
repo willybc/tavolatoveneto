@@ -12,7 +12,7 @@ class SetLocale
     public function handle(Request $request, Closure $next): Response
     {
         $fallback = config('app.fallback_locale', 'en');
-        $locale = $request->cookie('locale', $fallback);
+        $locale = $request->query('locale', $request->cookie('locale', $fallback));
 
         if (! in_array($locale, config('app.supported_locales'), true)) {
             $locale = $fallback;

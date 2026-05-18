@@ -11,6 +11,7 @@ use App\Models\HeaderLink;
 use App\Models\HomeFooterLink;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
+use App\Support\SeoLocaleUrls;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
@@ -38,14 +39,14 @@ class RequestSamplesController extends Controller
             ->get()
             ->groupBy('section');
 
-        $canonical = route('request-samples');
+        $seoUrls = SeoLocaleUrls::forRoute('request-samples');
 
         return view('pages.request-samples', [
             'title' => __('site.request_samples.meta.title'),
             'description' => __('site.request_samples.meta.description'),
-            'canonical' => $canonical,
-            'alternates' => [],
-            'xDefault' => null,
+            'canonical' => $seoUrls['canonical'],
+            'alternates' => $seoUrls['alternates'],
+            'xDefault' => $seoUrls['xDefault'],
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_01.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

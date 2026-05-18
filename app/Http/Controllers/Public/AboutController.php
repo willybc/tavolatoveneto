@@ -17,6 +17,7 @@ use App\Models\HeaderLink;
 use App\Models\HomeFooterLink;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
+use App\Support\SeoLocaleUrls;
 use Illuminate\View\View;
 
 class AboutController extends Controller
@@ -60,14 +61,14 @@ class AboutController extends Controller
             ->get()
             ->groupBy('section');
 
-        $canonical = route('about');
+        $seoUrls = SeoLocaleUrls::forRoute('about');
 
         return view('pages.about', [
             'title' => __('site.about.meta.title'),
             'description' => __('site.about.meta.description'),
-            'canonical' => $canonical,
-            'alternates' => [],
-            'xDefault' => null,
+            'canonical' => $seoUrls['canonical'],
+            'alternates' => $seoUrls['alternates'],
+            'xDefault' => $seoUrls['xDefault'],
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_02.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

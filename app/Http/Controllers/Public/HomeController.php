@@ -20,6 +20,7 @@ use App\Models\HomePhrase;
 use App\Models\HomeTradeAccess;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
+use App\Support\SeoLocaleUrls;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -78,14 +79,14 @@ class HomeController extends Controller
             ->get()
             ->groupBy('section');
 
-        $canonical = route('home');
+        $seoUrls = SeoLocaleUrls::forRoute('home');
 
         return view('pages.home', [
             'title' => data_get($siteSettings?->seo_title, $locale) ?: __('site.meta.title'),
             'description' => data_get($siteSettings?->seo_description, $locale) ?: __('site.meta.description'),
-            'canonical' => $canonical,
-            'alternates' => [],
-            'xDefault' => null,
+            'canonical' => $seoUrls['canonical'],
+            'alternates' => $seoUrls['alternates'],
+            'xDefault' => $seoUrls['xDefault'],
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_01.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

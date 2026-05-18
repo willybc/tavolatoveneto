@@ -14,6 +14,7 @@ use App\Models\TradeOfferItem;
 use App\Models\TradeStory;
 use App\Models\TradeSystem;
 use App\Support\PublicImage;
+use App\Support\SeoLocaleUrls;
 use Illuminate\View\View;
 
 class TradeController extends Controller
@@ -57,14 +58,14 @@ class TradeController extends Controller
             ->get()
             ->groupBy('section');
 
-        $canonical = route('trade');
+        $seoUrls = SeoLocaleUrls::forRoute('trade');
 
         return view('pages.trade', [
             'title' => __('site.trade.meta.title'),
             'description' => __('site.trade.meta.description'),
-            'canonical' => $canonical,
-            'alternates' => [],
-            'xDefault' => null,
+            'canonical' => $seoUrls['canonical'],
+            'alternates' => $seoUrls['alternates'],
+            'xDefault' => $seoUrls['xDefault'],
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_03.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

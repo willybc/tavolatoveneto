@@ -9,6 +9,7 @@ use App\Models\HeaderLink;
 use App\Models\HomeFooterLink;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
+use App\Support\SeoLocaleUrls;
 use Illuminate\View\View;
 
 class CollectionShowController extends Controller
@@ -47,14 +48,14 @@ class CollectionShowController extends Controller
             ->get()
             ->groupBy('section');
 
-        $canonical = route('collections.show', ['collection' => $collection]);
+        $seoUrls = SeoLocaleUrls::forRoute('collections.show', ['collection' => $collection]);
 
         return view('pages.collections.show', [
             'title' => data_get($collection->title, $locale).' | Tavolato Veneto',
             'description' => data_get($collection->description, $locale),
-            'canonical' => $canonical,
-            'alternates' => [],
-            'xDefault' => null,
+            'canonical' => $seoUrls['canonical'],
+            'alternates' => $seoUrls['alternates'],
+            'xDefault' => $seoUrls['xDefault'],
             'ogImage' => PublicImage::url($collection->hero_image_path, $collection->image_path),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

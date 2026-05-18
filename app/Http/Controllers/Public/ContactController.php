@@ -11,6 +11,7 @@ use App\Models\HeaderLink;
 use App\Models\HomeFooterLink;
 use App\Models\SiteSetting;
 use App\Support\PublicImage;
+use App\Support\SeoLocaleUrls;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
@@ -40,14 +41,14 @@ class ContactController extends Controller
             ->get()
             ->groupBy('section');
 
-        $canonical = route('contact');
+        $seoUrls = SeoLocaleUrls::forRoute('contact');
 
         return view('pages.contact', [
             'title' => data_get($contactPage?->meta_title, $locale) ?: __('site.contact.meta.title'),
             'description' => data_get($contactPage?->meta_description, $locale) ?: __('site.contact.meta.description'),
-            'canonical' => $canonical,
-            'alternates' => [],
-            'xDefault' => null,
+            'canonical' => $seoUrls['canonical'],
+            'alternates' => $seoUrls['alternates'],
+            'xDefault' => $seoUrls['xDefault'],
             'ogImage' => PublicImage::url($siteSettings?->og_image, 'images/og/OA 1200x630_01.png'),
             'siteSettings' => $siteSettings,
             'headerLinks' => $headerLinks,

@@ -31,6 +31,9 @@ class SeoTest extends TestCase
         $response->assertSee('<loc>'.route('contact').'</loc>', false);
         $response->assertSee('<changefreq>weekly</changefreq>', false);
         $response->assertSee('<priority>1.0</priority>', false);
-        $response->assertDontSee('hreflang', false);
+        $response->assertSee('hreflang="en"', false);
+        $response->assertSee('hreflang="it"', false);
+        $response->assertSee('hreflang="ru"', false);
+        $response->assertSee('hreflang="x-default"', false);
     }
 }
