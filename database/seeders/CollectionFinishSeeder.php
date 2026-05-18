@@ -11,25 +11,25 @@ class CollectionFinishSeeder extends Seeder
     public function run(): void
     {
         $this->seedCollection('wide-planks', 'images/collections/wide-planks/', [
-            10 => ['name' => 'Naturale', 'subtitle' => 'No tint · Raw finish', 'description' => 'The most natural expression of the oak.', 'image' => 'finish-naturale.png'],
-            20 => ['name' => 'Miele', 'subtitle' => 'Warm honey · Light', 'description' => 'Enhances natural warmth. Works with light interiors.', 'image' => 'finish-miele.png'],
-            30 => ['name' => 'Ambra', 'subtitle' => 'Deep amber · Mid', 'description' => 'Rich tone. Works with dark interiors and stone.', 'image' => 'finish-ambra.png'],
-            40 => ['name' => 'Tabacco', 'subtitle' => 'Tobacco brown · Dark', 'description' => 'Strong character. Contemporary environments.', 'image' => 'finish-tabacco.png'],
-            50 => ['name' => 'Grafite', 'subtitle' => 'Extra dark · Max depth', 'description' => 'Ultra-premium. Maximum depth and character.', 'image' => 'finish-grafite.png'],
+            10 => ['name' => "The Natural\nLights", 'subtitle' => '', 'description' => 'The most natural expression of the oak.', 'image' => '700x600_card_normal_naturallight_european-oak-flooring.webp'],
+            20 => ['name' => "The Warm\nNaturals", 'subtitle' => '', 'description' => 'Enhances natural warmth. Works with light interiors.', 'image' => '700x600_card_normal_warmnatural_sapwood-free-european-oak.webp'],
+            30 => ['name' => "The Neutral\nMid-Tones", 'subtitle' => '', 'description' => 'Rich tone. Works with dark interiors and stone.', 'image' => '700x600_card_normal_naturalmidtone_italian-wood-flooring.webp'],
+            40 => ['name' => "Architectural\nBrowns", 'subtitle' => '', 'description' => 'Strong character. Contemporary environments.', 'image' => '700x600_card_normal_architecturalbrown_naturally-dried-wood-flooring.webp'],
+            50 => ['name' => "The Smoked\nDarks", 'subtitle' => '', 'description' => 'Ultra-premium. Maximum depth and character.', 'image' => '700x600_card_normal_smokeddark_luxury-wood-flooring-naples.webp'],
         ]);
 
         $this->seedCollection('parquet-patterns', 'images/collections/parquet-patterns/', [
-            10 => ['name' => 'Chevron', 'subtitle' => '', 'description' => 'Defined angles create movement and direction within the space.', 'image' => 'pattern-chevron.png'],
-            20 => ['name' => 'Herringbone', 'subtitle' => '', 'description' => 'Interlocking geometry with strong visual structure and rhythm.', 'image' => 'pattern-herringbone.png'],
-            30 => ['name' => 'Custom Geometries', 'subtitle' => '', 'description' => 'Bespoke compositions with metal, glass, or stone inlays — designed per project.', 'image' => 'pattern-custom.png'],
+            10 => ['name' => 'Chevron', 'subtitle' => '', 'description' => 'Defined angles create movement and direction within the space.', 'image' => '1000x1000_card_normal_chevron_chevron-wood-flooring-naples.webp'],
+            20 => ['name' => 'Herringbone', 'subtitle' => '', 'description' => 'Interlocking geometry with strong visual structure and rhythm.', 'image' => '1000x1000_card_normal_herringbone_herringbone-wood-flooring.webp'],
+            30 => ['name' => 'Custom Geometries', 'subtitle' => '', 'description' => 'Bespoke compositions with metal, glass, or stone inlays — designed per project.', 'image' => '1000x1000_card_normal_geometrics_luxury-geometric-wood-inlays.webp'],
         ]);
 
         $this->seedCollection('white-oak-series', 'images/collections/white-oak-series/', [
-            10 => ['name' => 'Naturale', 'subtitle' => 'No tint · Raw finish', 'description' => 'The most natural expression of the oak.', 'image' => 'finish-naturale.png'],
-            20 => ['name' => 'Miele', 'subtitle' => 'Warm honey · Light', 'description' => 'Enhances natural warmth. Works with light interiors.', 'image' => 'finish-miele.png'],
-            30 => ['name' => 'Ambra', 'subtitle' => 'Deep amber · Mid', 'description' => 'Rich tone. Works with dark interiors and stone.', 'image' => 'finish-ambra.png'],
-            40 => ['name' => 'Tabacco', 'subtitle' => 'Tobacco brown · Dark', 'description' => 'Strong character. Contemporary environments.', 'image' => 'finish-tabacco.png'],
-            50 => ['name' => 'Grafite', 'subtitle' => 'Extra dark · Max depth', 'description' => 'Ultra-premium. Maximum depth and character.', 'image' => 'finish-grafite.png'],
+            10 => ['name' => "The Natural\nLights", 'subtitle' => '', 'description' => 'The most natural expression of the oak.', 'image' => '700x600_card_normal_naturallight_european-oak-flooring.webp'],
+            20 => ['name' => "The Warm\nNaturals", 'subtitle' => '', 'description' => 'Enhances natural warmth. Works with light interiors.', 'image' => '700x600_card_normal_warmnatural_sapwood-free-european-oak.webp'],
+            30 => ['name' => "The Neutral\nMid-Tones", 'subtitle' => '', 'description' => 'Rich tone. Works with dark interiors and stone.', 'image' => '700x600_card_normal_naturalmidtone_italian-wood-flooring.webp'],
+            40 => ['name' => "Architectural\nBrowns", 'subtitle' => '', 'description' => 'Strong character. Contemporary environments.', 'image' => '700x600_card_normal_architecturalbrown_naturally-dried-wood-flooring.webp'],
+            50 => ['name' => "The Smoked\nDarks", 'subtitle' => '', 'description' => 'Ultra-premium. Maximum depth and character.', 'image' => '700x600_card_normal_smokeddark_luxury-wood-flooring-naples.webp'],
         ]);
     }
 

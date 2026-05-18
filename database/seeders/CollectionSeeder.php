@@ -55,7 +55,7 @@ class CollectionSeeder extends Seeder
                     'it' => 'Cinque finiture mostrate. Collezione completa disponibile. Ognuna prodotta con lo stesso processo di essiccazione naturale — mai UV-curata.',
                     'ru' => 'Показано пять покрытий. Полная коллекция доступна. Каждое произведено методом естественной сушки — без UV-отверждения.',
                 ],
-                'quote_image_path' => 'images/collections/wide-planks/quote.png',
+                'quote_image_path' => 'images/collections/wide-planks/1200x400_collection_wideplanks_wide-plank-european-oak-flooring.webp',
                 'quote_text' => [
                     'en' => '"Wide Plank Naturale — the grain reads uninterrupted across the entire surface."',
                     'it' => '"Wide Plank Naturale — la venatura scorre continua su tutta la superficie."',
@@ -73,7 +73,7 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => "Parquet &\nGeometric Patterns", 'it' => "Parquet e\nmotivi geometrici", 'ru' => "Паркет и\nгеометрические узоры"],
                 'description' => ['en' => 'Precision-laid compositions with exact alignment in tone and proportion', 'it' => 'Composizioni posate con precisione e allineamento esatto di tono e proporzione', 'ru' => 'Точные композиции с выверенным совпадением тona и пропорций'],
                 'image_path' => 'images/collections/900x900_card_feature_parquet_italian-parquet-flooring.webp',
-                'hero_image_path' => 'images/collections/parquet-patterns/hero.png',
+                'hero_image_path' => 'images/collections/parquet-patterns/1920x1200_collection_parquet_chevron-and-herringbone-wood-flooring.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '02 — Parquet & Patterns', 'it' => '02 — Parquet e motivi', 'ru' => '02 — Паркет и узоры'],
                 'detail_headline' => [
@@ -100,7 +100,7 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => 'Wall Panels', 'it' => 'Pannelli parete', 'ru' => 'Стеновые панели'],
                 'description' => ['en' => 'Vertical surface applications', 'it' => 'Applicazioni per superfici verticali', 'ru' => 'Применение на вертикальных поверхностях'],
                 'image_path' => 'images/collections/900x900_card_feature_wallpanel_european-oak-wall-paneling.webp',
-                'hero_image_path' => 'images/collections/wall-panels/hero.png',
+                'hero_image_path' => 'images/collections/wall-panels/1920x1200_collection_wallpanel_architectural-wood-wall-panels.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '03 — Wall Panels', 'it' => '03 — Pannelli parete', 'ru' => '03 — Стеновые панели'],
                 'detail_headline' => [
@@ -115,7 +115,7 @@ class CollectionSeeder extends Seeder
                 ],
                 'detail_cta_label' => ['en' => 'Request samples', 'it' => 'Richiedi campioni', 'ru' => 'Запросить образцы'],
                 'detail_cta_url' => '/request-samples',
-                'quote_image_path' => 'images/collections/wall-panels/quote.png',
+                'quote_image_path' => 'images/collections/wall-panels/1200x400_collection_wallpanel_wood-wall-panels-naples.webp',
                 'quote_text' => [
                     'en' => '"The same grain and finish rising from the floor to the wall — uninterrupted."',
                     'it' => '"La stessa venatura e finitura che sale dal pavimento alla parete — senza interruzioni."',
@@ -137,7 +137,7 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => "Stairs &\nVertical Surfaces", 'it' => "Scale e\nsuperfici verticali", 'ru' => "Лестницы и\nвертикальные поверхности"],
                 'description' => ['en' => 'Integrated material solutions across every plane', 'it' => 'Soluzioni materiche integrate su ogni piano', 'ru' => 'Интегрированные материальные решения для каждой плоскости'],
                 'image_path' => 'images/collections/900x900_card_feature_stairs_continuous-wood-stairs-and-flooring.webp',
-                'hero_image_path' => 'images/collections/stairs-treads/hero.png',
+                'hero_image_path' => 'images/collections/stairs-treads/1920x1200_collection_stairs_modern-wood-stair-treads.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '04 — Stairs & Treads', 'it' => '04 — Scale e Gradini', 'ru' => '04 — Лестницы и ступени'],
                 'detail_headline' => [
@@ -159,7 +159,7 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => 'White Oak Series', 'it' => 'Serie rovere bianco', 'ru' => 'Серия белого дуба'],
                 'description' => ['en' => 'Color collections · 12 finishes', 'it' => 'Collezioni colore · 12 finiture', 'ru' => 'Цветовые коллекции · 12 покрытий'],
                 'image_path' => 'images/collections/900x900_card_feature_whiteoakseries_luxury-white-oak-flooring.webp',
-                'hero_image_path' => 'images/collections/white-oak-series/hero.png',
+                'hero_image_path' => 'images/collections/white-oak-series/1920x1200_trade_architectural-wood-surfaces-florida.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '05 — White Oak Series', 'it' => '05 — Serie Rovere Bianco', 'ru' => '05 — Серия Белого Дуба'],
                 'detail_headline' => [
@@ -187,7 +187,7 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => 'Geometric Inlays', 'it' => 'Intarsi geometrici', 'ru' => 'Геометрические инкрустации'],
                 'description' => ['en' => 'Metal · Glass · Stone', 'it' => 'Metallo · Vetro · Pietra', 'ru' => 'Металл · Стекло · Камень'],
                 'image_path' => 'images/collections/900x900_card_feature_geometric_custom-architectural-wood-surfaces.webp',
-                'hero_image_path' => 'images/collections/geometric-inlays/hero.png',
+                'hero_image_path' => 'images/collections/geometric-inlays/1920x1200_collection_geometric_custom-wood-inlays.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '06 — Geometric Inlays', 'it' => '06 — Intarsi geometrici', 'ru' => '06 — Геометрические инкрустации'],
                 'detail_headline' => [

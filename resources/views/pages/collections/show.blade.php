@@ -113,7 +113,7 @@
                 <h2 class="font-serif text-[52px] font-semibold italic leading-none sm:text-[65px]">
                     {{ $localized($collection->finishes_headline) }}
                 </h2>
-                <p class="max-w-[900px] font-alt text-[20px] leading-[1.5]">
+                <p class="max-w-[1200px] font-alt text-[20px] leading-[1.5]">
                     {{ $localized($collection->finishes_body) }}
                 </p>
             </div>
@@ -130,7 +130,7 @@
                         </div>
                         <div class="flex flex-col gap-4">
                             <h3 class="font-alt text-[30px] uppercase leading-none tracking-[0.1em]">
-                                {{ $localized($finish->name) }}
+                                {!! nl2br(e($localized($finish->name))) !!}
                             </h3>
                             @if ($localized($finish->subtitle) !== '')
                                 <p class="font-alt text-base uppercase leading-none tracking-[0.15em]">
