@@ -49,12 +49,12 @@ class CollectionGalleryItemResource extends Resource
             ->components([
                 Section::make('Image')
                     ->schema([
-                        Placeholder::make('current_image')
-                            ->label('Current image')
-                            ->content(fn (?CollectionGalleryItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/gallery/1920x1000_carrousel_home_3_naturally-dried-wood-flooring.webp'))
+                        Placeholder::make('current_slide_image')
+                            ->label('Current slide image')
+                            ->content(fn (?CollectionGalleryItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/page-gallery/1920x1000_carrousel_collections_wideplanks_1_wide-plank-european-oak-flooring.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
-                            ->label('Gallery image')
+                            ->label('Slide image')
                             ->disk('public')
                             ->directory('collections/gallery')
                             ->visibility('public')
@@ -66,6 +66,25 @@ class CollectionGalleryItemResource extends Resource
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->maxSize(8192)
                             ->required(fn (?CollectionGalleryItem $record): bool => blank($record?->image_path))
+                            ->dehydrated(fn ($state): bool => filled($state))
+                            ->columnSpanFull(),
+                        Placeholder::make('current_thumbnail_image')
+                            ->label('Current thumbnail image')
+                            ->content(fn (?CollectionGalleryItem $record): HtmlString => static::imagePreview($record?->thumbnail_image_path ?: $record?->image_path, 'images/collections/page-gallery/900x900_carrousel_collections_wideplanks_1_wide-plank-european-oak-flooring.webp'))
+                            ->columnSpanFull(),
+                        FileUpload::make('thumbnail_image_path')
+                            ->label('Thumbnail image')
+                            ->disk('public')
+                            ->directory('collections/gallery')
+                            ->visibility('public')
+                            ->image()
+                            ->imagePreviewHeight('220')
+                            ->previewable()
+                            ->openable()
+                            ->downloadable()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->maxSize(8192)
+                            ->required(fn (?CollectionGalleryItem $record): bool => blank($record?->thumbnail_image_path))
                             ->dehydrated(fn ($state): bool => filled($state))
                             ->columnSpanFull(),
                     ])

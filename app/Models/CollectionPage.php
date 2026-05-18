@@ -37,6 +37,11 @@ class CollectionPage extends Model
         return $this->hasMany(CollectionSpecificationItem::class)->orderBy('sort_order');
     }
 
+    public function galleryItems(): HasMany
+    {
+        return $this->hasMany(CollectionPageGalleryItem::class)->orderBy('sort_order');
+    }
+
     protected function casts(): array
     {
         return [

@@ -20,6 +20,11 @@ class CollectionController extends Controller
         $siteSettings = SiteSetting::query()->first();
         $collectionPage = CollectionPage::query()
             ->where('is_visible', true)
+            ->with([
+                'galleryItems' => fn ($query) => $query
+                    ->where('is_visible', true)
+                    ->orderBy('sort_order'),
+            ])
             ->first();
 
         abort_if(! $collectionPage, 404);

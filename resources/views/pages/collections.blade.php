@@ -34,13 +34,7 @@
             ])
             ->filter(fn (array $specification): bool => $specification['label'] !== '' || $specification['value'] !== '')
             ->values();
-        $galleryImages = collect([
-            $featuredCollection['image'] ?? 'images/gallery/900x900_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
-            'images/collections/gallery/1920x1000_carrousel_home_3_naturally-dried-wood-flooring.webp',
-            'images/gallery/1920x1000_carrousel_home_1_luxury-wood-flooring-naples-fl.webp',
-            'images/gallery/900x900_carrousel_collections_all_4_architectural-specification-flooring.webp',
-            'images/collections/1280x1000_card_feature_stairs_european-oak-stair-treads.webp',
-        ]);
+        $galleryImages = $collectionPage->galleryItems->values();
     @endphp
 
     <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:min-h-[1100px] lg:px-[80px] lg:pb-[150px] lg:pt-0">
