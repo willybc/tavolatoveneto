@@ -11,10 +11,12 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -62,6 +64,16 @@ class SiteSettingResource extends Resource
                             ->label('Email')
                             ->email()
                             ->maxLength(255),
+                        Toggle::make('inquiry_mail_enabled')
+                            ->label('Send contact form emails')
+                            ->live()
+                            ->helperText('Enable this only after setting a valid recipient email below.'),
+                        TextInput::make('inquiry_mail_to')
+                            ->label('Inquiry recipient email')
+                            ->email()
+                            ->maxLength(255)
+                            ->required(fn (Get $get): bool => (bool) $get('inquiry_mail_enabled'))
+                            ->helperText('Contact and sample request forms will be sent to this address when email sending is enabled.'),
                         TextInput::make('copyright.en')
                             ->label('Copyright EN')
                             ->required()

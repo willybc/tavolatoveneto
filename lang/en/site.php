@@ -45,8 +45,10 @@ return [
             'project_details' => 'Project details',
             'project_placeholder' => 'Tell us about your project, timeline, and surfaces being specified.',
             'submit' => 'Submit inquiry',
+            'submitting' => 'Sending inquiry',
             'note' => 'All inquiries are reviewed to ensure alignment with our specification process.',
             'success' => 'Thank you. Your inquiry has been received.',
+            'duplicate_submission' => 'This inquiry has already been submitted.',
         ],
         'summary' => [
             'items' => [
@@ -83,8 +85,10 @@ return [
             'project_details' => 'Project details & shipping address',
             'project_placeholder' => 'Project details, specified surfaces, and shipping address.',
             'submit' => 'Request samples',
+            'submitting' => 'Sending request',
             'note' => 'All sample requests are reviewed to ensure alignment with our specification process.',
             'success' => 'Thank you. Your sample request has been received.',
+            'duplicate_submission' => 'This request has already been submitted.',
         ],
     ],
     'about' => [

@@ -1,10 +1,11 @@
 <x-mail::message>
-# New contact inquiry
+# {{ $contactInquiry->type === 'samples' ? 'New sample request' : 'New contact inquiry' }}
 
-A visitor submitted the contact form.
+{{ $contactInquiry->type === 'samples' ? 'A visitor submitted the request samples form.' : 'A visitor submitted the contact form.' }}
 
 | Field | Value |
 | --- | --- |
+| Inquiry type | {{ $contactInquiry->type === 'samples' ? 'Request samples' : 'Contact' }} |
 | Name | {{ $contactInquiry->name }} |
 | Email | {{ $contactInquiry->email }} |
 | Company | {{ $contactInquiry->company ?: 'Not provided' }} |
@@ -16,8 +17,8 @@ A visitor submitted the contact form.
 
 {{ $contactInquiry->project_details }}
 
-<x-mail::button :url="url('/admin/contact-inquiries')">
-Review inquiries
+<x-mail::button :url="$contactInquiry->type === 'samples' ? url('/admin/sample-requests') : url('/admin/contact-inquiries')">
+{{ $contactInquiry->type === 'samples' ? 'Review sample requests' : 'Review inquiries' }}
 </x-mail::button>
 
 Thanks,<br>

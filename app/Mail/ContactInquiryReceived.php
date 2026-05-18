@@ -24,8 +24,12 @@ class ContactInquiryReceived extends Mailable
      */
     public function envelope(): Envelope
     {
+        $subjectPrefix = $this->contactInquiry->type === 'samples'
+            ? 'New sample request'
+            : 'New contact inquiry';
+
         return new Envelope(
-            subject: "New contact inquiry from {$this->contactInquiry->name}",
+            subject: "{$subjectPrefix} from {$this->contactInquiry->name}",
         );
     }
 
@@ -47,5 +51,40 @@ class ContactInquiryReceived extends Mailable
     public function attachments(): array
     {
         return [];
+    }
+
+    public function heading(): string
+    {
+        return $this->contactInquiry->type === 'samples'
+            ? 'New sample request'
+            : 'New contact inquiry';
+    }
+
+    public function intro(): string
+    {
+        return $this->contactInquiry->type === 'samples'
+            ? 'A visitor submitted the request samples form.'
+            : 'A visitor submitted the contact form.';
+    }
+
+    public function inquiryTypeLabel(): string
+    {
+        return $this->contactInquiry->type === 'samples'
+            ? 'Request samples'
+            : 'Contact';
+    }
+
+    public function adminUrl(): string
+    {
+        return $this->contactInquiry->type === 'samples'
+            ? url('/admin/sample-requests')
+            : url('/admin/contact-inquiries');
+    }
+
+    public function adminButtonLabel(): string
+    {
+        return $this->contactInquiry->type === 'samples'
+            ? 'Review sample requests'
+            : 'Review inquiries';
     }
 }

@@ -58,8 +58,17 @@
         </div>
 
         <div class="bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:min-h-[1040px] lg:px-20 lg:py-[150px]">
-            <form method="POST" action="{{ $formAction }}" class="mx-auto flex w-full max-w-[560px] flex-col gap-20 lg:mx-0" aria-label="{{ __('site.request_samples.form.eyebrow') }}">
+            <form
+                method="POST"
+                action="{{ $formAction }}"
+                class="mx-auto flex w-full max-w-[560px] flex-col gap-20 lg:mx-0"
+                aria-label="{{ __('site.request_samples.form.eyebrow') }}"
+                x-data="{ submitting: false }"
+                x-on:submit="if (submitting) { $event.preventDefault(); return; } submitting = true"
+                x-bind:aria-busy="submitting"
+            >
                 @csrf
+                <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
 
                 <div class="flex flex-col gap-[30px]">
                     <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em]">
@@ -71,6 +80,12 @@
                             {{ session('samples_status') }}
                         </p>
                     @endif
+
+                    @error('form')
+                        <p class="border border-accent-deep/60 px-4 py-3 font-alt text-[16px] uppercase leading-[1.4] tracking-[0.15em] text-accent-soft">
+                            {{ $message }}
+                        </p>
+                    @enderror
 
                     <div class="flex flex-col gap-[25px]">
                         <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-2 font-alt">
@@ -121,9 +136,17 @@
                 </div>
 
                 <div class="flex flex-col gap-10 font-alt text-[16px] uppercase tracking-[0.15em]">
-                    <button type="submit" class="group inline-flex w-fit cursor-pointer items-center gap-3 text-left leading-none underline underline-offset-4 transition-colors hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
-                        <span>{{ __('site.request_samples.form.submit') }}</span>
-                        <span class="transition-transform group-hover:translate-x-2" aria-hidden="true">&rarr;</span>
+                    <button
+                        type="submit"
+                        class="group inline-flex w-fit items-center gap-3 text-left leading-none underline underline-offset-4 transition-colors hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
+                        x-bind:disabled="submitting"
+                    >
+                        <span x-show="!submitting">{{ __('site.request_samples.form.submit') }}</span>
+                        <span x-show="submitting" class="inline-flex items-center gap-3">
+                            <span class="h-4 w-4 animate-spin rounded-full border border-current border-t-transparent" aria-hidden="true"></span>
+                            <span>{{ __('site.request_samples.form.submitting') }}</span>
+                        </span>
+                        <span class="transition-transform group-hover:translate-x-2" aria-hidden="true" x-show="!submitting">&rarr;</span>
                     </button>
 
                     <p class="max-w-[560px] leading-[1.4] text-surface-tertiary/50">

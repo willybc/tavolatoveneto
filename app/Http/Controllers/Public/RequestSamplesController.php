@@ -13,7 +13,9 @@ use App\Models\SiteSetting;
 use App\Support\PublicImage;
 use App\Support\SeoLocaleUrls;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class RequestSamplesController extends Controller
@@ -40,6 +42,9 @@ class RequestSamplesController extends Controller
             ->groupBy('section');
 
         $seoUrls = SeoLocaleUrls::forRoute('request-samples');
+        $submissionToken = (string) Str::uuid();
+
+        request()->session()->put('request_samples_submission_token', $submissionToken);
 
         return view('pages.request-samples', [
             'title' => __('site.request_samples.meta.title'),
@@ -53,11 +58,19 @@ class RequestSamplesController extends Controller
             'homeFooterLinks' => $homeFooterLinks,
             'contactPage' => $contactPage,
             'summaryItems' => $summaryItems,
+            'submissionToken' => $submissionToken,
         ]);
     }
 
     public function store(StoreContactInquiryRequest $request): RedirectResponse
     {
+        if ($response = $this->guardAgainstDuplicateSubmission($request)) {
+            return $response;
+        }
+
+        $siteSettings = SiteSetting::query()->first();
+        $submissionToken = (string) $request->string('submission_token');
+
         $contactInquiry = ContactInquiry::query()->create([
             ...$request->validated(),
             'type' => 'samples',
@@ -66,11 +79,33 @@ class RequestSamplesController extends Controller
             'user_agent' => $request->userAgent(),
         ]);
 
-        if (config('contact.inquiries.mail.enabled') && filled(config('contact.inquiries.mail.to'))) {
-            Mail::to(config('contact.inquiries.mail.to'))
+        if ($siteSettings?->shouldSendInquiryNotifications()) {
+            Mail::to($siteSettings->inquiry_mail_to)
                 ->send(new ContactInquiryReceived($contactInquiry));
         }
 
+        $request->session()->forget('request_samples_submission_token');
+        $request->session()->put('request_samples_last_submission_token', $submissionToken);
+
         return back()->with('samples_status', __('site.request_samples.form.success'));
+    }
+
+    private function guardAgainstDuplicateSubmission(Request $request): ?RedirectResponse
+    {
+        $submissionToken = (string) $request->string('submission_token');
+        $expectedToken = (string) $request->session()->get('request_samples_submission_token');
+        $lastSubmissionToken = (string) $request->session()->get('request_samples_last_submission_token');
+
+        if ($submissionToken !== '' && $submissionToken === $lastSubmissionToken) {
+            return back()->with('samples_status', __('site.request_samples.form.success'));
+        }
+
+        if ($submissionToken === '' || $expectedToken === '' || ! hash_equals($expectedToken, $submissionToken)) {
+            return back()
+                ->withErrors(['form' => __('site.request_samples.form.duplicate_submission')])
+                ->withInput();
+        }
+
+        return null;
     }
 }

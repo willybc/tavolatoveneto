@@ -22,6 +22,8 @@ class SiteSettingSeeder extends Seeder
             ],
             'contact_phone' => '+1 239-961-0985',
             'contact_email' => 'hello@tavolatoveneto.com',
+            'inquiry_mail_enabled' => false,
+            'inquiry_mail_to' => null,
             'copyright' => [
                 'en' => '© 2026 Tavolato Veneto',
                 'it' => '© 2026 Tavolato Veneto',

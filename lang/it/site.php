@@ -45,8 +45,10 @@ return [
             'project_details' => 'Dettagli del progetto',
             'project_placeholder' => 'Raccontaci il progetto, le tempistiche e le superfici da specificare.',
             'submit' => 'Invia richiesta',
+            'submitting' => 'Invio richiesta',
             'note' => 'Tutte le richieste vengono esaminate per verificare l’allineamento con il nostro processo di specifica.',
             'success' => 'Grazie. La tua richiesta e stata ricevuta.',
+            'duplicate_submission' => 'Questa richiesta e gia stata inviata.',
         ],
         'summary' => [
             'items' => [
@@ -83,8 +85,10 @@ return [
             'project_details' => 'Dettagli progetto e indirizzo di spedizione',
             'project_placeholder' => 'Dettagli del progetto, superfici specificate e indirizzo di spedizione.',
             'submit' => 'Richiedi campioni',
+            'submitting' => 'Invio richiesta',
             'note' => 'Tutte le richieste di campioni vengono esaminate per garantire l\'allineamento con il nostro processo di specifica.',
             'success' => 'Grazie. La tua richiesta di campioni è stata ricevuta.',
+            'duplicate_submission' => 'Questa richiesta e gia stata inviata.',
         ],
     ],
     'about' => [
