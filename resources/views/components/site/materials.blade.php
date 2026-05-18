@@ -8,6 +8,7 @@
     $materials = $items->map(fn ($item) => [
         'image' => $item->image_path,
         'label' => data_get($item->title, $locale),
+        'url' => $item->cta_url ?: '#collections',
         'class' => 'object-cover '.$item->image_position,
     ]);
 @endphp
@@ -26,7 +27,7 @@
 
         <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
             @foreach ($materials as $material)
-                <article class="group relative flex min-h-[460px] overflow-hidden bg-surface-dark lg:h-[650px]">
+                <a href="{{ $material['url'] }}" class="group relative flex min-h-[460px] overflow-hidden bg-surface-dark lg:h-[650px]">
                     <img
                         src="{{ \App\Support\PublicImage::url($material['image'], 'images/materials/800x1200_card_vertical_planks_engineered-european-oak-flooring.webp') }}"
                         alt=""
@@ -40,7 +41,7 @@
                             {{ $material['label'] }}
                         </h3>
                     </div>
-                </article>
+                </a>
             @endforeach
         </div>
     </div>

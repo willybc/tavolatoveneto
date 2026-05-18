@@ -16,7 +16,7 @@ class TradeClosingLinkSeeder extends Seeder
                     'it' => 'Richiedi accesso trade →',
                     'ru' => 'Запросить trade access →',
                 ],
-                'url' => '#contact',
+                'url' => '/contact',
             ],
             20 => [
                 'label' => [

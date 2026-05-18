@@ -24,6 +24,7 @@ class HomeMaterialsTest extends TestCase
             'title' => ['en' => 'Custom material'],
             'image_path' => 'images/materials/800x1200_card_vertical_planks_engineered-european-oak-flooring.webp',
             'image_position' => 'object-[50%_50%]',
+            'cta_url' => '/collections/wide-planks',
             'sort_order' => 10,
             'is_visible' => true,
         ]);
@@ -34,6 +35,7 @@ class HomeMaterialsTest extends TestCase
         $response->assertSee('Custom material headline');
         $response->assertSee('Custom material body');
         $response->assertSee('Custom material');
+        $response->assertSee('href="/collections/wide-planks"', false);
     }
 
     public function test_home_material_seeded_content_matches_current_design_copy(): void
@@ -49,6 +51,10 @@ class HomeMaterialsTest extends TestCase
         $response->assertSee('One material. Every surface.');
         $response->assertSee('Produced from the same batch and finish for complete visual continuity across every element.');
         $response->assertSee('Wall Panels');
+        $response->assertSee('href="/collections/wide-planks"', false);
+        $response->assertSee('href="/collections/parquet-patterns"', false);
+        $response->assertSee('href="/collections/stairs-treads"', false);
+        $response->assertSee('href="/collections/wall-panels"', false);
         $response->assertDontSee('No variation. No approximation.');
     }
 }

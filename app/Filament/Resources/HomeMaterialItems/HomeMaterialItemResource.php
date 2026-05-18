@@ -88,6 +88,10 @@ class HomeMaterialItemResource extends Resource
                                 'object-[50%_30%]' => 'Top center',
                             ])
                             ->required(),
+                        TextInput::make('cta_url')
+                            ->label('Target URL')
+                            ->required()
+                            ->maxLength(255),
                         TextInput::make('sort_order')
                             ->label('Sort order')
                             ->numeric()
@@ -96,7 +100,7 @@ class HomeMaterialItemResource extends Resource
                             ->label('Visible')
                             ->default(true),
                     ])
-                    ->columns(3)
+                    ->columns(4)
                     ->columnSpanFull(),
             ]);
     }

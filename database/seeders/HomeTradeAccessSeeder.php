@@ -65,7 +65,7 @@ class HomeTradeAccessSeeder extends Seeder
                     'it' => 'Richiedi accesso trade',
                     'ru' => 'Запросить trade-доступ',
                 ],
-                'cta_url' => '#contact',
+                'cta_url' => '/trade',
             ],
         );
     }

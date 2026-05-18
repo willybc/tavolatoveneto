@@ -9,7 +9,7 @@ class HomeApplicationSeeder extends Seeder
 {
     public function run(): void
     {
-        HomeApplication::query()->firstOrCreate([], [
+        HomeApplication::query()->updateOrCreate(['id' => 1], [
             'eyebrow' => [
                 'en' => 'Applications',
                 'it' => 'Applicazioni',
@@ -20,7 +20,7 @@ class HomeApplicationSeeder extends Seeder
                 'it' => 'Richiedi campioni',
                 'ru' => 'Запросить образцы',
             ],
-            'cta_url' => '#trade',
+            'cta_url' => '/request-samples',
         ]);
     }
 }

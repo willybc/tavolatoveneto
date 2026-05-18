@@ -121,9 +121,13 @@ class HomeForWhoItemSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
+            $ctaUrl = in_array($item['display_number'], ['01', '02'], true)
+                ? '/trade'
+                : '/contact';
+
             HomeForWhoItem::query()->updateOrCreate(
                 ['sort_order' => $item['sort_order']],
-                [...$item, 'cta_url' => '#trade', 'is_visible' => true],
+                [...$item, 'cta_url' => $ctaUrl, 'is_visible' => true],
             );
         }
     }
