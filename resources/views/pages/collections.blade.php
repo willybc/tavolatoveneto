@@ -36,10 +36,10 @@
             ->values();
         $galleryImages = collect([
             $featuredCollection['image'] ?? 'images/gallery/900x900_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
-            'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp',
+            'images/collections/gallery/1920x1000_carrousel_home_3_naturally-dried-wood-flooring.webp',
             'images/gallery/1920x1000_carrousel_home_1_luxury-wood-flooring-naples-fl.webp',
             'images/gallery/900x900_carrousel_collections_all_4_architectural-specification-flooring.webp',
-            'images/collections/stairs-surfaces.png',
+            'images/collections/1280x1000_card_feature_stairs_european-oak-stair-treads.webp',
         ]);
     @endphp
 
@@ -48,12 +48,8 @@
             <img
                 src="{{ $heroImageUrl }}"
                 alt="{{ $localized($collectionPage->image_alt) }}"
-                class="absolute left-0 top-0 h-full w-full object-cover object-center lg:h-[196%] lg:-translate-y-[34%]"
+                class="absolute left-0 top-0 h-full w-full object-cover portada-hero"
             >
-            <div
-                class="absolute inset-0"
-                style="background-image: linear-gradient(90deg, rgba(154, 125, 80, 0.2) 0%, rgba(154, 125, 80, 0.2) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%);"
-            ></div>
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">

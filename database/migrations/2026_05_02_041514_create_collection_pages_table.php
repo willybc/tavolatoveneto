@@ -16,7 +16,7 @@ return new class extends Migration
             $table->json('meta_title')->nullable();
             $table->json('meta_description')->nullable();
             $table->json('image_alt')->nullable();
-            $table->string('hero_image_path')->default('images/collections/hero.png');
+            $table->string('hero_image_path')->default('images/collections/1800x2400_collection_luxury-wood-flooring-collections.webp');
             $table->json('hero_title')->nullable();
             $table->json('hero_body')->nullable();
             $table->json('story_headline')->nullable();

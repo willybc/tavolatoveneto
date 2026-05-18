@@ -54,7 +54,7 @@ class ContactPageResource extends Resource
                                     ->schema([
                                         Placeholder::make('current_image')
                                             ->label('Current image')
-                                            ->content(fn (?ContactPage $record): HtmlString => static::imagePreview($record?->image_path, 'images/contact/hero.png'))
+                                            ->content(fn (?ContactPage $record): HtmlString => static::imagePreview($record?->image_path, 'images/contact/1600x500_contact_form_luxury-residential-flooring-miami.webp'))
                                             ->columnSpanFull(),
                                         FileUpload::make('image_path')
                                             ->label('Image')

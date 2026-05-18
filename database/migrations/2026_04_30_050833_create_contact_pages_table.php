@@ -16,7 +16,7 @@ return new class extends Migration
             $table->json('meta_title')->nullable();
             $table->json('meta_description')->nullable();
             $table->json('image_alt')->nullable();
-            $table->string('image_path')->default('images/contact/hero.png');
+            $table->string('image_path')->default('images/contact/1600x500_contact_form_luxury-residential-flooring-miami.webp');
             $table->json('info_eyebrow')->nullable();
             $table->json('info_headline')->nullable();
             $table->json('info_paragraph_one')->nullable();

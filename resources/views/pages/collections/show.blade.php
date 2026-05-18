@@ -29,12 +29,8 @@
             <img
                 src="{{ $heroImageUrl }}"
                 alt="{{ $heroImageAlt }}"
-                class="absolute left-0 top-0 h-full w-full object-cover object-center lg:h-[196%] lg:-translate-y-[34%]"
+                class="absolute left-0 top-0 h-full w-full object-cover portada-hero"
             >
-            <div
-                class="absolute inset-0"
-                style="background-image: linear-gradient(90deg, rgba(154, 125, 80, 0.2) 0%, rgba(154, 125, 80, 0.2) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%);"
-            ></div>
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
@@ -127,7 +123,7 @@
                     <article class="flex flex-col gap-5">
                         <div class="relative h-[250px] overflow-hidden">
                             <img
-                                src="{{ \App\Support\PublicImage::url($finish->image_path, 'images/collections/wide-planks.png') }}"
+                                src="{{ \App\Support\PublicImage::url($finish->image_path, 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp') }}"
                                 alt=""
                                 class="absolute inset-0 size-full object-cover object-center"
                             >
@@ -155,7 +151,7 @@
     @if ($localized($collection->quote_text) !== '')
         <section class="relative overflow-hidden px-6 py-24 text-surface md:px-12 lg:px-[65px] lg:py-[150px]">
             <img
-                src="{{ \App\Support\PublicImage::url($collection->quote_image_path, 'images/collections/wide-planks.png') }}"
+                src="{{ \App\Support\PublicImage::url($collection->quote_image_path, 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp') }}"
                 alt=""
                 class="absolute inset-0 size-full object-cover object-center"
             >

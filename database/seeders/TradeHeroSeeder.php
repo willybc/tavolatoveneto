@@ -26,7 +26,7 @@ class TradeHeroSeeder extends Seeder
                     'it' => 'Tavolato Veneto collabora direttamente con designer, architetti e costruttori come partner di materiale per interni di alto livello.',
                     'ru' => 'Tavolato Veneto работает напрямую с дизайнерами, архитекторами и застройщиками как партнер по материалам для премиальных интерьеров.',
                 ],
-                'image_path' => 'images/trade/hero.png',
+                'image_path' => 'images/trade/1920x1200_trade_architectural-wood-surfaces-florida.webp',
                 'is_visible' => true,
             ],
         );

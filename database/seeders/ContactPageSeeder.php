@@ -27,7 +27,7 @@ class ContactPageSeeder extends Seeder
                     'it' => 'Interno cucina con pavimento in legno Tavolato Veneto',
                     'ru' => 'Интерьер кухни с деревянным полом Tavolato Veneto',
                 ],
-                'image_path' => 'images/contact/hero.png',
+                'image_path' => 'images/contact/1600x500_contact_form_luxury-residential-flooring-miami.webp',
                 'info_eyebrow' => [
                     'en' => 'Contact information',
                     'it' => 'Informazioni di contatto',

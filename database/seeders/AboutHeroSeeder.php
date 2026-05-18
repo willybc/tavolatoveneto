@@ -20,7 +20,7 @@ class AboutHeroSeeder extends Seeder
                     'it' => 'Superfici in legno progettate per interni residenziali raffinati. Realizzate in Italia.',
                     'ru' => 'Деревянные поверхности для изысканных жилых интерьеров. Сделано в Италии.',
                 ],
-                'image_path' => 'images/about/hero.png',
+                'image_path' => 'images/about/1920x1200_about_us_italian-crafted-european-oak-flooring.webp',
                 'is_visible' => true,
             ],
         );

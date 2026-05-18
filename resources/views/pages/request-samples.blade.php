@@ -24,7 +24,7 @@
 
     <section class="h-[220px] overflow-hidden bg-surface-dark md:h-[300px] lg:h-[400px]">
         <img
-            src="{{ \App\Support\PublicImage::url(null, 'images/contact/samples-hero.png') }}"
+            src="{{ \App\Support\PublicImage::url(null, 'images/contact/1600x500_contact_samples_architectural-wood-samples-florida.webp') }}"
             alt="{{ __('site.request_samples.image_alt') }}"
             class="h-full w-full object-cover object-center"
         >

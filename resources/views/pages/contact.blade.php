@@ -13,7 +13,7 @@
         $locale = app()->getLocale();
         $contactEmail = $siteSettings?->contact_email ?: __('site.footer.contact.email');
         $contactFormAction = route('contact.store');
-        $heroImageUrl = \App\Support\PublicImage::url($contactPage?->image_path, 'images/contact/hero.png');
+        $heroImageUrl = \App\Support\PublicImage::url($contactPage?->image_path, 'images/contact/1600x500_contact_form_luxury-residential-flooring-miami.webp');
         $infoParagraphs = [
             data_get($contactPage?->info_paragraph_one, $locale) ?: __('site.contact.info.paragraphs.0'),
             data_get($contactPage?->info_paragraph_two, $locale) ?: __('site.contact.info.paragraphs.1'),

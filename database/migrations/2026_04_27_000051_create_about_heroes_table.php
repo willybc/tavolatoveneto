@@ -17,7 +17,7 @@ return new class extends Migration
             $table->json('headline_line_two')->nullable();
             $table->json('headline_line_three')->nullable();
             $table->json('body')->nullable();
-            $table->string('image_path')->default('images/about/hero.png');
+            $table->string('image_path')->default('images/about/1920x1200_about_us_italian-crafted-european-oak-flooring.webp');
             $table->boolean('is_visible')->default(true);
             $table->timestamps();
         });

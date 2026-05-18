@@ -19,7 +19,7 @@ return new class extends Migration
             $table->json('headline_line_three')->nullable();
             $table->json('headline_line_four')->nullable();
             $table->json('body')->nullable();
-            $table->string('image_path')->default('images/trade/hero.png');
+            $table->string('image_path')->default('images/trade/1920x1200_trade_architectural-wood-surfaces-florida.webp');
             $table->boolean('is_visible')->default(true);
             $table->timestamps();
         });

@@ -11,7 +11,7 @@ class CollectionGalleryItemSeeder extends Seeder
     public function run(): void
     {
         $this->seedCollection('wide-planks', 'Wide Planks interior detail', [
-            10 => ['image_path' => 'images/collections/wide-planks/gallery-featured.png', 'layout_variant' => 'featured'],
+            10 => ['image_path' => 'images/collections/wide-planks/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp', 'layout_variant' => 'featured'],
             20 => ['image_path' => 'images/collections/wide-planks/gallery-1.png', 'layout_variant' => 'standard'],
             30 => ['image_path' => 'images/collections/wide-planks/gallery-2.png', 'layout_variant' => 'standard'],
             40 => ['image_path' => 'images/collections/wide-planks/gallery-3.png', 'layout_variant' => 'standard'],

@@ -46,7 +46,7 @@
             @if ($featuredCollection)
                 <a href="{{ $featuredCollection['url'] }}" class="{{ $featuredCollection['class'] }} group relative flex min-h-[386px] overflow-hidden">
                     <img
-                        src="{{ \App\Support\PublicImage::url($featuredCollection['image'], 'images/collections/wide-planks.png') }}"
+                        src="{{ \App\Support\PublicImage::url($featuredCollection['image'], 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp') }}"
                         alt=""
                         class="absolute transition-transform duration-700 group-hover:scale-105 {{ $featuredCollection['imageClass'] }}"
                     >
@@ -67,7 +67,7 @@
                 @foreach ($sideCollections as $collection)
                     <a href="{{ $collection['url'] }}" class="{{ $collection['class'] }} group relative flex min-h-[386px] overflow-hidden">
                         <img
-                            src="{{ \App\Support\PublicImage::url($collection['image'], 'images/collections/wide-planks.png') }}"
+                            src="{{ \App\Support\PublicImage::url($collection['image'], 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp') }}"
                             alt=""
                             class="absolute transition-transform duration-700 group-hover:scale-105 {{ $collection['imageClass'] }}"
                         >

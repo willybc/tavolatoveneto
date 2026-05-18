@@ -11,7 +11,7 @@
 >
     @php
         $locale = app()->getLocale();
-        $heroImageUrl = \App\Support\PublicImage::url($tradeHero?->image_path, 'images/trade/hero.png');
+        $heroImageUrl = \App\Support\PublicImage::url($tradeHero?->image_path, 'images/trade/1920x1200_trade_architectural-wood-surfaces-florida.webp');
         $tradeStoryParagraphsData = $tradeStoryParagraphs->isNotEmpty()
             ? $tradeStoryParagraphs->map(fn ($item): string => data_get($item->body, $locale) ?: '')
                 ->filter()
@@ -52,12 +52,8 @@
             <img
                 src="{{ $heroImageUrl }}"
                 alt="{{ __('site.trade.image_alt') }}"
-                class="absolute left-0 top-0 h-full w-full object-cover object-center"
+                class="absolute left-0 top-0 h-full w-full object-cover portada-hero"
             >
-            <div
-                class="absolute inset-0"
-                style="background-image: linear-gradient(90deg, rgba(154, 125, 80, 0.2) 0%, rgba(154, 125, 80, 0.2) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%);"
-            ></div>
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-end gap-16 lg:flex-row lg:items-end lg:justify-between">

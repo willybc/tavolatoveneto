@@ -51,7 +51,7 @@ class CollectionGalleryItemResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?CollectionGalleryItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/gallery/900x900_carrousel_collections_wideplanks_3_italian-crafted-wood-flooring.webp'))
+                            ->content(fn (?CollectionGalleryItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/gallery/1920x1000_carrousel_home_3_naturally-dried-wood-flooring.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Gallery image')

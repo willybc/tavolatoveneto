@@ -59,7 +59,7 @@ class CollectionItemFinishResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?CollectionFinish $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/wide-planks.png'))
+                            ->content(fn (?CollectionFinish $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Finish image')

@@ -57,7 +57,7 @@ class CollectionResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/wide-planks.png'))
+                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Collection image')
@@ -81,7 +81,7 @@ class CollectionResource extends Resource
                     ->schema([
                         Placeholder::make('current_hero_image')
                             ->label('Current hero image')
-                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->hero_image_path, $record?->image_path ?: 'images/collections/wide-planks.png'))
+                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->hero_image_path, $record?->image_path ?: 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('hero_image_path')
                             ->label('Detail page hero image')
@@ -136,7 +136,7 @@ class CollectionResource extends Resource
                     ->schema([
                         Placeholder::make('current_quote_image')
                             ->label('Current quote image')
-                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->quote_image_path, $record?->image_path ?: 'images/collections/wide-planks.png'))
+                            ->content(fn (?Collection $record): HtmlString => static::imagePreview($record?->quote_image_path, $record?->image_path ?: 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('quote_image_path')
                             ->label('Quote background image')

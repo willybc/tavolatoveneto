@@ -54,7 +54,7 @@ class TradeHeroResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?TradeHero $record): HtmlString => static::imagePreview($record?->image_path, 'images/trade/hero.png'))
+                            ->content(fn (?TradeHero $record): HtmlString => static::imagePreview($record?->image_path, 'images/trade/1920x1200_trade_architectural-wood-surfaces-florida.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Hero image')

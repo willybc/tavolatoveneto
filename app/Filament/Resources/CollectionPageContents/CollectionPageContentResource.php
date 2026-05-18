@@ -57,7 +57,7 @@ class CollectionPageContentResource extends Resource
                                     ->schema([
                                         Placeholder::make('current_image')
                                             ->label('Current image')
-                                            ->content(fn (?CollectionPage $record): HtmlString => static::imagePreview($record?->hero_image_path, 'images/collections/hero.png'))
+                                            ->content(fn (?CollectionPage $record): HtmlString => static::imagePreview($record?->hero_image_path, 'images/collections/1800x2400_collection_luxury-wood-flooring-collections.webp'))
                                             ->columnSpanFull(),
                                         FileUpload::make('hero_image_path')
                                             ->label('Hero image')

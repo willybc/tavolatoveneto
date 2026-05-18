@@ -108,7 +108,7 @@ class HeaderTest extends TestCase
             'meta_title' => ['en' => 'Managed collections title'],
             'meta_description' => ['en' => 'Managed collections description'],
             'image_alt' => ['en' => 'Managed hero image alt'],
-            'hero_image_path' => 'images/collections/hero.png',
+            'hero_image_path' => 'images/collections/1800x2400_collection_luxury-wood-flooring-collections.webp',
             'hero_title' => ['en' => 'Managed Collections'],
             'hero_body' => ['en' => 'Managed hero body'],
             'story_headline' => ['en' => "Managed story\nheadline"],
@@ -140,7 +140,7 @@ class HeaderTest extends TestCase
             'slug' => 'managed-item',
             'title' => ['en' => 'Managed item'],
             'description' => ['en' => 'Managed item description'],
-            'image_path' => 'images/collections/wide-planks.png',
+            'image_path' => 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp',
             'layout_variant' => 'featured',
             'sort_order' => 10,
             'is_visible' => true,
@@ -166,7 +166,7 @@ class HeaderTest extends TestCase
             'meta_title' => ['en' => 'Managed collections title'],
             'meta_description' => ['en' => 'Managed collections description'],
             'image_alt' => ['en' => 'Managed hero image alt'],
-            'hero_image_path' => 'images/collections/hero.png',
+            'hero_image_path' => 'images/collections/1800x2400_collection_luxury-wood-flooring-collections.webp',
             'hero_title' => ['en' => "Managed hero\nheadline"],
             'hero_body' => ['en' => 'Managed hero body'],
             'collections_cta_label' => ['en' => 'Managed hero CTA'],
@@ -179,8 +179,8 @@ class HeaderTest extends TestCase
             'slug' => 'wide-planks',
             'title' => ['en' => 'Wide Planks'],
             'description' => ['en' => 'Managed detail description'],
-            'image_path' => 'images/collections/wide-planks.png',
-            'hero_image_path' => 'images/collections/wide-planks/hero.png',
+            'image_path' => 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp',
+            'hero_image_path' => 'images/collections/wide-planks/1920x1200_collection_luxury-wood-flooring-collections.webp',
             'hero_image_alt' => ['en' => 'Managed collection hero alt'],
             'layout_variant' => 'featured',
             'detail_eyebrow' => ['en' => '01 — Wide Planks'],
@@ -190,7 +190,7 @@ class HeaderTest extends TestCase
             'detail_cta_url' => '#managed-samples',
             'finishes_headline' => ['en' => 'Managed finishes'],
             'finishes_body' => ['en' => 'Managed finishes body'],
-            'quote_image_path' => 'images/collections/wide-planks.png',
+            'quote_image_path' => 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp',
             'quote_text' => ['en' => 'Managed quote'],
             'quote_context' => ['en' => 'Managed quote context'],
             'quote_details' => ['en' => 'Managed quote details'],
@@ -219,7 +219,7 @@ class HeaderTest extends TestCase
             'name' => ['en' => 'Managed finish'],
             'subtitle' => ['en' => 'Managed finish subtitle'],
             'description' => ['en' => 'Managed finish description'],
-            'image_path' => 'images/collections/wide-planks.png',
+            'image_path' => 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp',
             'sort_order' => 10,
             'is_visible' => true,
         ]);
@@ -227,7 +227,7 @@ class HeaderTest extends TestCase
         $response = $this->get(route('collections.show', ['collection' => $collection]));
 
         $response->assertOk();
-        $response->assertSee('images/collections/wide-planks/hero.png');
+        $response->assertSee('images/collections/wide-planks/1920x1200_collection_luxury-wood-flooring-collections.webp');
         $response->assertSee('Managed collection hero alt');
         $response->assertSee('01 — Wide Planks');
         $response->assertSee('Managed detail body');

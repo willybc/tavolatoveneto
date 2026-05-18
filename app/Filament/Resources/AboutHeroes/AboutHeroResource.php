@@ -54,7 +54,7 @@ class AboutHeroResource extends Resource
                     ->schema([
                         Placeholder::make('current_image')
                             ->label('Current image')
-                            ->content(fn (?AboutHero $record): HtmlString => static::imagePreview($record?->image_path, 'images/about/hero.png'))
+                            ->content(fn (?AboutHero $record): HtmlString => static::imagePreview($record?->image_path, 'images/about/1920x1200_about_us_italian-crafted-european-oak-flooring.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
                             ->label('Hero image')
