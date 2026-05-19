@@ -55,16 +55,21 @@
         </div>
 
         @if ($thumbnails->isNotEmpty())
-            <div class="grid gap-0.5 md:grid-cols-4">
+            <div class="grid gap-2.5 border-t border-surface bg-surface pt-2.5 md:grid-cols-4">
                 @foreach ($thumbnails as $thumbnail)
-                    <div class="relative aspect-square overflow-hidden">
+                    <button
+                        type="button"
+                        class="relative aspect-square cursor-pointer overflow-hidden appearance-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+                        aria-label="Show image {{ $loop->iteration }}"
+                        data-carousel-thumbnail
+                    >
                         <img
                             src="{{ $thumbnail['thumbnail_src'] }}"
                             alt="{{ $thumbnail['alt'] }}"
                             class="absolute inset-0 size-full object-cover object-center"
                         >
                         <div class="absolute inset-0"></div>
-                    </div>
+                    </button>
                 @endforeach
             </div>
         @endif

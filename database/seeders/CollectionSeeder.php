@@ -33,7 +33,7 @@ class CollectionSeeder extends Seeder
                     'ru' => 'Удлиненные форматы для непрерывных поверхностей',
                 ],
                 'image_path' => 'images/collections/wide-planks/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp',
-                'hero_image_path' => 'images/collections/wide-planks/1920x1200_collection_luxury-wood-flooring-collections.webp',
+                'hero_image_path' => 'images/collections/wide-planks/1920x1200_collection_wideplanks_wide-plank-european-oak-flooring.webp',
                 'hero_image_alt' => ['en' => 'Wide Planks interior with continuous oak flooring', 'it' => 'Interno Wide Planks con pavimento continuo in rovere', 'ru' => 'Интерьер Wide Planks с непрерывным дубовым полом'],
                 'layout_variant' => 'featured',
                 'detail_eyebrow' => ['en' => '01 — Wide Planks', 'it' => '01 — Listoni larghi', 'ru' => '01 — Широкие доски'],

@@ -149,23 +149,23 @@
     @endif
 
     @if ($localized($collection->quote_text) !== '')
-        <section class="relative overflow-hidden px-6 py-24 text-surface md:px-12 lg:px-[65px] lg:py-[150px]">
+        <section class="relative overflow-hidden px-6 py-24 text-surface md:px-12 lg:px-20 lg:py-[150px]">
             <img
                 src="{{ \App\Support\PublicImage::url($collection->quote_image_path, 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp') }}"
                 alt=""
                 class="absolute inset-0 size-full object-cover object-center"
             >
 
-            <div class="relative mx-auto flex max-w-[1280px] flex-col items-end gap-10 lg:flex-row lg:items-end lg:justify-between">
-                <blockquote class="max-w-[766px] font-serif text-[32px] font-medium leading-[50px] sm:text-[35px]">
+            <div class="relative mx-auto flex w-full max-w-[1280px] flex-col items-end gap-5 lg:grid lg:grid-cols-[766px_504px] lg:items-end lg:gap-[10px]">
+                <blockquote class="w-full font-serif text-[36px] font-medium leading-[48px] sm:text-[38px] sm:leading-[52px] lg:w-[766px]">
                     {{ $localized($collection->quote_text) }}
                 </blockquote>
 
-                <div class="max-w-[504px] shrink-0 text-left font-alt text-surface lg:text-right">
-                    <p class="text-base font-medium uppercase tracking-[0.15em]">
+                <div class="flex w-full flex-col items-start gap-3 text-left font-alt text-surface lg:w-[504px] lg:text-right">
+                    <p class="text-base font-medium uppercase leading-none tracking-[0.15em]">
                         {{ $localized($collection->quote_context) }}
                     </p>
-                    <p class="mt-5 whitespace-pre-line text-[20px] leading-[30px]">
+                    <p class="whitespace-pre-line text-[20px] leading-[30px]">
                         {{ $localized($collection->quote_details) }}
                     </p>
                 </div>
