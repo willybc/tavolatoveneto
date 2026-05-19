@@ -100,7 +100,7 @@
         </div>
     </section>
 
-    <section class="bg-surface px-6 pt-20 text-surface-dark md:px-12 lg:px-[65px] lg:pt-[150px]">
+    <section class="bg-surface px-6 pb-20 pt-20 text-surface-dark md:px-12 lg:px-[65px] lg:pb-[150px] lg:pt-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-20 lg:gap-[80px]">
             <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                 {{ data_get($tradeSystem?->eyebrow, $locale) }}
@@ -129,8 +129,6 @@
                     </article>
                 @endforeach
             </div>
-
-            <div class="h-px w-[calc(100%+3rem)] bg-surface-dark/20 md:w-[calc(100%+6rem)] lg:w-[calc(100%+130px)]"></div>
         </div>
     </section>
 
@@ -164,7 +162,10 @@
 
                 <div class="flex flex-col">
                     @foreach ($tradeOfferItemsData as $item)
-                        <div class="border-t border-surface-dark/20 py-10 first:pt-10 last:border-b">
+                        <div @class([
+                            'border-surface-dark/20 py-10 last:border-b',
+                            'border-t' => ! $loop->first,
+                        ])>
                             <p class="font-alt text-[22px] uppercase leading-[1.3] text-accent-deep sm:text-[24px] lg:text-[25px]">
                                 {{ '— '.$item['title'] }}
                             </p>

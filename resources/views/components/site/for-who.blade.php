@@ -41,7 +41,7 @@
                     </ul>
                 </div>
 
-                <a href="{{ $audience['cta_url'] }}" class="mt-10 inline-block font-alt text-base uppercase leading-[1.45] tracking-[0.15em] text-accent-deep underline underline-offset-4 transition-colors hover:text-accent">
+                <a href="{{ $audience['cta_url'] }}" class="mt-10 inline-block whitespace-pre-line font-alt text-base uppercase leading-[1.45] tracking-[0.15em] text-accent-deep underline underline-offset-4 transition-colors hover:text-accent">
                     {{ $audience['cta'] }} &rarr;
                 </a>
             </article>

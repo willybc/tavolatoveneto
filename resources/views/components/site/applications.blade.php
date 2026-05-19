@@ -15,7 +15,7 @@
             'align' => $item->alignment === 'right' ? 'items-start lg:items-end' : 'items-start',
             'content' => $item->content_offset ?: ($item->alignment === 'right' ? 'lg:mr-[260px]' : 'lg:ml-16'),
             'imageClass' => 'object-cover '.$item->image_position,
-            'overlay' => $item->overlay_variant === 'warm' ? 'bg-gradient-to-l from-[#6d5742]/40 to-[#27180a]/40' : 'bg-accent-deep/20',
+            'overlay' => $item->overlay_variant === 'warm' ? '' : 'bg-accent-deep/20',
         ];
     });
 @endphp
@@ -35,7 +35,7 @@
                         class="absolute inset-0 size-full max-w-none {{ $applicationItem['imageClass'] }}"
                     >
                     <div class="absolute inset-0 {{ $applicationItem['overlay'] }}"></div>
-                    <div class="absolute inset-0 bg-black/10"></div>
+                    <div class="absolute inset-0"></div>
 
                     <div class="relative z-10 flex h-full w-full flex-col justify-end text-surface-tertiary lg:justify-center {{ $applicationItem['content'] }}">
                         <div class="max-w-[450px]">

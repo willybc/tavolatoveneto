@@ -148,7 +148,7 @@
                         class="group inline-flex w-fit items-center gap-3 text-left leading-none underline underline-offset-4 transition-colors hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
                         x-bind:disabled="submitting"
                     >
-                        <span x-show="!submitting">{{ data_get($contactPage?->form_submit_label, $locale) ?: __('site.contact.form.submit') }}</span>
+                        <span x-show="!submitting">{{ \Illuminate\Support\Str::upper(data_get($contactPage?->form_submit_label, $locale) ?: __('site.contact.form.submit')) }}</span>
                         <span x-show="submitting" class="inline-flex items-center gap-3">
                             <span class="h-4 w-4 animate-spin rounded-full border border-current border-t-transparent" aria-hidden="true"></span>
                             <span>{{ __('site.contact.form.submitting') }}</span>

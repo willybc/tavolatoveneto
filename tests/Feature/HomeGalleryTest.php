@@ -51,5 +51,6 @@ class HomeGalleryTest extends TestCase
         $response->assertSee('images/gallery/900x900_carrousel_collections_all_4_architectural-specification-flooring.webp');
         $response->assertSee('h-[135.16%] w-[112.5%] left-0 top-[-19.41%] object-cover', false);
         $response->assertSee('h-[169.88%] w-[106.36%] left-[-2.54%] top-[-40.02%] object-cover', false);
+        $response->assertSee('section class="bg-white"', false);
     }
 }

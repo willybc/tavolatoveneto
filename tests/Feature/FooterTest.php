@@ -125,6 +125,8 @@ class FooterTest extends TestCase
         $response->assertSee('href="'.route('collections.show', ['collection' => $stairsTreads]).'"', false);
         $response->assertSee('href="'.route('collections.show', ['collection' => $wallPanels]).'"', false);
         $response->assertSee('href="'.route('collections.show', ['collection' => $parquetPatterns]).'"', false);
+        $response->assertSee('class="group relative pb-1"', false);
+        $response->assertSee('h-2 w-full bg-accent-soft/70 opacity-0 transition-opacity duration-200 group-hover:opacity-100', false);
         $response->assertDontSee('Footer Overflow');
         $response->assertDontSee('Do Not Footer');
     }

@@ -45,7 +45,7 @@
                     @foreach ($slides as $slide)
                         <button
                             type="button"
-                            class="{{ $loop->first ? 'size-5 bg-surface' : 'size-4 border border-surface/80' }} block rounded-full"
+                            class="{{ $loop->first ? 'size-5 border-2 border-transparent bg-surface' : 'size-4 border-2 border-surface/80 bg-transparent' }} block rounded-full appearance-none transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-0"
                             aria-label="Show image {{ $loop->iteration }}"
                             data-carousel-dot
                         ></button>
@@ -63,7 +63,7 @@
                             alt="{{ $thumbnail['alt'] }}"
                             class="absolute inset-0 size-full object-cover object-center"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-b from-black/0 to-black/60"></div>
+                        <div class="absolute inset-0"></div>
                     </div>
                 @endforeach
             </div>

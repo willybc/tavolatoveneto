@@ -76,9 +76,9 @@ class HomeForWhoItemSeeder extends Seeder
                     ],
                 ],
                 'cta_label' => [
-                    'en' => 'How we work with builders',
-                    'it' => 'Come lavoriamo con i costruttori',
-                    'ru' => 'Как мы работаем со строителями',
+                    'en' => "How we work with\nbuilders",
+                    'it' => "Come lavoriamo con i\ncostruttori",
+                    'ru' => "Как мы работаем со\nстроителями",
                 ],
                 'sort_order' => 20,
             ],

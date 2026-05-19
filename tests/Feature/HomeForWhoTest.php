@@ -57,5 +57,8 @@ class HomeForWhoTest extends TestCase
         $response->assertSee('Stable color and performance over time');
         $response->assertSee('Precision milling for tighter joints and minimal gaps');
         $response->assertSee('Controlled tone within each batch');
+        $response->assertSee('How we work with
+builders', false);
+        $response->assertSee('whitespace-pre-line font-alt text-base uppercase', false);
     }
 }

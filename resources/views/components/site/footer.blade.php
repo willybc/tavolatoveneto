@@ -65,9 +65,9 @@
 
                 <nav class="flex max-w-[690px] flex-wrap items-center gap-x-3 gap-y-3 font-alt text-[25px] font-normal leading-[1.2] tracking-[-0.01em]" aria-label="{{ __('site.footer.collections.heading') }}">
                     @foreach ($collectionsLinks as $link)
-                        <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="group relative pb-3">
+                        <a href="{{ $resolveLinkUrl(data_get($link, 'url')) }}" class="group relative pb-1">
                             <span class="relative z-10">{{ data_get($link, "label.{$locale}") }}</span>
-                            <span class="absolute bottom-0 left-0 h-3 w-full bg-accent-soft/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"></span>
+                            <span class="absolute bottom-0 left-0 h-2 w-full bg-accent-soft/70 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"></span>
                         </a>
 
                         @unless ($loop->last)

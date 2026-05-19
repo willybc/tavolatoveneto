@@ -68,7 +68,7 @@
     <x-collection-nav :collections="$collections" active="all" />
     <section id="collections-grid" class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:pb-[150px] lg:pt-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-16 lg:gap-[80px]">
-            <div class="grid gap-10 lg:grid-cols-[593px_560px] lg:items-start lg:justify-between">
+            <div class="grid gap-10 lg:grid-cols-[593px_560px] lg:items-end lg:justify-between">
                 <h2 class="font-serif text-[52px] font-medium leading-[0.95] sm:text-[65px]">
                     {!! nl2br(e($localized($collectionPage->story_headline))) !!}
                 </h2>
@@ -108,20 +108,24 @@
             </h2>
         </div>
 
-        <div class="flex flex-col gap-16 px-6 pb-20 md:px-12 lg:min-h-[1092px] lg:gap-20 lg:px-20 lg:py-[150px]">
+        <div class="flex flex-col gap-16 px-6 py-20 md:px-12 lg:min-h-[1092px] lg:gap-20 lg:px-20 lg:py-[150px]">
             <p class="max-w-[560px] font-alt text-[22px] leading-[1.7] text-surface-tertiary sm:text-[25px] sm:leading-[2]">
                 {{ $localized($collectionPage->finish_body) }}
             </p>
 
-            <div class="max-w-[560px] border-y border-surface-tertiary/20">
-                @foreach ($specifications as $specification)
-                    <div class="border-b border-surface-tertiary/20 py-7 font-alt text-base uppercase leading-normal tracking-[0.15em] last:border-b-0">
+            <div class="max-w-[560px]">
+                <div class="flex flex-col gap-[25px]">
+                    <div class="h-px w-full bg-surface-tertiary/20"></div>
+                    @foreach ($specifications as $specification)
+                        <div class="py-5 font-alt text-base uppercase leading-normal tracking-[0.15em]">
                         <p>{{ $specification['label'] }}</p>
                         @if ($specification['value'] !== '')
                             <p class="mt-2 text-sm tracking-[0.1em] text-surface-tertiary/75">{{ $specification['value'] }}</p>
                         @endif
-                    </div>
-                @endforeach
+                        </div>
+                        <div class="h-px w-full bg-surface-tertiary/20"></div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

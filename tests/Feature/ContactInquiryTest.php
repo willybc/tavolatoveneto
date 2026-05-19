@@ -226,4 +226,22 @@ class ContactInquiryTest extends TestCase
 
         $this->assertDatabaseCount(ContactInquiry::class, 0);
     }
+
+    public function test_contact_page_renders_submit_button_label_in_uppercase(): void
+    {
+        $response = $this->get(route('contact'));
+
+        $response->assertOk();
+        $response->assertSee('SUBMIT INQUIRY');
+        $response->assertDontSee('>Submit inquiry<', false);
+    }
+
+    public function test_request_samples_page_renders_submit_button_label_in_uppercase(): void
+    {
+        $response = $this->get(route('request-samples'));
+
+        $response->assertOk();
+        $response->assertSee('REQUEST SAMPLES');
+        $response->assertDontSee('>Request samples<', false);
+    }
 }

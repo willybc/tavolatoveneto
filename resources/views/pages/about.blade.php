@@ -171,7 +171,7 @@
 
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-4 lg:gap-0">
                 @foreach ($certificationItems as $item)
-                    <article class="flex flex-col gap-10 lg:min-h-[162px] lg:px-[30px] {{ ! $loop->first ? 'lg:border-l lg:border-surface-dark/20' : '' }}">
+                    <article class="flex flex-col gap-10 lg:min-h-[162px] lg:px-[32px] {{ ! $loop->first ? 'lg:border-l lg:border-surface-dark/20' : '' }}">
                         <h2 class="font-serif text-[40px] font-semibold italic leading-[1.12] text-surface-dark">
                             {{ $item['title'] }}
                         </h2>

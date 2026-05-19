@@ -6,6 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-collection-carousel]').forEach((carousel) => {
         const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
         const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
+        const activeDotClassName =
+            'block size-5 rounded-full border-2 border-transparent bg-surface appearance-none transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-0';
+        const inactiveDotClassName =
+            'block size-4 rounded-full border-2 border-surface/80 bg-transparent appearance-none transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-0';
 
         if (slides.length === 0) {
             return;
@@ -18,11 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             dots.forEach((dot, index) => {
-                dot.classList.toggle('size-5', index === activeIndex);
-                dot.classList.toggle('bg-surface', index === activeIndex);
-                dot.classList.toggle('size-4', index !== activeIndex);
-                dot.classList.toggle('border', index !== activeIndex);
-                dot.classList.toggle('border-surface/80', index !== activeIndex);
+                dot.className = index === activeIndex ? activeDotClassName : inactiveDotClassName;
             });
         };
 

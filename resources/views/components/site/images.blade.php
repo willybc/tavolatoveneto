@@ -62,7 +62,7 @@
     };
 @endphp
 
-<section class="bg-surface-dark">
+<section class="bg-white">
     <div class="grid gap-2.5">
         @if ($featured)
             <div class="relative h-[520px] overflow-hidden lg:h-[800px]">
