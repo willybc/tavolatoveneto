@@ -109,18 +109,18 @@
 
     <section class="grid bg-surface-dark text-surface-tertiary lg:grid-cols-2">
         <div class="px-6 py-20 md:px-12 lg:min-h-[1092px] lg:px-20 lg:py-[150px]">
-            <h2 class="max-w-[560px] font-serif text-[58px] font-medium leading-[0.95] text-surface sm:text-[76px] lg:text-[95px] lg:leading-[0.95]">
+            <h2 class="w-full font-serif text-[58px] font-medium leading-[0.95] text-surface sm:text-[76px] lg:text-[95px] lg:leading-[0.95]">
                 {{ $localized($collectionPage->finish_headline_first) }}<br>
                 <span class="text-accent-soft">{{ $localized($collectionPage->finish_headline_emphasis) }}</span>
             </h2>
         </div>
 
-        <div class="flex flex-col gap-16 px-6 py-20 md:px-12 lg:min-h-[1092px] lg:gap-20 lg:px-20 lg:py-[150px]">
-            <p class="max-w-[560px] font-alt text-[22px] leading-[1.7] text-surface-tertiary sm:text-[25px] sm:leading-[2]">
+        <div class="flex flex-col gap-20 px-6 py-20 md:px-12 lg:min-h-[1092px] lg:px-20 lg:py-[150px]">
+            <p class="w-full font-alt text-[22px] leading-[1.7] text-surface-tertiary sm:text-[25px] sm:leading-[2]">
                 {{ $localized($collectionPage->finish_body) }}
             </p>
 
-            <div class="max-w-[560px]">
+            <div class="w-full">
                 <div class="flex flex-col gap-[25px]">
                     <div class="h-px w-full bg-surface-tertiary/20"></div>
                     @foreach ($specifications as $specification)

@@ -64,13 +64,13 @@
 
     <section class="grid bg-surface text-surface-dark lg:grid-cols-2">
         <div class="{{ $leftPanelClass }} px-6 py-20 md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
-            <div class="flex max-w-[637px] flex-col gap-16 lg:gap-20">
+            <div class="flex w-full flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collection->detail_eyebrow) }}
                 </p>
 
-                <h2 class="font-serif text-[58px] font-medium leading-[0.95] {{ $headlineTextClass }} sm:text-[76px] lg:text-[100px] lg:leading-none">
-                    {!! nl2br($localized($collection->detail_headline)) !!}
+                <h2 class="font-serif text-[58px] font-medium leading-[0.95] {{ $headlineTextClass }} sm:text-[76px] lg:text-[100px] lg:leading-[1]">
+                    {!! $localized($collection->detail_headline) !!}
                 </h2>
 
                 <div class="whitespace-pre-line font-alt text-[22px] leading-[1.6] sm:text-[25px] sm:leading-[1.4]">
@@ -86,7 +86,7 @@
         </div>
 
         <div class="{{ $rightPanelClass }} px-6 py-20 md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
-            <div class="flex max-w-[560px] flex-col gap-16 lg:gap-20">
+            <div class="flex w-full flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collectionPage->specifications_eyebrow) }}
                 </p>
@@ -129,7 +129,7 @@
             <div class="grid gap-8 md:grid-cols-2 {{ $finishesGridCols }} lg:gap-5">
                 @foreach ($collection->finishes as $finish)
                     <article class="flex flex-col gap-5">
-                        <div class="relative h-[250px] overflow-hidden">
+                        <div class="relative aspect-square overflow-hidden">
                             <img
                                 src="{{ \App\Support\PublicImage::url($finish->image_path, 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp') }}"
                                 alt=""
@@ -164,18 +164,16 @@
                 class="absolute inset-0 size-full object-cover object-center"
             >
 
-            <div class="relative mx-auto flex w-full max-w-[1280px] flex-col items-end gap-5 lg:grid lg:grid-cols-[766px_504px] lg:items-end lg:gap-[10px]">
-                <blockquote class="w-full font-serif text-[36px] font-medium leading-[48px] sm:text-[38px] sm:leading-[52px] lg:w-[766px]">
+            <div class="relative flex w-full flex-col gap-[10px] lg:flex-row lg:items-end">
+                <blockquote class="w-full font-serif text-[35px] font-medium leading-[50px] lg:flex-1">
                     {{ $localized($collection->quote_text) }}
                 </blockquote>
 
-                <div class="flex w-full flex-col items-start gap-3 text-left font-alt text-surface lg:w-[504px] lg:text-right">
+                <div class="flex w-full flex-col gap-[20px] text-left font-alt text-surface lg:w-[504px] lg:shrink-0 lg:text-right">
                     <p class="text-base font-medium uppercase leading-none tracking-[0.15em]">
                         {{ $localized($collection->quote_context) }}
                     </p>
-                    <p class="whitespace-pre-line text-[20px] leading-[30px]">
-                        {{ $localized($collection->quote_details) }}
-                    </p>
+                    <p class="text-[20px] leading-[30px]">{!! nl2br(e($localized($collection->quote_details))) !!}</p>
                 </div>
             </div>
         </section>

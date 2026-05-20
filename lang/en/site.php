@@ -94,12 +94,12 @@ return [
     'about' => [
         'meta' => [
             'title' => 'About Us | Tavolato Veneto',
-            'description' => 'Wood surfaces specified for refined residential interiors. Crafted in Italy.',
+            'description' => 'Italian-crafted European oak flooring for luxury residential interiors.',
         ],
         'headline_line_one' => 'The',
         'headline_line_two' => 'Architecture',
         'headline_line_three' => 'of Wood.',
-        'body' => 'Wood surfaces specified for refined residential interiors. Crafted in Italy.',
+        'body' => 'Italian-crafted European oak flooring for luxury residential interiors.',
         'image_alt' => 'Dining interior with Tavolato Veneto wood flooring',
         'story' => [
             'eyebrow' => 'Our story',

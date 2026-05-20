@@ -235,6 +235,120 @@ Do not let an administrator change an `intro` block into a `closing` block. That
 - If the new page needs a public navigation link, add or update it in the same pass.
 - If the page needs admin navigation, make sure it appears in the intended order in the Filament sidebar menu.
 
+---
+
+## Layout Alignment Rules
+
+### Padding vs. mx-auto
+
+Sections on public pages use `px-` classes on the `<section>` element to define the left/right padding (typically `lg:px-20` for 80 px or `lg:px-[65px]`).
+
+**Do not** add `mx-auto` to inner content divs inside these sections. Adding `mx-auto` applies extra auto-margins on top of the section padding, which pushes content away from the intended padding edge and breaks visual alignment with adjacent sections.
+
+Correct pattern:
+
+```blade
+<section class="bg-surface px-6 py-20 lg:px-20 lg:py-[150px]">
+    <div class="flex w-full flex-col gap-20">
+        ...
+    </div>
+</section>
+```
+
+Incorrect pattern (content no longer starts at the 80 px padding edge):
+
+```blade
+<section class="bg-surface px-6 py-20 lg:px-20 lg:py-[150px]">
+    <div class="mx-auto flex w-full max-w-[560px] flex-col gap-20">
+        ...
+    </div>
+</section>
+```
+
+The same problem applies to inner wrappers. If a heading or body block inside a padded section uses `max-w-[Xpx]` together with `mx-auto`, it will drift away from the padding edge. Use `w-full` (or `w-full lg:max-w-[Xpx]` without `mx-auto`) so the content fills the space the section padding already defines.
+
+---
+
+## Text Rendering Rules
+
+### Why `whitespace-pre-line` breaks in Blade
+
+`whitespace-pre-line` tells the browser to preserve all whitespace characters — including newlines and leading spaces — from the rendered HTML. This works correctly in a plain `<p>` tag with no surrounding indentation. But inside a Blade template, every `{{ $variable }}` expression inherits the indentation of the surrounding template code.
+
+Example of the problem:
+
+```blade
+<p class="whitespace-pre-line">
+    {{ $someText }}
+</p>
+```
+
+The browser sees this as:
+
+```
+\n    Some text\n
+```
+
+That leading newline and spaces appear as visible whitespace before the first word. The Figma design has no concept of this — designers see text starting exactly where it should, with no surrounding whitespace.
+
+**Fix:** Never use `whitespace-pre-line` to render database text. Use one of these two patterns instead.
+
+**Option 1 — for multi-paragraph text where line breaks should render as `<br>`:**
+
+Write the Blade expression on a single line with no surrounding whitespace:
+
+```blade
+<p class="font-alt text-[25px] leading-[1.4]">{!! nl2br(e($text)) !!}</p>
+```
+
+Do not break this onto multiple lines or add indentation around the expression. Any whitespace adjacent to `{!! ... !!}` becomes part of the rendered output.
+
+**Option 2 — for text where paragraphs are already separate variables:**
+
+Render each paragraph in its own `<p>` tag and use `space-y-` on the wrapper for the gap:
+
+```blade
+<div class="space-y-8">
+    <p>{{ $paragraphOne }}</p>
+    <p>{{ $paragraphTwo }}</p>
+</div>
+```
+
+This is the preferred approach when the data model already stores paragraphs as separate fields (e.g., `paragraph_one`, `paragraph_two`).
+
+### Italic font rendering
+
+The `Cormorant Garamond` font requires explicit italic variant imports in the Google Fonts URL. Without the `ital` axis, the browser synthesizes a fake italic that has different metrics and weight.
+
+The correct import is:
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&...');
+```
+
+Always include `ital,wght@0,...;1,...` for any font family where italic is used in the design.
+
+### Inline span whitespace
+
+When two or more `<span>` elements are placed on separate lines in a Blade template, the browser renders a space between them because of the whitespace between the tags in the HTML source.
+
+```blade
+{{-- This produces a visible space between spans --}}
+<p>
+    <span>{{ $start }}</span>
+    <span class="italic">{{ $middle }}</span>
+    <span>{{ $end }}</span>
+</p>
+```
+
+**Fix:** Put all spans on a single line when they must appear without space between them:
+
+```blade
+<p><span>{{ $start }}</span><span class="italic">{{ $middle }}</span><span>{{ $end }}</span></p>
+```
+
+---
+
 ### 5. Final verification
 
 - Run `vendor/bin/pint --dirty --format agent`.

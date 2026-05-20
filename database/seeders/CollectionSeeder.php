@@ -70,7 +70,7 @@ class CollectionSeeder extends Seeder
             ],
             20 => [
                 'slug' => 'parquet-patterns',
-                'title' => ['en' => "Parquet &\nGeometric Patterns", 'it' => "Parquet e\nmotivi geometrici", 'ru' => "Паркет и\nгеометрические узоры"],
+                'title' => ['en' => 'Parquet & Patterns', 'it' => 'Parquet e motivi', 'ru' => 'Паркет и узоры'],
                 'description' => ['en' => 'Precision-laid compositions with exact alignment in tone and proportion', 'it' => 'Composizioni posate con precisione e allineamento esatto di tono e proporzione', 'ru' => 'Точные композиции с выверенным совпадением тona и пропорций'],
                 'image_path' => 'images/collections/900x900_card_feature_parquet_italian-parquet-flooring.webp',
                 'hero_image_path' => 'images/collections/parquet-patterns/1920x1200_collection_parquet_chevron-and-herringbone-wood-flooring.webp',
@@ -134,7 +134,7 @@ class CollectionSeeder extends Seeder
             ],
             40 => [
                 'slug' => 'stairs-treads',
-                'title' => ['en' => "Stairs &\nVertical Surfaces", 'it' => "Scale e\nsuperfici verticali", 'ru' => "Лестницы и\nвертикальные поверхности"],
+                'title' => ['en' => 'Stairs & Treads', 'it' => 'Scale e gradini', 'ru' => 'Лестницы и ступени'],
                 'description' => ['en' => 'Integrated material solutions across every plane', 'it' => 'Soluzioni materiche integrate su ogni piano', 'ru' => 'Интегрированные материальные решения для каждой плоскости'],
                 'image_path' => 'images/collections/900x900_card_feature_stairs_continuous-wood-stairs-and-flooring.webp',
                 'hero_image_path' => 'images/collections/stairs-treads/1920x1200_collection_stairs_modern-wood-stair-treads.webp',

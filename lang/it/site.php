@@ -94,12 +94,12 @@ return [
     'about' => [
         'meta' => [
             'title' => 'Chi siamo | Tavolato Veneto',
-            'description' => 'Superfici in legno progettate per interni residenziali raffinati. Realizzate in Italia.',
+            'description' => 'Pavimenti in rovere europeo lavorati in Italia per interni residenziali di lusso.',
         ],
         'headline_line_one' => 'The',
         'headline_line_two' => 'Architecture',
         'headline_line_three' => 'of Wood.',
-        'body' => 'Superfici in legno progettate per interni residenziali raffinati. Realizzate in Italia.',
+        'body' => 'Pavimenti in rovere europeo lavorati in Italia per interni residenziali di lusso.',
         'image_alt' => 'Interno dining con pavimento in legno Tavolato Veneto',
         'story' => [
             'eyebrow' => 'La nostra storia',

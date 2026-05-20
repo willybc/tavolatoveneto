@@ -29,7 +29,7 @@ class AboutPageTest extends TestCase
         $response->assertSee('The');
         $response->assertSee('Architecture');
         $response->assertSee('of Wood.');
-        $response->assertSee('Wood surfaces specified for refined residential interiors. Crafted in Italy.');
+        $response->assertSee('Italian-crafted European oak flooring for luxury residential interiors.');
         $response->assertSee('images/about/1920x1200_about_us_italian-crafted-european-oak-flooring.webp');
         $response->assertSee('Our story');
         $response->assertSee('A material');

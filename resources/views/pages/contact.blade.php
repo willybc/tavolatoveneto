@@ -37,7 +37,7 @@
 
     <section class="grid bg-surface-secondary lg:grid-cols-2">
         <div class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:min-h-[1040px] lg:px-20 lg:py-[150px]">
-            <div class="mx-auto flex w-full max-w-[560px] flex-col gap-[50px] lg:mx-0">
+            <div class="flex w-full flex-col gap-[50px]">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em]">
                     {{ data_get($contactPage?->info_eyebrow, $locale) ?: __('site.contact.info.eyebrow') }}
                 </p>
@@ -52,12 +52,12 @@
                     @endforeach
                 </div>
 
-                <div class="border-y border-surface-dark/20 py-6 font-alt text-surface-dark">
+                <div class="border-y border-surface-dark/20 py-5 font-alt text-surface-dark">
                     <p class="text-[16px] uppercase leading-none tracking-[0.15em]">
                         {{ data_get($contactPage?->info_email_label, $locale) ?: __('site.contact.info.email_label') }}
                     </p>
 
-                    <a href="mailto:{{ $contactEmail }}" class="mt-4 block text-[20px] leading-[1.5] lg:text-[25px]">
+                    <a href="mailto:{{ $contactEmail }}" class="mt-[10px] block text-[20px] leading-[1.5] lg:text-[25px]">
                         {{ $contactEmail }}
                     </a>
                 </div>
@@ -68,7 +68,7 @@
             <form
                 method="POST"
                 action="{{ $contactFormAction }}"
-                class="mx-auto flex w-full max-w-[560px] flex-col gap-20 lg:mx-0"
+                class="flex w-full flex-col gap-20"
                 aria-label="{{ data_get($contactPage?->form_eyebrow, $locale) ?: __('site.contact.form.eyebrow') }}"
                 x-data="{ submitting: false }"
                 x-on:submit="if (submitting) { $event.preventDefault(); return; } submitting = true"
@@ -77,7 +77,7 @@
                 @csrf
                 <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
 
-                <div class="flex flex-col gap-[30px]">
+                <div class="flex flex-col gap-[50px]">
                     <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em]">
                         {{ data_get($contactPage?->form_eyebrow, $locale) ?: __('site.contact.form.eyebrow') }}
                     </p>
@@ -145,15 +145,14 @@
                 <div class="flex flex-col gap-10 font-alt text-[16px] uppercase tracking-[0.15em]">
                     <button
                         type="submit"
-                        class="group inline-flex w-fit items-center gap-3 text-left leading-none underline underline-offset-4 transition-colors hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
+                        class="group inline-flex w-fit cursor-pointer items-center text-left leading-none underline underline-offset-4 transition-colors hover:text-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
                         x-bind:disabled="submitting"
                     >
-                        <span x-show="!submitting">{{ \Illuminate\Support\Str::upper(data_get($contactPage?->form_submit_label, $locale) ?: __('site.contact.form.submit')) }}</span>
+                        <span x-show="!submitting">{{ \Illuminate\Support\Str::upper(data_get($contactPage?->form_submit_label, $locale) ?: __('site.contact.form.submit')) }} &rarr;</span>
                         <span x-show="submitting" class="inline-flex items-center gap-3">
                             <span class="h-4 w-4 animate-spin rounded-full border border-current border-t-transparent" aria-hidden="true"></span>
                             <span>{{ __('site.contact.form.submitting') }}</span>
                         </span>
-                        <span class="transition-transform group-hover:translate-x-2" aria-hidden="true" x-show="!submitting">&rarr;</span>
                     </button>
 
                     <p class="max-w-[560px] leading-[1.4] text-surface-tertiary/50">

@@ -134,38 +134,33 @@
 
     <section class="grid grid-cols-1 lg:grid-cols-2">
         <div class="bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:px-20 lg:py-[150px]">
-            <div class="mx-auto flex w-full max-w-[560px] flex-col gap-20 lg:mx-0">
+            <div class="flex w-full flex-col gap-20">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-tertiary">
                     {{ data_get($tradeAccess?->eyebrow, $locale) }}
                 </p>
 
-                <div class="max-w-[637px]">
-                    <h2 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[72px] lg:text-[100px] lg:leading-[1]">
-                        {{ data_get($tradeAccess?->headline_prefix, $locale) }}
-                        <span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{{ data_get($tradeAccess?->headline_suffix, $locale) }}
-                    </h2>
-                </div>
+                <h2 class="w-full font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[72px] lg:text-[100px] lg:leading-[1]">
+                    {{ data_get($tradeAccess?->headline_prefix, $locale) }}
+                    <span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{{ data_get($tradeAccess?->headline_suffix, $locale) }}
+                </h2>
 
-                <div class="max-w-[560px] space-y-8 font-alt text-[22px] font-normal leading-[1.6] text-surface-tertiary sm:text-[24px] lg:text-[25px] lg:leading-[1.4]">
+                <div class="space-y-8 font-alt text-[22px] font-normal leading-[1.6] text-surface-tertiary sm:text-[24px] lg:text-[25px] lg:leading-[1.4]">
                     @foreach ([data_get($tradeAccess?->paragraph_one, $locale), data_get($tradeAccess?->paragraph_two, $locale)] as $paragraph)
-                        <p class="whitespace-pre-line">{{ $paragraph }}</p>
+                        <p>{{ $paragraph }}</p>
                     @endforeach
                 </div>
             </div>
         </div>
 
         <div class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:px-20 lg:py-[150px]">
-            <div class="mx-auto flex w-full max-w-[560px] flex-col gap-20 lg:mx-0">
+            <div class="flex w-full flex-col gap-20">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                     {{ data_get($tradeAccess?->offer_eyebrow, $locale) }}
                 </p>
 
                 <div class="flex flex-col">
                     @foreach ($tradeOfferItemsData as $item)
-                        <div @class([
-                            'border-surface-dark/20 py-10 last:border-b',
-                            'border-t' => ! $loop->first,
-                        ])>
+                        <div class="border-t border-surface-dark/20 py-10 lg:py-[50px]">
                             <p class="font-alt text-[22px] uppercase leading-[1.3] text-accent-deep sm:text-[24px] lg:text-[25px]">
                                 {{ '— '.$item['title'] }}
                             </p>
@@ -175,6 +170,7 @@
                             </p>
                         </div>
                     @endforeach
+                    <div class="border-t border-surface-dark/20"></div>
                 </div>
             </div>
         </div>

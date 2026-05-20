@@ -6,7 +6,7 @@
 
 <section class="grid lg:grid-cols-2">
     <div class="bg-surface-secondary px-6 py-24 text-surface-dark md:px-12 lg:min-h-[1092px] lg:px-[80px] lg:py-[150px]">
-        <div class="flex max-w-[560px] flex-col gap-[50px]">
+        <div class="flex w-full flex-col gap-[50px]">
             <p class="font-alt text-base uppercase leading-none tracking-[0.15em]">
                 {{ data_get($finish?->eyebrow, $locale) }}
             </p>
@@ -24,13 +24,13 @@
     </div>
 
     <div class="bg-surface-dark px-6 py-24 text-surface-tertiary md:px-12 lg:min-h-[1092px] lg:px-[80px] lg:pb-[150px] lg:pt-[220px]">
-        <div class="flex max-w-[560px] flex-col gap-16 lg:gap-20">
+        <div class="flex w-full flex-col gap-16 lg:gap-20">
             <h3 class="font-serif text-[42px] font-semibold italic leading-[1.12] sm:text-[50px] lg:text-[58px]">
                 {{ data_get($finish?->process_headline, $locale) }}
             </h3>
 
-            <div class="whitespace-pre-line font-alt text-[22px] leading-[1.7] md:text-[25px] md:leading-[2]">
-                {{ data_get($finish?->process_body, $locale) }}
+            <div class="font-alt text-[22px] leading-[1.7] md:text-[25px] md:leading-[2]">
+                {!! nl2br(e(data_get($finish?->process_body, $locale))) !!}
             </div>
         </div>
     </div>
