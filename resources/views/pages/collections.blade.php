@@ -35,6 +35,13 @@
             ->filter(fn (array $specification): bool => $specification['label'] !== '' || $specification['value'] !== '')
             ->values();
         $galleryImages = $collectionPage->galleryItems->values();
+        $faqItems = $collectionPage->faqItems
+            ->map(fn ($item): array => [
+                'question' => $localized($item->question),
+                'answer' => $localized($item->answer),
+            ])
+            ->filter(fn (array $item): bool => $item['question'] !== '' && $item['answer'] !== '')
+            ->values();
     @endphp
 
     <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:min-h-[1100px] lg:px-[80px] lg:pb-[150px] lg:pt-0">
@@ -131,4 +138,8 @@
     </section>
 
     <x-collection-gallery-carousel :images="$galleryImages" />
+    <x-collection-faq
+        :heading="$localized($collectionPage->faq_heading)"
+        :items="$faqItems"
+    />
 </x-layouts.site>

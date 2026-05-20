@@ -121,6 +121,40 @@ Each item resource should include:
 
 Avoid repeaters for content that non-developers will manage regularly. A dedicated resource is easier to understand, sort, search, and edit.
 
+### FAQ Sections
+
+FAQ content is administrable and must not be hardcoded in Blade views.
+
+The Collections area currently has two FAQ types:
+
+- General `/collections` FAQ:
+  - singleton heading lives on `collection_pages.faq_heading`
+  - repeatable items live in `collection_page_faq_items`
+  - admin heading is edited in `Collections > Page Content > FAQ`
+  - admin items are edited in `Collections > Page FAQ Items`
+
+- Collection detail FAQ:
+  - per-collection heading lives on `collections.faq_heading`
+  - per-collection background variant lives on `collections.faq_background`
+  - repeatable items live in `collection_faq_items`
+  - admin heading/background is edited in `Collections > Collection Items > FAQ section`
+  - admin items are edited in `Collections > Collection Items > Collection FAQ Items`
+
+FAQ render rules:
+
+- If there are no visible FAQ items, do not render the FAQ section.
+- If visible FAQ items exist but the heading is empty, render the items without a heading.
+- Do not add public text fallbacks in Blade for FAQ headings, questions, or answers.
+- Query only visible FAQ items and order them by `sort_order`.
+- Render answer line breaks as paragraphs, not with `whitespace-pre-line`, to avoid Blade indentation creating extra visual spacing.
+
+FAQ background rules:
+
+- `primary` maps to `bg-surface`.
+- `secondary` maps to `bg-surface-secondary`.
+- Store the variant in the database and pass the resolved class to the component from the page view.
+- Do not hardcode background decisions by collection slug in Blade.
+
 ### Tabs
 
 Tabs should be used primarily for translations:

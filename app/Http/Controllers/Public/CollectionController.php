@@ -22,6 +22,9 @@ class CollectionController extends Controller
         $collectionPage = CollectionPage::query()
             ->where('is_visible', true)
             ->with([
+                'faqItems' => fn ($query) => $query
+                    ->where('is_visible', true)
+                    ->orderBy('sort_order'),
                 'galleryItems' => fn ($query) => $query
                     ->where('is_visible', true)
                     ->orderBy('sort_order'),

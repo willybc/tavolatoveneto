@@ -112,6 +112,12 @@ class CollectionPageContentResource extends Resource
                                     ->tabs(static::localizedTabs(fn (string $locale): array => static::specificationFields($locale)))
                                     ->columnSpanFull(),
                             ]),
+                        Tab::make('FAQ')
+                            ->schema([
+                                Tabs::make('FAQ heading')
+                                    ->tabs(static::localizedTabs(fn (string $locale): array => static::faqFields($locale)))
+                                    ->columnSpanFull(),
+                            ]),
                         Tab::make('SEO')
                             ->schema([
                                 Tabs::make('SEO content')
@@ -217,6 +223,16 @@ class CollectionPageContentResource extends Resource
     {
         return [
             TextInput::make("specifications_eyebrow.{$locale}")->label('Eyebrow')->required()->maxLength(80),
+        ];
+    }
+
+    /**
+     * @return array<int, TextInput>
+     */
+    private static function faqFields(string $locale): array
+    {
+        return [
+            TextInput::make("faq_heading.{$locale}")->label('FAQ heading')->nullable()->maxLength(120),
         ];
     }
 

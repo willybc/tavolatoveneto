@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'finish_cta_label',
     'finish_cta_url',
     'specifications_eyebrow',
+    'faq_heading',
     'specifications',
     'is_visible',
 ])]
@@ -40,6 +41,11 @@ class CollectionPage extends Model
     public function galleryItems(): HasMany
     {
         return $this->hasMany(CollectionPageGalleryItem::class)->orderBy('sort_order');
+    }
+
+    public function faqItems(): HasMany
+    {
+        return $this->hasMany(CollectionPageFaqItem::class)->orderBy('sort_order');
     }
 
     protected function casts(): array
@@ -62,6 +68,7 @@ class CollectionPage extends Model
             'finish_body' => 'array',
             'finish_cta_label' => 'array',
             'specifications_eyebrow' => 'array',
+            'faq_heading' => 'array',
             'specifications' => 'array',
             'is_visible' => 'boolean',
         ];

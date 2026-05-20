@@ -34,6 +34,7 @@ class CollectionShowController extends Controller
             'specifications' => fn ($query) => $query->where('is_visible', true),
             'galleryItems' => fn ($query) => $query->where('is_visible', true),
             'finishes' => fn ($query) => $query->where('is_visible', true),
+            'faqItems' => fn ($query) => $query->where('is_visible', true)->orderBy('sort_order'),
         ]);
         $headerLinks = HeaderLink::query()
             ->where('is_visible', true)

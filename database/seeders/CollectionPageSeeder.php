@@ -100,6 +100,11 @@ class CollectionPageSeeder extends Seeder
                     'it' => 'Dati di specifica',
                     'ru' => 'Данные спецификации',
                 ],
+                'faq_heading' => [
+                    'en' => 'Questions About the Material',
+                    'it' => 'Domande sul materiale',
+                    'ru' => 'Вопросы о материале',
+                ],
                 'is_visible' => true,
             ],
         );

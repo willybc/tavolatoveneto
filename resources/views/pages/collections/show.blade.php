@@ -16,12 +16,20 @@
         $heroImageUrl = \App\Support\PublicImage::url($collection->hero_image_path, $collection->image_path);
         $heroImageAlt = $localized($collection->hero_image_alt) ?: str_replace("\n", ' ', $localized($collection->title));
         $galleryImages = $collection->galleryItems->values();
+        $faqItems = $collection->faqItems
+            ->map(fn ($item): array => [
+                'question' => $localized($item->question),
+                'answer' => $localized($item->answer),
+            ])
+            ->filter(fn (array $item): bool => $item['question'] !== '' && $item['answer'] !== '')
+            ->values();
         $inverted = $collection->detail_inverted;
         $leftPanelClass = $inverted ? 'bg-surface-secondary text-surface-dark' : 'bg-surface-dark text-surface-tertiary';
         $rightPanelClass = $inverted ? 'bg-surface-dark text-surface-tertiary' : 'bg-surface-secondary text-surface-dark';
         $headlineTextClass = $inverted ? 'text-surface-dark' : 'text-surface-tertiary';
         $specBorderClass = $inverted ? 'border-surface-tertiary/20' : 'border-surface-dark/20';
         $specValueClass = $inverted ? 'text-surface-tertiary' : 'text-surface-dark';
+        $faqBackgroundClass = $collection->faq_background === 'secondary' ? 'bg-surface-secondary' : 'bg-surface';
     @endphp
 
     <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:min-h-[1100px] lg:px-[80px] lg:pb-[150px] lg:pt-0">
@@ -172,4 +180,10 @@
             </div>
         </section>
     @endif
+
+    <x-collection-faq
+        :heading="$localized($collection->faq_heading)"
+        :items="$faqItems"
+        :background="$faqBackgroundClass"
+    />
 </x-layouts.site>

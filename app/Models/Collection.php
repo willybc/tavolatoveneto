@@ -26,6 +26,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'quote_text',
     'quote_context',
     'quote_details',
+    'faq_heading',
+    'faq_background',
     'sort_order',
     'show_on_home',
     'home_sort_order',
@@ -55,6 +57,11 @@ class Collection extends Model
         return $this->hasMany(CollectionFinish::class)->orderBy('sort_order');
     }
 
+    public function faqItems(): HasMany
+    {
+        return $this->hasMany(CollectionFaqItem::class)->orderBy('sort_order');
+    }
+
     protected function casts(): array
     {
         return [
@@ -69,6 +76,7 @@ class Collection extends Model
             'quote_text' => 'array',
             'quote_context' => 'array',
             'quote_details' => 'array',
+            'faq_heading' => 'array',
             'hero_image_alt' => 'array',
             'sort_order' => 'integer',
             'show_on_home' => 'boolean',

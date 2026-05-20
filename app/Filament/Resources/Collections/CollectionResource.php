@@ -162,6 +162,43 @@ class CollectionResource extends Resource
                     ])
                     ->columnSpanFull(),
 
+                Section::make('FAQ section')
+                    ->description('Leave heading empty to hide the collection-specific FAQ section.')
+                    ->schema([
+                        Select::make('faq_background')
+                            ->label('FAQ background')
+                            ->options([
+                                'primary' => 'Primary',
+                                'secondary' => 'Secondary',
+                            ])
+                            ->default('primary')
+                            ->required()
+                            ->columnSpanFull(),
+                        Placeholder::make('faq_background_preview')
+                            ->label('Background colors')
+                            ->content(new HtmlString(
+                                '<div style="display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">'.
+                                '<div style="display:flex; align-items:center; gap:10px;">'.
+                                '<span style="display:block; width:44px; height:28px; border-radius:6px; border:1px solid rgba(36,31,21,.25); background:#F7F3EC;"></span>'.
+                                '<span><strong>Primary</strong><br><small>#F7F3EC</small></span>'.
+                                '</div>'.
+                                '<div style="display:flex; align-items:center; gap:10px;">'.
+                                '<span style="display:block; width:44px; height:28px; border-radius:6px; border:1px solid rgba(36,31,21,.25); background:#EEE8DC;"></span>'.
+                                '<span><strong>Secondary</strong><br><small>#EEE8DC</small></span>'.
+                                '</div>'.
+                                '</div>',
+                            ))
+                            ->columnSpanFull(),
+                        Tabs::make('faq_locale')
+                            ->tabs([
+                                Tab::make('English')->schema(static::faqLocalizedFields('en')),
+                                Tab::make('Italian')->schema(static::faqLocalizedFields('it')),
+                                Tab::make('Russian')->schema(static::faqLocalizedFields('ru')),
+                            ])
+                            ->columnSpanFull(),
+                    ])
+                    ->columnSpanFull(),
+
                 Section::make('Layout')
                     ->schema([
                         Select::make('layout_variant')
@@ -285,6 +322,14 @@ class CollectionResource extends Resource
             Textarea::make("quote_text.{$locale}")->label('Quote text')->rows(3),
             TextInput::make("quote_context.{$locale}")->label('Context line')->maxLength(120),
             Textarea::make("quote_details.{$locale}")->label('Details')->rows(2),
+        ];
+    }
+
+    /** @return array<int, TextInput> */
+    private static function faqLocalizedFields(string $locale): array
+    {
+        return [
+            TextInput::make("faq_heading.{$locale}")->label('FAQ heading')->maxLength(120),
         ];
     }
 
