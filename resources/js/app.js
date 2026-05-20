@@ -8,22 +8,34 @@ document.addEventListener('DOMContentLoaded', () => {
         const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
         const thumbnails = Array.from(carousel.querySelectorAll('[data-carousel-thumbnail]'));
         const activeDotClassName =
-            'block size-5 rounded-full border-2 border-transparent bg-surface appearance-none transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-0';
+            'block size-5 cursor-pointer rounded-full border-2 border-transparent bg-surface appearance-none transition-all duration-200 hover:scale-125 focus:outline-none focus-visible:outline-none focus-visible:ring-0';
         const inactiveDotClassName =
-            'block size-4 rounded-full border-2 border-surface/80 bg-transparent appearance-none transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-0';
+            'block size-4 cursor-pointer rounded-full border-2 border-surface/80 bg-transparent appearance-none transition-all duration-200 hover:scale-125 hover:border-surface hover:bg-surface/40 focus:outline-none focus-visible:outline-none focus-visible:ring-0';
 
         if (slides.length === 0) {
             return;
         }
 
+        let current = 0;
+
         const showSlide = (activeIndex) => {
+            current = (activeIndex + slides.length) % slides.length;
+
             slides.forEach((slide, index) => {
-                slide.classList.toggle('opacity-100', index === activeIndex);
-                slide.classList.toggle('opacity-0', index !== activeIndex);
+                slide.classList.toggle('opacity-100', index === current);
+                slide.classList.toggle('opacity-0', index !== current);
             });
 
             dots.forEach((dot, index) => {
-                dot.className = index === activeIndex ? activeDotClassName : inactiveDotClassName;
+                dot.className = index === current ? activeDotClassName : inactiveDotClassName;
+            });
+
+            thumbnails.forEach((thumbnail, index) => {
+                const ring = thumbnail.querySelector('[data-carousel-thumbnail-ring]');
+                if (ring) {
+                    ring.classList.toggle('ring-2', index === current);
+                    ring.classList.toggle('ring-accent-deep/0', index !== current);
+                }
             });
         };
 
@@ -34,5 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         thumbnails.forEach((thumbnail, index) => {
             thumbnail.addEventListener('click', () => showSlide(index));
         });
+
+
     });
 });

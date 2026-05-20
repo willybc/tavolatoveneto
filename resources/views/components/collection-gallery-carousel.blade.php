@@ -30,12 +30,12 @@
 
 @if ($slides->isNotEmpty())
     <section class="bg-surface-dark" data-collection-carousel>
-        <div class="relative h-[560px] overflow-hidden md:h-[800px]">
+        <div class="group relative h-[560px] overflow-hidden md:h-[800px]">
             @foreach ($slides as $slide)
                 <img
                     src="{{ $slide['slide_src'] }}"
                     alt="{{ $slide['alt'] }}"
-                    class="{{ $loop->first ? 'opacity-100' : 'opacity-0' }} absolute inset-0 size-full object-cover object-center transition-opacity duration-300"
+                    class="{{ $loop->first ? 'opacity-100' : 'opacity-0' }} absolute inset-0 size-full object-cover object-center transition-opacity duration-700"
                     data-carousel-slide
                 >
             @endforeach
@@ -45,12 +45,14 @@
                     @foreach ($slides as $slide)
                         <button
                             type="button"
-                            class="{{ $loop->first ? 'size-5 border-2 border-transparent bg-surface' : 'size-4 border-2 border-surface/80 bg-transparent' }} block rounded-full appearance-none transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+                            class="{{ $loop->first ? 'size-5 border-2 border-transparent bg-surface' : 'size-4 border-2 border-surface/80 bg-transparent hover:border-surface hover:bg-surface/40' }} block cursor-pointer appearance-none rounded-full transition-all duration-200 hover:scale-125 focus:outline-none focus-visible:outline-none focus-visible:ring-0"
                             aria-label="Show image {{ $loop->iteration }}"
                             data-carousel-dot
                         ></button>
                     @endforeach
                 </div>
+
+
             @endif
         </div>
 
@@ -59,16 +61,17 @@
                 @foreach ($thumbnails as $thumbnail)
                     <button
                         type="button"
-                        class="relative aspect-square cursor-pointer overflow-hidden appearance-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"
+                        class="group relative aspect-square cursor-pointer appearance-none overflow-hidden focus:outline-none focus-visible:outline-none focus-visible:ring-0"
                         aria-label="Show image {{ $loop->iteration }}"
                         data-carousel-thumbnail
                     >
                         <img
                             src="{{ $thumbnail['thumbnail_src'] }}"
                             alt="{{ $thumbnail['alt'] }}"
-                            class="absolute inset-0 size-full object-cover object-center"
+                            class="absolute inset-0 size-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         >
-                        <div class="absolute inset-0"></div>
+                        <div class="absolute inset-0 bg-surface-dark/0 transition-colors duration-300 group-hover:bg-surface-dark/15" data-carousel-thumbnail-overlay></div>
+                        <div class="absolute inset-0 ring-inset ring-accent-deep/0 transition-all duration-300" data-carousel-thumbnail-ring></div>
                     </button>
                 @endforeach
             </div>
