@@ -7,13 +7,22 @@
     $locale = app()->getLocale();
     $section = $application;
     $applications = $items->map(function ($item) use ($locale) {
+        $title = trim((string) data_get($item->title, $locale));
+        $body = trim((string) data_get($item->body, $locale));
+        $contentOffset = $item->content_offset;
+
+        if ($item->alignment === 'right' && $contentOffset === 'lg:mr-[260px]') {
+            $contentOffset = 'lg:mr-16';
+        }
+
         return [
             'image' => $item->image_path,
             'eyebrow' => data_get($item->eyebrow, $locale),
-            'title' => data_get($item->title, $locale),
-            'body' => data_get($item->body, $locale),
+            'title' => preg_replace("/\R+/", "\n", $title),
+            'body' => preg_replace("/\R+/", "\n", $body),
             'align' => $item->alignment === 'right' ? 'items-start lg:items-end' : 'items-start',
-            'content' => $item->content_offset ?: ($item->alignment === 'right' ? 'lg:mr-[260px]' : 'lg:ml-16'),
+            'content' => $contentOffset ?: ($item->alignment === 'right' ? 'lg:mr-16' : 'lg:ml-16'),
+            'content_inner_align' => $item->alignment === 'right' ? 'lg:ml-auto lg:text-left' : 'lg:text-left',
             'imageClass' => 'object-cover '.$item->image_position,
             'overlay' => $item->overlay_variant === 'warm' ? '' : 'bg-accent-deep/20',
         ];
@@ -38,20 +47,20 @@
                     <div class="absolute inset-0"></div>
 
                     <div class="relative z-10 flex h-full w-full flex-col justify-end text-surface-tertiary lg:justify-center {{ $applicationItem['content'] }}">
-                        <div class="max-w-[450px]">
+                        <div class="w-full max-w-[450px] {{ $applicationItem['content_inner_align'] }}">
                             <p class="font-alt text-base uppercase leading-none tracking-[0.15em]">
                                 {{ $applicationItem['eyebrow'] }}
                             </p>
 
-                            <h2 class="mt-5 whitespace-pre-line font-serif text-[52px] font-semibold italic leading-none md:text-[65px]">
-                                {{ $applicationItem['title'] }}
+                            <h2 class="mt-5 font-serif text-[52px] font-semibold italic leading-none md:text-[65px]">
+                                {!! nl2br(e($applicationItem['title'])) !!}
                             </h2>
 
-                            <p class="mt-[50px] whitespace-pre-line font-alt text-lg leading-[1.5] md:text-xl md:leading-[1.5]">
-                                {{ $applicationItem['body'] }}
+                            <p class="mt-[50px] font-alt text-lg leading-[1.5] md:text-xl md:leading-[1.5]">
+                                {!! nl2br(e($applicationItem['body'])) !!}
                             </p>
 
-                            <a href="{{ $section?->cta_url ?: route('request-samples') }}" class="mt-[50px] inline-block font-alt text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft">
+                            <a href="{{ $section?->cta_url ?: route('request-samples') }}" class="mt-8 inline-block font-alt text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft">
                                 {{ data_get($section?->cta_label, $locale) }} &rarr;
                             </a>
                         </div>
