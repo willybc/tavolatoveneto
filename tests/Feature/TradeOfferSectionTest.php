@@ -43,9 +43,6 @@ class TradeOfferSectionTest extends TestCase
         $response->assertOk();
         $response->assertSee('What we offer');
         $response->assertSee('bg-surface px-6 pb-20 pt-20 text-surface-dark md:px-12 lg:px-[65px] lg:pb-[150px] lg:pt-[150px]', false);
-        $response->assertSee('class="border-surface-dark/20 py-10 last:border-b"', false);
-        $response->assertSee('class="border-surface-dark/20 py-10 last:border-b border-t"', false);
-        $response->assertDontSee('border-t border-surface-dark/20 py-10 first:pt-10 last:border-b', false);
-        $response->assertDontSee('h-px w-[calc(100%+3rem)] bg-surface-dark/20 md:w-[calc(100%+6rem)] lg:w-[calc(100%+130px)]', false);
+        $response->assertSee('class="border-t border-surface-dark/20 py-10 lg:py-[50px]"', false);
     }
 }

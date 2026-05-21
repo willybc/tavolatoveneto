@@ -69,7 +69,7 @@ class HomeApplicationsTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSee('lg:mr-0', false);
+        $response->assertSee('lg:mr-16', false);
         $response->assertDontSee('lg:mr-[260px]', false);
     }
 }

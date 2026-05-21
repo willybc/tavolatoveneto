@@ -159,7 +159,7 @@ class HeaderTest extends TestCase
         $response->assertSee('href="'.route('collections.show', ['collection' => $collection]).'"', false);
         $response->assertSee('grid gap-10 lg:grid-cols-[593px_560px] lg:items-end lg:justify-between', false);
         $response->assertSee('font-alt text-[22px] leading-[1.7] sm:text-[25px] sm:leading-[2]', false);
-        $response->assertSee('flex flex-col gap-16 px-6 py-20 md:px-12 lg:min-h-[1092px] lg:gap-20 lg:px-20 lg:py-[150px]', false);
+        $response->assertSee('flex min-w-0 flex-col gap-20 px-6 py-20 md:px-12 lg:min-h-[1092px] lg:pl-[80px] lg:pr-0 lg:py-[150px]', false);
         $response->assertSee('flex flex-col gap-[25px]', false);
         $response->assertSee('h-px w-full bg-surface-tertiary/20', false);
         $response->assertSee('py-5 font-alt text-base uppercase leading-normal tracking-[0.15em]', false);
