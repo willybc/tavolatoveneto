@@ -86,7 +86,7 @@
             </div>
 
             <div class="flex flex-col gap-2.5">
-                <div class="grid gap-2.5 lg:grid-cols-[800px_470px]">
+                <div class="grid gap-2.5 lg:grid-cols-[62.5%_1fr]">
                     @if ($featuredCollection)
                         <x-collection-card :collection="$featuredCollection" variant="featured" />
                     @endif
