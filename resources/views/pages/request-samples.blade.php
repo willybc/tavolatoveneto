@@ -115,12 +115,40 @@
 
                         <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
                             <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ __('site.contact.form.role') }}</span>
-                            <select name="role" class="w-full appearance-none bg-transparent text-[20px] leading-[1.5] text-surface-tertiary/70 outline-none lg:text-[25px]">
-                                <option value="" class="bg-surface-dark text-surface-tertiary">{{ __('site.contact.form.role_placeholder') }}</option>
-                                @foreach ($profileOptions as $option)
-                                    <option value="{{ $option }}" @selected(old('role') === $option) class="bg-surface-dark text-surface-tertiary">{{ $option }}</option>
-                                @endforeach
-                            </select>
+                            <div
+                                x-data="{
+                                    open: false,
+                                    value: @js(old('role', '')),
+                                    placeholder: @js(__('site.contact.form.role_placeholder')),
+                                    get label() { return this.value || this.placeholder; }
+                                }"
+                                class="relative"
+                                @click.outside="open = false"
+                                @keydown.escape="open = false"
+                            >
+                                <input type="hidden" name="role" :value="value">
+                                <button
+                                    type="button"
+                                    @click="open = !open"
+                                    class="w-full text-left font-alt text-[20px] leading-[1.5] outline-none lg:text-[25px]"
+                                >
+                                    <span x-text="label" :class="value !== '' ? 'text-surface-tertiary' : 'text-surface-tertiary/70'"></span>
+                                </button>
+                                <div
+                                    x-show="open"
+                                    x-cloak
+                                    class="absolute left-0 right-0 top-full z-50 mt-1 border border-surface-tertiary/20 bg-surface shadow-md"
+                                >
+                                    @foreach ($profileOptions as $option)
+                                        <button
+                                            type="button"
+                                            @click="value = @js($option); open = false"
+                                            class="block w-full px-5 py-3 text-left font-alt text-[18px] text-surface-dark hover:bg-accent-deep hover:text-surface lg:text-[20px]"
+                                            :class="{ 'bg-accent-deep text-surface': value === @js($option) }"
+                                        >{{ $option }}</button>
+                                    @endforeach
+                                </div>
+                            </div>
                             @error('role')
                                 <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
                             @enderror

@@ -98,6 +98,7 @@ class CollectionSeeder extends Seeder
             30 => [
                 'slug' => 'wall-panels',
                 'title' => ['en' => 'Wall Panels', 'it' => 'Pannelli parete', 'ru' => 'Стеновые панели'],
+                'card_title' => ['en' => 'Wood Wall Texture', 'it' => 'Texture legno parete', 'ru' => 'Деревянная текстура стен'],
                 'description' => ['en' => 'Vertical surface applications', 'it' => 'Applicazioni per superfici verticali', 'ru' => 'Применение на вертикальных поверхностях'],
                 'image_path' => 'images/collections/900x900_card_feature_wallpanel_european-oak-wall-paneling.webp',
                 'hero_image_path' => 'images/collections/wall-panels/1920x1200_collection_wallpanel_architectural-wood-wall-panels.webp',
@@ -157,7 +158,7 @@ class CollectionSeeder extends Seeder
             50 => [
                 'slug' => 'white-oak-series',
                 'title' => ['en' => 'White Oak Series', 'it' => 'Serie rovere bianco', 'ru' => 'Серия белого дуба'],
-                'description' => ['en' => 'Color collections · 12 finishes', 'it' => 'Collezioni colore · 12 finiture', 'ru' => 'Цветовые коллекции · 12 покрытий'],
+                'description' => ['en' => 'Color collections', 'it' => 'Collezioni colore', 'ru' => 'Цветовые коллекции'],
                 'image_path' => 'images/collections/900x900_card_feature_whiteoakseries_luxury-white-oak-flooring.webp',
                 'hero_image_path' => 'images/collections/white-oak-series/1920x1200_trade_architectural-wood-surfaces-florida.webp',
                 'layout_variant' => 'standard',

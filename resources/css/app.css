@@ -46,3 +46,6 @@
     --color-border: #E4DBCB;
     --color-border-strong: #C4A97A;
 }
+
+/* Hide Alpine x-cloak elements until Alpine initialises */
+[x-cloak] { display: none !important; }

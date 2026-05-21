@@ -289,6 +289,8 @@ class CollectionResource extends Resource
     {
         return [
             TextInput::make("title.{$locale}")->label('Title')->required()->maxLength(120),
+            TextInput::make("card_title.{$locale}")->label('Card title override')->maxLength(120)
+                ->helperText('Optional — overrides the title shown on collection cards in the /collections grid. Leave blank to use the main title.'),
             Textarea::make("description.{$locale}")->label('Description')->required()->maxLength(220)->rows(2),
             TextInput::make("hero_image_alt.{$locale}")->label('Detail hero alt text')->maxLength(180),
         ];

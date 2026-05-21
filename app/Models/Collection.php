@@ -66,6 +66,7 @@ class Collection extends Model
     {
         return [
             'title' => 'array',
+            'card_title' => 'array',
             'description' => 'array',
             'detail_eyebrow' => 'array',
             'detail_headline' => 'array',

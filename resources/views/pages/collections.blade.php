@@ -16,7 +16,7 @@
         $heroImageUrl = \App\Support\PublicImage::url($collectionPage->hero_image_path, $collectionPage->hero_image_path);
         $collectionCards = $collections
             ->map(fn ($item): array => [
-                'title' => $localized($item->title),
+                'title' => $localized($item->card_title) ?: $localized($item->title),
                 'description' => $localized($item->description),
                 'image' => $item->image_path,
                 'layout_variant' => $item->layout_variant,
