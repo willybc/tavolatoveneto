@@ -25,7 +25,7 @@
             <div class="w-full">
                 @foreach ($faqItems as $item)
                     <div
-                        x-data="{ open: true }"
+                        x-data="{ open: false }"
                         class="{{ ! $loop->last ? 'border-b' : '' }} {{ $dividerColor }}"
                     >
                         <button

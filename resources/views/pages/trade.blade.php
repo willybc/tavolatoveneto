@@ -132,14 +132,15 @@
         </div>
     </section>
 
-    <section class="grid grid-cols-1 lg:grid-cols-2">
-        <div class="bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:px-20 lg:py-[150px]">
+    <section class="lg:px-[40px] xl:px-[65px] lg:[background:linear-gradient(to_right,var(--color-surface-dark)_50%,var(--color-surface-secondary)_50%)]">
+        <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
+        <div class="min-w-0 bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
             <div class="flex w-full flex-col gap-20">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-tertiary">
                     {{ data_get($tradeAccess?->eyebrow, $locale) }}
                 </p>
 
-                <h2 class="w-full font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[72px] lg:text-[100px] lg:leading-[1]">
+                <h2 class="w-full font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[72px] xl:text-[100px] xl:leading-[1]">
                     {{ data_get($tradeAccess?->headline_prefix, $locale) }}
                     <span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{{ data_get($tradeAccess?->headline_suffix, $locale) }}
                 </h2>
@@ -152,7 +153,7 @@
             </div>
         </div>
 
-        <div class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:px-20 lg:py-[150px]">
+        <div class="min-w-0 bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
             <div class="flex w-full flex-col gap-20">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                     {{ data_get($tradeAccess?->offer_eyebrow, $locale) }}
@@ -173,6 +174,7 @@
                     <div class="border-t border-surface-dark/20"></div>
                 </div>
             </div>
+        </div>
         </div>
     </section>
 

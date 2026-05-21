@@ -30,6 +30,9 @@
         $specBorderClass = $inverted ? 'border-surface-tertiary/20' : 'border-surface-dark/20';
         $specValueClass = $inverted ? 'text-surface-tertiary' : 'text-surface-dark';
         $faqBackgroundClass = $collection->faq_background === 'secondary' ? 'bg-surface-secondary' : 'bg-surface';
+        $gradientClass = $inverted
+            ? 'lg:[background:linear-gradient(to_right,var(--color-surface-secondary)_50%,var(--color-surface-dark)_50%)]'
+            : 'lg:[background:linear-gradient(to_right,var(--color-surface-dark)_50%,var(--color-surface-secondary)_50%)]';
     @endphp
 
     <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:min-h-[1100px] lg:px-[80px] lg:pb-[150px] lg:pt-0">
@@ -62,14 +65,15 @@
 
     <x-collection-nav :collections="$collections" :active="$collection->slug" />
 
-    <section class="grid bg-surface text-surface-dark lg:grid-cols-2">
-        <div class="{{ $leftPanelClass }} px-6 py-20 md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
+    <section class="lg:px-[40px] xl:px-[65px] {{ $gradientClass }}">
+        <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
+        <div class="{{ $leftPanelClass }} min-w-0 px-6 py-20 md:px-12 lg:min-h-[1253px] lg:pl-0 lg:pr-[80px] lg:py-[150px]">
             <div class="flex w-full flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collection->detail_eyebrow) }}
                 </p>
 
-                <h2 class="font-serif text-[58px] font-medium leading-[0.95] {{ $headlineTextClass }} sm:text-[76px] lg:text-[100px] lg:leading-[1]">
+                <h2 class="font-serif text-[58px] font-medium leading-[0.95] {{ $headlineTextClass }} sm:text-[76px] xl:text-[100px] xl:leading-[1]">
                     {!! $localized($collection->detail_headline) !!}
                 </h2>
 
@@ -85,7 +89,7 @@
             </div>
         </div>
 
-        <div class="{{ $rightPanelClass }} px-6 py-20 md:px-12 lg:min-h-[1253px] lg:px-20 lg:py-[150px]">
+        <div class="{{ $rightPanelClass }} min-w-0 px-6 py-20 md:px-12 lg:min-h-[1253px] lg:pl-[80px] lg:pr-0 lg:py-[150px]">
             <div class="flex w-full flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collectionPage->specifications_eyebrow) }}
@@ -105,6 +109,7 @@
                     <div class="border-t {{ $specBorderClass }}"></div>
                 </div>
             </div>
+        </div>
         </div>
     </section>
 
@@ -157,14 +162,14 @@
     @endif
 
     @if ($localized($collection->quote_text) !== '')
-        <section class="relative overflow-hidden px-6 py-24 text-surface md:px-12 lg:px-20 lg:py-[150px]">
+        <section class="relative overflow-hidden px-6 py-24 text-surface md:px-12 lg:px-[40px] lg:py-[150px] xl:px-[65px]">
             <img
                 src="{{ \App\Support\PublicImage::url($collection->quote_image_path, 'images/collections/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp') }}"
                 alt=""
                 class="absolute inset-0 size-full object-cover object-center"
             >
 
-            <div class="relative flex w-full flex-col gap-[10px] lg:flex-row lg:items-end">
+            <div class="relative mx-auto flex w-full max-w-[1280px] flex-col gap-[10px] lg:flex-row lg:items-end">
                 <blockquote class="w-full font-serif text-[35px] font-medium leading-[50px] lg:flex-1">
                     {{ $localized($collection->quote_text) }}
                 </blockquote>

@@ -267,6 +267,89 @@ Incorrect pattern (content no longer starts at the 80 px padding edge):
 
 The same problem applies to inner wrappers. If a heading or body block inside a padded section uses `max-w-[Xpx]` together with `mx-auto`, it will drift away from the padding edge. Use `w-full` (or `w-full lg:max-w-[Xpx]` without `mx-auto`) so the content fills the space the section padding already defines.
 
+### Full-Bleed Split Sections with Centered Content
+
+Some sections use two side-by-side full-bleed color panels (e.g. The Finish: beige left, dark right). These need the panel backgrounds to reach the viewport edges at any resolution, while the content still aligns horizontally with the other sections above.
+
+**The pattern:**
+
+```blade
+<section class="lg:px-[40px] xl:px-[65px] lg:[background:linear-gradient(to_right,var(--color-surface-secondary)_50%,var(--color-surface-dark)_50%)]">
+    <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
+        <div class="min-w-0 bg-surface-secondary px-6 py-24 md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
+            {{-- content --}}
+        </div>
+        <div class="min-w-0 bg-surface-dark px-6 py-24 md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
+            {{-- content --}}
+        </div>
+    </div>
+</section>
+```
+
+**Why each decision:**
+
+- `lg:px-[40px] xl:px-[65px]` on section: the intermediate `lg:` padding (40px) prevents content from touching the viewport edge between 1024px and 1279px, where `max-w-[1280px]` fills the viewport and the auto margin is zero. `xl:px-[65px]` overrides from 1280px onward for full alignment with other sections.
+- `lg:[background:linear-gradient(..._50%,..._50%)]`: activated from `lg:` so the gradient covers the 40px and 65px section padding areas at all desktop sizes. The 50% split always coincides with the grid column split because `mx-auto` centers the inner container — the split point is always the viewport midpoint at any resolution.
+- `mx-auto w-full max-w-[1280px]`: aligns the block at the same horizontal position as other sections that use `px-[65px]` + `max-w-[1280px]`. At 3440px both arrive at 1080px from each edge.
+- `min-w-0` on each column: CSS grid items default to `min-width: auto`, which allows them to expand beyond their `1fr` allocation to fit content. Without `min-w-0`, a column with a very wide word (e.g. a large-font heading) will push past the 50% boundary into the adjacent column's space. `min-w-0` overrides this to `min-width: 0`, keeping each column exactly within its grid track.
+- Left column `lg:pl-0 lg:pr-[80px]`: no left padding (the section padding positions the left edge), but 80px right padding so text does not run into the center divider.
+- Right column `lg:pl-[80px] lg:pr-0`: 80px left padding to breathe away from the center divider; no right padding since the section padding and gradient handle the right edge.
+- Below `lg` (mobile): the column `bg-*` classes and their own `px-6 md:px-12` handle spacing independently.
+
+**Large headings in split columns — use `xl:` not `lg:` for big font sizes:**
+
+At the `lg` breakpoint (1024px–1279px), each column is approximately 392–510px wide (after the 80px inner padding). A `100px` or `95px` serif font with long words will overflow this space. Font sizes above ~76px should only activate from `xl` (1280px), where columns are ≥495px wide:
+
+```blade
+{{-- Wrong: overflows narrow columns at lg --}}
+<h2 class="... lg:text-[100px] lg:leading-[1]">
+
+{{-- Correct: 76px at lg (matches sm), 100px only from xl --}}
+<h2 class="... sm:text-[76px] xl:text-[100px] xl:leading-[1]">
+```
+
+**Do not** use `lg:whitespace-nowrap` on text inside these columns. The columns change width across breakpoints and whitespace-nowrap will cause text to overflow the column and trigger a horizontal scrollbar.
+
+### Sections Already Fixed (apply this pattern here)
+
+Every section listed below has been updated to use the pattern above. When editing any of these sections in the future, preserve the pattern — do not revert to a bare `grid` or `px-20` approach.
+
+| File | Section description | Colors (left → right) | Notes |
+|---|---|---|---|
+| `resources/views/components/site/finish.blade.php` | Home — "The Finish" | secondary → dark | h2 `xl:text-[95px]` |
+| `resources/views/components/site/trade-access.blade.php` | Home — "Trade Access" | dark → secondary | h2 `xl:text-[100px]`; removed `lg:whitespace-nowrap` from list items |
+| `resources/views/pages/trade.blade.php` | Trade page — access split | dark → secondary | h2 `xl:text-[100px]` |
+| `resources/views/pages/contact.blade.php` | Contact — info + form | secondary → dark | h1 `xl:text-[95px]` |
+| `resources/views/pages/request-samples.blade.php` | Request Samples — info + form | secondary → dark | h1 `xl:text-[95px]` |
+| `resources/views/pages/collections.blade.php` | Collections index — finish specs | dark → dark (same color, no gradient) | h2 `xl:text-[95px]`; no gradient needed |
+| `resources/views/pages/collections/show.blade.php` | Collection show — detail + specs | dynamic via `$gradientClass` / `$inverted` | h2 `xl:text-[100px]`; gradient from PHP `$gradientClass` variable |
+
+### Full-Bleed Background Image Sections with Centered Content
+
+For sections that use a full-bleed **image** background (not a color split), the fix is simpler: no gradient is needed. Apply `lg:px-[40px] xl:px-[65px]` on the `<section>` and add `mx-auto max-w-[1280px]` to the content wrapper. The image stays full-bleed because it is absolutely positioned.
+
+```blade
+<section class="relative overflow-hidden px-6 py-24 md:px-12 lg:px-[40px] lg:py-[150px] xl:px-[65px]">
+    <img ... class="absolute inset-0 size-full object-cover object-center">
+    <div class="relative mx-auto flex w-full max-w-[1280px] ...">
+        {{-- content --}}
+    </div>
+</section>
+```
+
+| File | Section description |
+|---|---|
+| `resources/views/pages/collections/show.blade.php` | Collection show — quote block |
+
+### Navigation / Single-Background Sections
+
+For sections with a **single** background color (no split), only the content wrapper needs `mx-auto max-w-[1280px]`. If the section already has `lg:px-[65px]`, that is sufficient; add `lg:px-[40px]` only if content would touch the viewport edge at the `lg` breakpoint.
+
+| File | Section description | Notes |
+|---|---|---|
+| `resources/views/components/collection-nav.blade.php` | Collections nav bar | Section: `lg:px-[40px] xl:px-[65px]`; inner div: `mx-auto w-full max-w-[1280px] lg:overflow-x-auto` |
+| `resources/views/components/site/phrase-two.blade.php` | Home — phrase-two quote | Single `bg-surface`; added `mx-auto w-full max-w-[1280px]` wrapper |
+
 ---
 
 ## Text Rendering Rules
