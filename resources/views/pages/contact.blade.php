@@ -43,7 +43,7 @@
                     {{ data_get($contactPage?->info_eyebrow, $locale) ?: __('site.contact.info.eyebrow') }}
                 </p>
 
-                <h1 class="font-serif text-[56px] font-medium leading-[0.92] sm:text-[72px] xl:text-[95px] xl:leading-[0.95]">
+                <h1 class="font-serif text-[56px] font-medium leading-[0.92] sm:text-[72px] xl:text-[85px] xl:leading-[0.95]">
                     {{ data_get($contactPage?->info_headline, $locale) ?: __('site.contact.info.headline') }}
                 </h1>
 

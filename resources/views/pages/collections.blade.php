@@ -110,7 +110,7 @@
     <section class="bg-surface-dark text-surface-tertiary lg:px-[40px] xl:px-[65px]">
         <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
         <div class="min-w-0 px-6 py-20 md:px-12 lg:min-h-[1092px] lg:pl-0 lg:pr-[80px] lg:py-[150px]">
-            <h2 class="w-full font-serif text-[58px] font-medium leading-[0.95] text-surface sm:text-[76px] xl:text-[95px] xl:leading-[0.95]">
+            <h2 class="w-full font-serif text-[58px] font-medium leading-[0.95] text-surface sm:text-[76px] xl:text-[85px] xl:leading-[0.95]">
                 {{ $localized($collectionPage->finish_headline_first) }}<br>
                 <span class="text-accent-soft">{{ $localized($collectionPage->finish_headline_emphasis) }}</span>
             </h2>

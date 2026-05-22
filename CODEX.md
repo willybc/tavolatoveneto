@@ -316,12 +316,12 @@ Every section listed below has been updated to use the pattern above. When editi
 
 | File | Section description | Colors (left → right) | Notes |
 |---|---|---|---|
-| `resources/views/components/site/finish.blade.php` | Home — "The Finish" | secondary → dark | h2 `xl:text-[95px]` |
+| `resources/views/components/site/finish.blade.php` | Home — "The Finish" | secondary → dark | h2 `xl:text-[85px]` |
 | `resources/views/components/site/trade-access.blade.php` | Home — "Trade Access" | dark → secondary | h2 `xl:text-[100px]`; removed `lg:whitespace-nowrap` from list items |
 | `resources/views/pages/trade.blade.php` | Trade page — access split | dark → secondary | h2 `xl:text-[100px]` |
-| `resources/views/pages/contact.blade.php` | Contact — info + form | secondary → dark | h1 `xl:text-[95px]` |
-| `resources/views/pages/request-samples.blade.php` | Request Samples — info + form | secondary → dark | h1 `xl:text-[95px]` |
-| `resources/views/pages/collections.blade.php` | Collections index — finish specs | dark → dark (same color, no gradient) | h2 `xl:text-[95px]`; no gradient needed |
+| `resources/views/pages/contact.blade.php` | Contact — info + form | secondary → dark | h1 `xl:text-[85px]` |
+| `resources/views/pages/request-samples.blade.php` | Request Samples — info + form | secondary → dark | h1 `xl:text-[85px]` |
+| `resources/views/pages/collections.blade.php` | Collections index — finish specs | dark → dark (same color, no gradient) | h2 `xl:text-[85px]`; no gradient needed |
 | `resources/views/pages/collections/show.blade.php` | Collection show — detail + specs | dynamic via `$gradientClass` / `$inverted` | h2 `xl:text-[100px]`; gradient from PHP `$gradientClass` variable |
 
 ### Full-Bleed Background Image Sections with Centered Content

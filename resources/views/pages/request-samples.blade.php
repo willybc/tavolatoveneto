@@ -38,7 +38,7 @@
                     {{ __('site.request_samples.info.eyebrow') }}
                 </p>
 
-                <h1 class="font-serif text-[56px] font-medium leading-[0.92] sm:text-[72px] xl:text-[95px] xl:leading-[0.95]">
+                <h1 class="font-serif text-[56px] font-medium leading-[0.92] sm:text-[72px] xl:text-[85px] xl:leading-[0.95]">
                     {{ __('site.request_samples.info.headline') }}
                 </h1>
 

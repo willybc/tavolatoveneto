@@ -12,7 +12,7 @@
                     {{ data_get($finish?->eyebrow, $locale) }}
                 </p>
 
-                <h2 class="font-serif text-[58px] font-medium leading-[0.95] sm:text-[76px] xl:text-[95px] xl:leading-[0.95]">
+                <h2 class="font-serif text-[58px] font-medium leading-[0.95] sm:text-[76px] xl:text-[85px] xl:leading-[0.95]">
                     <span>{{ data_get($finish?->headline_first, $locale) }}</span>
                     <span class="italic text-accent-deep">{{ data_get($finish?->headline_emphasis, $locale) }}</span>
                     <span>{{ data_get($finish?->headline_rest, $locale) }}</span>
