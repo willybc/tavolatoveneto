@@ -18,9 +18,9 @@ class HomeTradeAccessSeeder extends Seeder
                     'ru' => 'Trade-доступ',
                 ],
                 'headline_prefix' => [
-                    'en' => 'Built for those who ',
-                    'it' => 'Creato per chi ',
-                    'ru' => 'Создано для тех, кто ',
+                    'en' => "Built for those\nwho ",
+                    'it' => "Creato per chi\n",
+                    'ru' => "Создано для тех,\nкто ",
                 ],
                 'headline_emphasis' => [
                     'en' => 'specify',
@@ -28,9 +28,9 @@ class HomeTradeAccessSeeder extends Seeder
                     'ru' => 'специфицирует',
                 ],
                 'headline_suffix' => [
-                    'en' => '—not shop.',
-                    'it' => ', non per chi acquista a catalogo.',
-                    'ru' => ', а не просто покупает.',
+                    'en' => "—\nnot shop.",
+                    'it' => ",\nnon per chi acquista a catalogo.",
+                    'ru' => ",\nа не просто покупает.",
                 ],
                 'body' => [
                     'en' => "Tavolato Veneto works directly with designers, architects, and builders as a material partner for high-end interiors.\nEvery project is approached with a focus on control, consistency, and long-term performance.",

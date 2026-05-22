@@ -141,8 +141,7 @@
                 </p>
 
                 <h2 class="w-full font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[72px] xl:text-[85px] xl:leading-[1]">
-                    {{ data_get($tradeAccess?->headline_prefix, $locale) }}
-                    <span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{{ data_get($tradeAccess?->headline_suffix, $locale) }}
+                    {!! nl2br(e(data_get($tradeAccess?->headline_prefix, $locale))) !!}<span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{!! nl2br(e(data_get($tradeAccess?->headline_suffix, $locale))) !!}
                 </h2>
 
                 <div class="space-y-8 font-alt text-[20px] font-normal leading-[1.6] text-surface-tertiary">

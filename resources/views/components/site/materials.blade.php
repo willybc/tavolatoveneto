@@ -37,7 +37,7 @@
                     <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-surface-dark/45 to-transparent opacity-80 transition-opacity duration-700 group-hover:opacity-100"></div>
 
                     <div class="relative z-10 mt-auto w-full px-8 pb-16 text-center text-surface transition-transform duration-700 ease-out group-hover:-translate-y-3">
-                        <h3 class="font-alt text-[30px] uppercase leading-none tracking-[0.1em] transition-[letter-spacing] duration-700 group-hover:tracking-[0.16em]">
+                        <h3 class="font-alt text-[25px] uppercase leading-none tracking-[0.1em] transition-[letter-spacing] duration-700 group-hover:tracking-[0.16em]">
                             {{ $material['label'] }}
                         </h3>
                     </div>

@@ -45,7 +45,7 @@
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
-            <h1 class="max-w-[620px] font-serif text-[58px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[85px] lg:leading-none">
+            <h1 class="max-w-[620px] font-serif text-[58px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[85px] lg:leading-[0.9]">
                 {!! nl2br(e($localized($collectionPage->hero_title))) !!}
             </h1>
 
@@ -142,7 +142,7 @@
                             >
                         </div>
                         <div class="flex flex-col gap-4">
-                            <h3 class="font-alt text-[30px] uppercase leading-none tracking-[0.1em]">
+                            <h3 class="font-alt text-[25px] uppercase leading-none tracking-[0.1em]">
                                 {!! nl2br(e($localized($finish->name))) !!}
                             </h3>
                             @if ($localized($finish->subtitle) !== '')

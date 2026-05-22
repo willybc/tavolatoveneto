@@ -16,14 +16,14 @@ class HomeHeroSeeder extends Seeder
                 'ru' => 'Сделано в Италии',
             ],
             'headline_prefix' => [
-                'en' => 'Engineered to ',
-                'it' => 'Progettato per ',
-                'ru' => 'Создано, чтобы ',
+                'en' => 'Engineered ',
+                'it' => 'Progettato  ',
+                'ru' => 'Создано,  ',
             ],
             'headline_emphasis' => [
-                'en' => 'age',
-                'it' => 'invecchiare',
-                'ru' => 'стареть',
+                'en' => 'to age',
+                'it' => 'per invecchiare',
+                'ru' => 'чтобы стареть',
             ],
             'headline_suffix' => [
                 'en' => 'beautifully',

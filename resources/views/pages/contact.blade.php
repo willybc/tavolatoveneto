@@ -58,7 +58,7 @@
                         {{ data_get($contactPage?->info_email_label, $locale) ?: __('site.contact.info.email_label') }}
                     </p>
 
-                    <a href="mailto:{{ $contactEmail }}" class="mt-[10px] block text-[20px] leading-[1.5] lg:text-[25px]">
+                    <a href="mailto:{{ $contactEmail }}" class="mt-[10px] block text-[20px] leading-[1.5]">
                         {{ $contactEmail }}
                     </a>
                 </div>
@@ -98,7 +98,7 @@
                     <div class="flex flex-col gap-[25px]">
                         <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-2 font-alt">
                             <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ data_get($contactPage?->form_full_name_label, $locale) ?: __('site.contact.form.full_name') }}</span>
-                            <input type="text" name="name" value="{{ old('name') }}" placeholder="{{ data_get($contactPage?->form_full_name_placeholder, $locale) ?: __('site.contact.form.full_name_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">
+                            <input type="text" name="name" value="{{ old('name') }}" placeholder="{{ data_get($contactPage?->form_full_name_placeholder, $locale) ?: __('site.contact.form.full_name_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30">
                             @error('name')
                                 <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
                             @enderror
@@ -106,7 +106,7 @@
 
                         <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
                             <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ data_get($contactPage?->form_email_label, $locale) ?: __('site.contact.form.email') }}</span>
-                            <input type="email" name="email" value="{{ old('email') }}" placeholder="{{ data_get($contactPage?->form_email_placeholder, $locale) ?: __('site.contact.form.email_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="{{ data_get($contactPage?->form_email_placeholder, $locale) ?: __('site.contact.form.email_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30">
                             @error('email')
                                 <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
                             @enderror
@@ -114,7 +114,7 @@
 
                         <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
                             <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ data_get($contactPage?->form_company_label, $locale) ?: __('site.contact.form.company') }}</span>
-                            <input type="text" name="company" value="{{ old('company') }}" placeholder="{{ data_get($contactPage?->form_company_placeholder, $locale) ?: __('site.contact.form.company_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">
+                            <input type="text" name="company" value="{{ old('company') }}" placeholder="{{ data_get($contactPage?->form_company_placeholder, $locale) ?: __('site.contact.form.company_placeholder') }}" class="w-full bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30">
                             @error('company')
                                 <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
                             @enderror
@@ -137,7 +137,7 @@
                                 <button
                                     type="button"
                                     @click="open = !open"
-                                    class="w-full text-left font-alt text-[20px] leading-[1.5] outline-none lg:text-[25px]"
+                                    class="w-full text-left font-alt text-[20px] leading-[1.5] outline-none"
                                 >
                                     <span x-text="label" :class="value !== '' ? 'text-surface-tertiary' : 'text-surface-tertiary/70'"></span>
                                 </button>
@@ -163,7 +163,7 @@
 
                         <label class="flex flex-col gap-[10px] border-b border-surface-tertiary/35 pb-5 pt-6 font-alt">
                             <span class="text-[16px] uppercase leading-none tracking-[0.15em]">{{ data_get($contactPage?->form_project_details_label, $locale) ?: __('site.contact.form.project_details') }}</span>
-                            <textarea name="project_details" rows="3" placeholder="{{ data_get($contactPage?->form_project_details_placeholder, $locale) ?: __('site.contact.form.project_placeholder') }}" class="w-full resize-none bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30 lg:text-[25px]">{{ old('project_details') }}</textarea>
+                            <textarea name="project_details" rows="3" placeholder="{{ data_get($contactPage?->form_project_details_placeholder, $locale) ?: __('site.contact.form.project_placeholder') }}" class="w-full resize-none bg-transparent text-[20px] leading-[1.5] text-surface-tertiary outline-none placeholder:text-surface-tertiary/30">{{ old('project_details') }}</textarea>
                             @error('project_details')
                                 <span class="text-[14px] uppercase tracking-[0.15em] text-accent-soft">{{ $message }}</span>
                             @enderror

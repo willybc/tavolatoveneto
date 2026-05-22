@@ -18,9 +18,9 @@ class TradeAccessSeeder extends Seeder
                     'ru' => 'Trade access',
                 ],
                 'headline_prefix' => [
-                    'en' => 'Built for those who ',
-                    'it' => 'Pensato per chi ',
-                    'ru' => 'Создано для тех, кто ',
+                    'en' => "Built for those\nwho ",
+                    'it' => "Pensato per chi\n",
+                    'ru' => "Создано для тех,\nкто ",
                 ],
                 'headline_emphasis' => [
                     'en' => 'specify',
@@ -28,9 +28,9 @@ class TradeAccessSeeder extends Seeder
                     'ru' => 'специфицирует',
                 ],
                 'headline_suffix' => [
-                    'en' => '—not shop.',
-                    'it' => '—non per chi acquista.',
-                    'ru' => '—а не покупает.',
+                    'en' => "—\nnot shop.",
+                    'it' => "—\nnon per chi acquista.",
+                    'ru' => "—\nа не покупает.",
                 ],
                 'paragraph_one' => [
                     'en' => 'Access is structured for design professionals working on high-end residential projects.',

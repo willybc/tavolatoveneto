@@ -61,7 +61,7 @@
 
             <div class="max-w-[450px] lg:pb-1">
                 <p class="font-alt text-left text-[18px] font-normal leading-[1.6] text-surface-tertiary sm:text-[20px] sm:leading-[1.5] lg:text-right">
-                    {{ data_get($aboutHero?->body, $locale) }}
+                    {!! nl2br(e(data_get($aboutHero?->body, $locale))) !!}
                 </p>
             </div>
         </div>
