@@ -152,7 +152,7 @@
             </div>
         </div>
 
-        <div class="min-w-0 bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
+        <div class="flex min-w-0 flex-col justify-center bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
             <div class="flex w-full flex-col gap-20">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                     {{ data_get($tradeAccess?->offer_eyebrow, $locale) }}

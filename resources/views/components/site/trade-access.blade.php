@@ -7,7 +7,7 @@
 
 <section id="trade" class="lg:px-[40px] xl:px-[65px] lg:[background:linear-gradient(to_right,var(--color-surface-dark)_50%,var(--color-surface-secondary)_50%)]">
     <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
-        <div class="flex min-h-[520px] min-w-0 flex-col gap-5 bg-surface-dark px-6 py-20 text-surface-tertiary sm:px-10 sm:py-24 lg:min-h-[800px] lg:gap-5 lg:pl-0 lg:pr-[80px] lg:py-[100px]">
+        <div class="flex min-h-[520px] min-w-0 flex-col gap-5 bg-surface-dark px-6 py-20 text-surface-tertiary sm:px-10 sm:py-24 lg:min-h-[900px] lg:gap-5 lg:pl-0 lg:pr-[80px] lg:py-[100px]">
             <p class="font-alt text-[16px] font-normal uppercase leading-none tracking-[0.15em]">
                 {{ data_get($tradeAccess?->eyebrow, $locale) }}
             </p>
@@ -17,7 +17,7 @@
             </h2>
         </div>
 
-        <div class="flex min-w-0 flex-col gap-20 bg-surface-secondary px-6 py-20 text-surface-dark sm:px-10 sm:py-24 lg:min-h-[800px] lg:pl-[80px] lg:pr-0 lg:py-[100px]">
+        <div class="flex min-w-0 flex-col gap-20 bg-surface-secondary px-6 py-20 text-surface-dark sm:px-10 sm:py-24 lg:min-h-[900px] lg:justify-center lg:pl-[80px] lg:pr-0 lg:py-[100px]">
             <p class="w-full font-alt text-[20px] font-normal leading-[1.8] tracking-normal">{!! nl2br(e(data_get($tradeAccess?->body, $locale))) !!}</p>
 
             <div class="w-full border-y border-surface-dark/20">

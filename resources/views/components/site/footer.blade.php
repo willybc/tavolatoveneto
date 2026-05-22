@@ -55,7 +55,7 @@
         : $fallbackLinks('legal');
 @endphp
 
-<footer id="contact" class="bg-surface-dark px-6 py-20 text-surface-tertiary sm:px-10 lg:px-12 lg:py-[100px]">
+<footer id="contact" class="bg-surface-dark px-6 py-20 text-surface-tertiary sm:px-10 lg:px-[65px] lg:py-[100px]">
     <div class="grid gap-16 lg:grid-cols-2 lg:gap-6">
         <div class="flex min-w-0 flex-col justify-between gap-20 lg:gap-40">
             <div class="flex flex-col gap-8">
