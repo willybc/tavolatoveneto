@@ -25,7 +25,7 @@
                 @foreach ($items as $item)
                     <div class="flex min-h-[72px] items-center border-b border-surface-dark/20 last:border-b-0 sm:min-h-[86px] lg:min-h-[100px]">
                         <span class="mr-3 shrink-0 text-[25px] leading-none text-surface-dark/30" aria-hidden="true">&mdash;</span>
-                        <p class="font-alt text-[18px] font-normal uppercase leading-[1.25] tracking-normal sm:text-[25px]">
+                        <p class="font-alt text-[20px] font-normal uppercase leading-[1.25] tracking-normal">
                             {{ $item }}
                         </p>
                     </div>
