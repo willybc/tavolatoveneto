@@ -19,7 +19,7 @@
         </div>
 
         <div class="flex min-w-0 flex-col gap-20 bg-surface-secondary px-6 py-20 text-surface-dark sm:px-10 sm:py-24 lg:min-h-[1217px] lg:pl-[80px] lg:pr-0 lg:py-[150px]">
-            <p class="w-full font-alt text-[22px] font-normal leading-[1.8] tracking-normal sm:text-[25px] sm:leading-[2]">{!! nl2br(e(data_get($tradeAccess?->body, $locale))) !!}</p>
+            <p class="w-full font-alt text-[20px] font-normal leading-[1.8] tracking-normal">{!! nl2br(e(data_get($tradeAccess?->body, $locale))) !!}</p>
 
             <div class="w-full border-y border-surface-dark/20">
                 @foreach ($items as $item)

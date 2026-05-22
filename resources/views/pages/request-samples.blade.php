@@ -42,7 +42,7 @@
                     {{ __('site.request_samples.info.headline') }}
                 </h1>
 
-                <div class="space-y-8 font-alt text-[18px] leading-[1.8] sm:text-[20px] lg:text-[25px] lg:leading-[2]">
+                <div class="space-y-8 font-alt text-[20px] font-normal leading-[1.8]">
                     <p>{{ __('site.request_samples.info.paragraph_one') }}</p>
                     <p>{{ __('site.request_samples.info.paragraph_two') }}</p>
                 </div>

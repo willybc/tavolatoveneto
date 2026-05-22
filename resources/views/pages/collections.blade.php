@@ -80,7 +80,7 @@
                     {!! nl2br(e($localized($collectionPage->story_headline))) !!}
                 </h2>
 
-                <p class="font-alt text-[22px] leading-[1.7] sm:text-[25px] sm:leading-[2]">
+                <p class="font-alt text-[20px] leading-[1.7]">
                     {!! nl2br(e($localized($collectionPage->story_paragraph_one))) !!}
                 </p>
             </div>
@@ -117,7 +117,7 @@
         </div>
 
         <div class="flex min-w-0 flex-col gap-20 px-6 py-20 md:px-12 lg:min-h-[1092px] lg:pl-[80px] lg:pr-0 lg:py-[150px]">
-            <p class="w-full font-alt text-[22px] leading-[1.7] text-surface-tertiary sm:text-[25px] sm:leading-[2]">
+            <p class="w-full font-alt text-[20px] font-normal leading-[1.7] text-surface-tertiary">
                 {{ $localized($collectionPage->finish_body) }}
             </p>
 

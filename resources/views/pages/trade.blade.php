@@ -91,7 +91,7 @@
             </div>
 
             <div class="lg:px-20">
-                <div class="max-w-[593px] space-y-10 font-alt text-[22px] font-normal leading-[1.9] text-surface-dark sm:text-[24px] sm:leading-[2] lg:text-[25px] lg:leading-[2]">
+                <div class="max-w-[593px] space-y-10 font-alt text-[20px] font-normal leading-[1.9] text-surface-dark">
                     @foreach ($tradeStoryParagraphsData as $paragraph)
                         <p class="whitespace-pre-line">{{ $paragraph }}</p>
                     @endforeach
@@ -145,7 +145,7 @@
                     <span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{{ data_get($tradeAccess?->headline_suffix, $locale) }}
                 </h2>
 
-                <div class="space-y-8 font-alt text-[22px] font-normal leading-[1.6] text-surface-tertiary sm:text-[24px] lg:text-[25px] lg:leading-[1.4]">
+                <div class="space-y-8 font-alt text-[20px] font-normal leading-[1.6] text-surface-tertiary">
                     @foreach ([data_get($tradeAccess?->paragraph_one, $locale), data_get($tradeAccess?->paragraph_two, $locale)] as $paragraph)
                         <p>{{ $paragraph }}</p>
                     @endforeach
@@ -162,11 +162,11 @@
                 <div class="flex flex-col">
                     @foreach ($tradeOfferItemsData as $item)
                         <div class="border-t border-surface-dark/20 py-10 lg:py-[50px]">
-                            <p class="font-alt text-[22px] uppercase leading-[1.3] text-accent-deep sm:text-[24px] lg:text-[25px]">
+                            <p class="font-alt text-[20px] font-normal uppercase leading-[1.3] text-accent-deep">
                                 {{ '— '.$item['title'] }}
                             </p>
 
-                            <p class="mt-5 font-alt text-[22px] leading-[1.6] text-surface-dark sm:text-[24px] lg:text-[25px] lg:leading-[2]">
+                            <p class="mt-5 font-alt text-[20px] font-normal leading-[1.6] text-surface-dark">
                                 {{ $item['body'] }}
                             </p>
                         </div>

@@ -77,7 +77,7 @@
                     {!! $localized($collection->detail_headline) !!}
                 </h2>
 
-                <div class="whitespace-pre-line font-alt text-[22px] leading-[1.6] sm:text-[25px] sm:leading-[1.4]">
+                <div class="whitespace-pre-line font-alt text-[20px] leading-[1.6] sm:text-[25px] sm:leading-[1.4]">
                     {{ $localized($collection->detail_body) }}
                 </div>
 
@@ -101,7 +101,7 @@
                             <p class="font-alt text-base uppercase leading-none text-accent-deep">
                                 {{ $localized($specification->label) }}
                             </p>
-                            <p class="mt-5 font-alt text-[22px] leading-[1.5] {{ $specValueClass }} sm:text-[25px] sm:leading-[2]">
+                            <p class="mt-5 font-alt text-[20px] leading-[1.5] {{ $specValueClass }} sm:text-[25px] sm:leading-[2]">
                                 {{ $localized($specification->value) }}
                             </p>
                         </div>

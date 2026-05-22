@@ -47,7 +47,7 @@
                     {{ data_get($contactPage?->info_headline, $locale) ?: __('site.contact.info.headline') }}
                 </h1>
 
-                <div class="space-y-8 font-alt text-[18px] leading-[1.8] sm:text-[20px] lg:text-[25px] lg:leading-[2]">
+                <div class="space-y-8 font-alt text-[20px] font-normal leading-[1.8]">
                     @foreach ($infoParagraphs as $paragraph)
                         <p>{{ $paragraph }}</p>
                     @endforeach

@@ -18,7 +18,7 @@
                     <span>{{ data_get($finish?->headline_rest, $locale) }}</span>
                 </h2>
 
-                <div class="font-alt text-[22px] leading-[1.7] md:text-[25px] md:leading-[2]">
+                <div class="font-alt text-[20px] leading-[1.7]">
                     {!! nl2br(e(data_get($finish?->body, $locale))) !!}
                 </div>
             </div>
@@ -30,7 +30,7 @@
                     {{ data_get($finish?->process_headline, $locale) }}
                 </h3>
 
-                <div class="font-alt text-[22px] leading-[1.7] md:text-[25px] md:leading-[2]">
+                <div class="font-alt text-[20px] leading-[1.7]">
                     {!! nl2br(e(data_get($finish?->process_body, $locale))) !!}
                 </div>
             </div>

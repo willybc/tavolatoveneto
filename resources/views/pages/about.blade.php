@@ -85,7 +85,7 @@
             </div>
 
             <div class="lg:px-20">
-                <div class="max-w-[560px] space-y-10 font-alt text-[22px] font-normal leading-[1.9] text-surface-dark sm:text-[24px] sm:leading-[2] lg:text-[25px] lg:leading-[2]">
+                <div class="max-w-[560px] space-y-10 font-alt text-[20px] font-normal leading-[1.9] text-surface-dark sm:text-[24px] sm:leading-[2] lg:text-[25px] lg:leading-[2]">
                     @foreach ($storyParagraphs as $paragraph)
                         <p class="whitespace-pre-line">{{ $paragraph }}</p>
                     @endforeach
