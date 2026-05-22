@@ -34,7 +34,7 @@
                             x-on:click="open = ! open"
                             x-bind:aria-expanded="open.toString()"
                         >
-                            <span class="min-w-0 flex-1 font-alt text-[20px] font-normal uppercase leading-[1.4] transition-opacity duration-200 group-hover:opacity-75 {{ $questionColor }} lg:text-[25px]">
+                            <span class="min-w-0 flex-1 font-alt text-[20px] font-normal uppercase leading-[1.4] transition-opacity duration-200 group-hover:opacity-75 {{ $questionColor }}">
                                 {{ $item['question'] }}
                             </span>
                             <span class="relative block h-5 w-6 shrink-0 transition-opacity duration-200 group-hover:opacity-75" aria-hidden="true">
