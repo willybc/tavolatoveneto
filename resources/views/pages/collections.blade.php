@@ -54,7 +54,7 @@
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
-            <h1 class="max-w-[620px] font-serif text-[58px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[100px] lg:leading-none">
+            <h1 class="max-w-[620px] font-serif text-[58px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[85px] lg:leading-none">
                 {!! nl2br(e($localized($collectionPage->hero_title))) !!}
             </h1>
 
@@ -80,7 +80,7 @@
                     {!! nl2br(e($localized($collectionPage->story_headline))) !!}
                 </h2>
 
-                <p class="font-alt text-[20px] leading-[1.7]">
+                <p class="font-alt text-[20px] leading-[1.7] lg:text-right">
                     {!! nl2br(e($localized($collectionPage->story_paragraph_one))) !!}
                 </p>
             </div>

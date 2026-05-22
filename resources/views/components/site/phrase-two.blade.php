@@ -12,7 +12,7 @@
             </p>
 
             <div class="flex flex-col gap-10 justify-between lg:flex-row lg:items-end lg:gap-[10px]">
-                <h2 class="w-full font-serif text-[64px] font-medium leading-[0.94] tracking-normal text-surface-dark sm:text-[82px] lg:max-w-[766px] lg:text-[100px] lg:leading-[1]">{{ data_get($phrase?->headline_first, $locale) }}<br>{{ data_get($phrase?->headline_second, $locale) }}<br>{{ data_get($phrase?->headline_third_prefix, $locale) }} <span class="italic text-accent-deep">{{ data_get($phrase?->highlight_text, $locale) }}</span>.</h2>
+                <h2 class="w-full font-serif text-[64px] font-medium leading-[0.94] tracking-normal text-surface-dark sm:text-[82px] lg:max-w-[766px] lg:text-[85px] lg:leading-[1]">{{ data_get($phrase?->headline_first, $locale) }}<br>{{ data_get($phrase?->headline_second, $locale) }}<br>{{ data_get($phrase?->headline_third_prefix, $locale) }} <span class="italic text-accent-deep">{{ data_get($phrase?->highlight_text, $locale) }}</span>.</h2>
 
                 <div class="font-alt text-left text-[16px] font-normal uppercase leading-normal tracking-[0.15em] text-surface-dark sm:text-right lg:w-[504px] lg:shrink-0">
                     <p class="font-medium">{{ data_get($phrase?->note_first, $locale) }}</p>

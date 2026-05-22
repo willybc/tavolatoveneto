@@ -62,7 +62,7 @@
                     {{ data_get($tradeHero?->eyebrow, $locale) }}
                 </p>
 
-                <h1 class="mt-5 font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[100px] lg:leading-[1]">
+                <h1 class="mt-5 font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[85px] lg:leading-[1]">
                     {{ data_get($tradeHero?->headline_line_one, $locale) }}<br>
                     {{ data_get($tradeHero?->headline_line_two, $locale) }}<br>
                     {{ data_get($tradeHero?->headline_line_three, $locale) }}<br>
@@ -82,7 +82,7 @@
         <div class="mx-auto grid w-full max-w-[1440px] gap-16 lg:grid-cols-2 lg:gap-0">
             <div class="lg:px-20">
                 <div class="max-w-[593px]">
-                    <h2 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-dark sm:text-[72px] lg:text-[95px] lg:leading-[0.95]">
+                    <h2 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-dark sm:text-[72px] lg:text-[85px] lg:leading-[0.95]">
                         <span class="block whitespace-nowrap">{{ data_get($tradeStory?->headline_line_one, $locale) }}</span>
                         <span class="block whitespace-nowrap">{{ data_get($tradeStory?->headline_line_two, $locale) }}</span>
                         <span class="block whitespace-nowrap">{{ data_get($tradeStory?->headline_line_three, $locale) }}</span>
@@ -140,7 +140,7 @@
                     {{ data_get($tradeAccess?->eyebrow, $locale) }}
                 </p>
 
-                <h2 class="w-full font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[72px] xl:text-[100px] xl:leading-[1]">
+                <h2 class="w-full font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[72px] xl:text-[85px] xl:leading-[1]">
                     {{ data_get($tradeAccess?->headline_prefix, $locale) }}
                     <span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{{ data_get($tradeAccess?->headline_suffix, $locale) }}
                 </h2>
@@ -212,7 +212,7 @@
 
             <div class="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
                 <div class="max-w-[720px]">
-                    <h2 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-dark sm:text-[72px] lg:text-[100px] lg:leading-[1]">
+                    <h2 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-dark sm:text-[72px] lg:text-[85px] lg:leading-[1]">
                         {{ data_get($tradeClosing?->headline_line_one, $locale) }}<br>
                         {{ data_get($tradeClosing?->headline_line_two, $locale) }}<br>
                         {{ data_get($tradeClosing?->headline_prefix, $locale) }}

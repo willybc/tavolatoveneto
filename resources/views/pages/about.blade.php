@@ -52,7 +52,7 @@
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-end gap-16 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-[620px]">
-                <h1 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[100px] lg:leading-[1]">
+                <h1 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[85px] lg:leading-[1]">
                     {{ data_get($aboutHero?->headline_line_one, $locale) }}<br>
                     {{ data_get($aboutHero?->headline_line_two, $locale) }}<br>
                     {{ data_get($aboutHero?->headline_line_three, $locale) }}
@@ -75,7 +75,7 @@
                         {{ data_get($aboutStory?->eyebrow, $locale) }}
                     </p>
 
-                    <h2 class="mt-[50px] font-serif text-[56px] font-medium leading-[0.92] text-surface-dark sm:text-[72px] lg:text-[95px] lg:leading-[0.95]">
+                    <h2 class="mt-[50px] font-serif text-[56px] font-medium leading-[0.92] text-surface-dark sm:text-[72px] lg:text-[85px] lg:leading-[0.95]">
                         {{ data_get($aboutStory?->headline_line_one, $locale) }}<br>
                         {{ data_get($aboutStory?->headline_line_two, $locale) }}<br>
                         {{ data_get($aboutStory?->headline_line_three, $locale) }}<br>
@@ -85,7 +85,7 @@
             </div>
 
             <div class="lg:px-20">
-                <div class="max-w-[560px] space-y-10 font-alt text-[20px] font-normal leading-[1.9] text-surface-dark sm:text-[24px] sm:leading-[2] lg:text-[25px] lg:leading-[2]">
+                <div class="max-w-[560px] space-y-10 font-alt text-[20px] font-normal leading-[1.9] text-surface-dark">
                     @foreach ($storyParagraphs as $paragraph)
                         <p class="whitespace-pre-line">{{ $paragraph }}</p>
                     @endforeach

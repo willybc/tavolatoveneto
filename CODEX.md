@@ -302,10 +302,10 @@ At the `lg` breakpoint (1024px–1279px), each column is approximately 392–510
 
 ```blade
 {{-- Wrong: overflows narrow columns at lg --}}
-<h2 class="... lg:text-[100px] lg:leading-[1]">
+<h2 class="... lg:text-[85px] lg:leading-[1]">
 
 {{-- Correct: 76px at lg (matches sm), 100px only from xl --}}
-<h2 class="... sm:text-[76px] xl:text-[100px] xl:leading-[1]">
+<h2 class="... sm:text-[76px] xl:text-[85px] xl:leading-[1]">
 ```
 
 **Do not** use `lg:whitespace-nowrap` on text inside these columns. The columns change width across breakpoints and whitespace-nowrap will cause text to overflow the column and trigger a horizontal scrollbar.
@@ -317,12 +317,12 @@ Every section listed below has been updated to use the pattern above. When editi
 | File | Section description | Colors (left → right) | Notes |
 |---|---|---|---|
 | `resources/views/components/site/finish.blade.php` | Home — "The Finish" | secondary → dark | h2 `xl:text-[85px]` |
-| `resources/views/components/site/trade-access.blade.php` | Home — "Trade Access" | dark → secondary | h2 `xl:text-[100px]`; removed `lg:whitespace-nowrap` from list items |
-| `resources/views/pages/trade.blade.php` | Trade page — access split | dark → secondary | h2 `xl:text-[100px]` |
+| `resources/views/components/site/trade-access.blade.php` | Home — "Trade Access" | dark → secondary | h2 `xl:text-[85px]`; removed `lg:whitespace-nowrap` from list items |
+| `resources/views/pages/trade.blade.php` | Trade page — access split | dark → secondary | h2 `xl:text-[85px]` |
 | `resources/views/pages/contact.blade.php` | Contact — info + form | secondary → dark | h1 `xl:text-[85px]` |
 | `resources/views/pages/request-samples.blade.php` | Request Samples — info + form | secondary → dark | h1 `xl:text-[85px]` |
 | `resources/views/pages/collections.blade.php` | Collections index — finish specs | dark → dark (same color, no gradient) | h2 `xl:text-[85px]`; no gradient needed |
-| `resources/views/pages/collections/show.blade.php` | Collection show — detail + specs | dynamic via `$gradientClass` / `$inverted` | h2 `xl:text-[100px]`; gradient from PHP `$gradientClass` variable |
+| `resources/views/pages/collections/show.blade.php` | Collection show — detail + specs | dynamic via `$gradientClass` / `$inverted` | h2 `xl:text-[85px]`; gradient from PHP `$gradientClass` variable |
 
 ### Full-Bleed Background Image Sections with Centered Content
 

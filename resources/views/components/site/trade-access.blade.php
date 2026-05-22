@@ -12,7 +12,7 @@
                 {{ data_get($tradeAccess?->eyebrow, $locale) }}
             </p>
 
-            <h2 class="w-full font-serif text-[64px] font-medium leading-[1] tracking-normal sm:text-[82px] xl:text-[100px]">
+            <h2 class="w-full font-serif text-[64px] font-medium leading-[1] tracking-normal sm:text-[82px] xl:text-[85px]">
                 {{ data_get($tradeAccess?->headline_prefix, $locale) }}
                 <span class="italic text-accent-deep">{{ data_get($tradeAccess?->headline_emphasis, $locale) }}</span>{{ data_get($tradeAccess?->headline_suffix, $locale) }}
             </h2>

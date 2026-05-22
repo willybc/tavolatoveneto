@@ -45,7 +45,7 @@
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
-            <h1 class="max-w-[620px] font-serif text-[58px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[100px] lg:leading-none">
+            <h1 class="max-w-[620px] font-serif text-[58px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[85px] lg:leading-none">
                 {!! nl2br(e($localized($collectionPage->hero_title))) !!}
             </h1>
 
@@ -73,11 +73,11 @@
                     {{ $localized($collection->detail_eyebrow) }}
                 </p>
 
-                <h2 class="font-serif text-[58px] font-medium leading-[0.95] {{ $headlineTextClass }} sm:text-[76px] xl:text-[100px] xl:leading-[1]">
+                <h2 class="font-serif text-[58px] font-medium leading-[0.95] {{ $headlineTextClass }} sm:text-[76px] xl:text-[85px] xl:leading-[1]">
                     {!! $localized($collection->detail_headline) !!}
                 </h2>
 
-                <div class="whitespace-pre-line font-alt text-[20px] leading-[1.6] sm:text-[25px] sm:leading-[1.4]">
+                <div class="whitespace-pre-line font-alt text-[20px] font-normal leading-[1.6]">
                     {{ $localized($collection->detail_body) }}
                 </div>
 
@@ -98,10 +98,10 @@
                 <div>
                     @foreach ($collection->specifications as $specification)
                         <div class="border-t {{ $specBorderClass }} py-10 lg:py-[50px]">
-                            <p class="font-alt text-base uppercase leading-none text-accent-deep">
+                            <p class="font-alt text-[20px] font-normal uppercase leading-none text-accent-deep">
                                 {{ $localized($specification->label) }}
                             </p>
-                            <p class="mt-5 font-alt text-[20px] leading-[1.5] {{ $specValueClass }} sm:text-[25px] sm:leading-[2]">
+                            <p class="mt-5 font-alt text-[20px] font-normal leading-[1.5] {{ $specValueClass }}">
                                 {{ $localized($specification->value) }}
                             </p>
                         </div>
