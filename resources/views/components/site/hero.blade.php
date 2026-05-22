@@ -19,7 +19,7 @@
         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-surface-dark/20 to-transparent"></div>
     </div>
 
-    <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-end gap-16 lg:flex-row lg:items-end lg:justify-between">
+    <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-[499px]">
             <p class="font-alt text-base uppercase leading-none tracking-[0.15em]">
                 {{ data_get($hero?->eyebrow, $locale) }}

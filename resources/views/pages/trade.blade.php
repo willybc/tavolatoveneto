@@ -56,7 +56,7 @@
             >
         </div>
 
-        <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-end gap-16 lg:flex-row lg:items-end lg:justify-between">
+        <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-[830px]">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-tertiary">
                     {{ data_get($tradeHero?->eyebrow, $locale) }}

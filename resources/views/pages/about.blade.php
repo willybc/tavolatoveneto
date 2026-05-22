@@ -50,7 +50,7 @@
             >
         </div>
 
-        <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-end gap-16 lg:flex-row lg:items-end lg:justify-between">
+        <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-[620px]">
                 <h1 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[85px] lg:leading-[1]">
                     {{ data_get($aboutHero?->headline_line_one, $locale) }}<br>
