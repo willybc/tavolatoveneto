@@ -61,6 +61,24 @@ document.addEventListener('DOMContentLoaded', () => {
             thumbnail.addEventListener('click', () => { showSlide(index); resetAutoPlay(); });
         });
 
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+            if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                showSlide(deltaX < 0 ? current + 1 : current - 1);
+                resetAutoPlay();
+            }
+        }, { passive: true });
+
         startAutoPlay();
 
 

@@ -19,18 +19,22 @@ class CollectionPageGalleryItemSeeder extends Seeder
         $items = [
             10 => [
                 'image_path' => 'images/collections/page-gallery/1920x1000_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
+                'mobile_image_path' => 'images/collections/page-gallery/700x700_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
                 'thumbnail_image_path' => 'images/collections/page-gallery/900x900_carrousel_collections_all_1_luxury-wood-flooring-collections.webp',
             ],
             20 => [
                 'image_path' => 'images/collections/page-gallery/1920x1000_carrousel_collections_all_2_italian-wood-flooring-systems.webp',
+                'mobile_image_path' => 'images/collections/page-gallery/700x700_carrousel_collections_all_2_italian-wood-flooring-systems.webp',
                 'thumbnail_image_path' => 'images/collections/page-gallery/900x900_carrousel_collections_all_2_italian-wood-flooring-systems.webp',
             ],
             30 => [
                 'image_path' => 'images/collections/page-gallery/1920x1000_carrousel_collections_all_3_same-batch-wood-surfaces.webp',
+                'mobile_image_path' => 'images/collections/page-gallery/700x700_carrousel_collections_all_3_same-batch-wood-surfaces.webp',
                 'thumbnail_image_path' => 'images/collections/page-gallery/900x900_carrousel_collections_all_3_same-batch-wood-surfaces.webp',
             ],
             40 => [
                 'image_path' => 'images/collections/page-gallery/1920x1000_carrousel_collections_all_4_architectural-specification-flooring.webp',
+                'mobile_image_path' => 'images/collections/page-gallery/700x700_carrousel_collections_all_4_architectural-specification-flooring.webp',
                 'thumbnail_image_path' => 'images/collections/page-gallery/900x900_carrousel_collections_all_4_architectural-specification-flooring.webp',
             ],
         ];

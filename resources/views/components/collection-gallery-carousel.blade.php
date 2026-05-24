@@ -18,6 +18,7 @@
 
             return [
                 'slide_src' => \App\Support\PublicImage::url($image->image_path, 'images/collections/page-gallery/1920x1000_carrousel_collections_all_1_luxury-wood-flooring-collections.webp'),
+                'mobile_slide_src' => \App\Support\PublicImage::url($image->mobile_image_path ?: null, 'images/collections/page-gallery/700x700_carrousel_collections_all_1_luxury-wood-flooring-collections.webp'),
                 'thumbnail_src' => \App\Support\PublicImage::url($image->thumbnail_image_path ?: $image->image_path, 'images/collections/page-gallery/900x900_carrousel_collections_all_1_luxury-wood-flooring-collections.webp'),
                 'alt' => $localized($image->alt_text),
             ];
@@ -32,12 +33,16 @@
     <section class="bg-surface-dark" data-collection-carousel>
         <div class="group relative h-[560px] overflow-hidden md:h-[800px]">
             @foreach ($slides as $slide)
-                <img
-                    src="{{ $slide['slide_src'] }}"
-                    alt="{{ $slide['alt'] }}"
-                    class="{{ $loop->first ? 'opacity-100' : 'opacity-0' }} absolute inset-0 size-full object-cover object-center transition-opacity duration-700"
-                    data-carousel-slide
-                >
+                <picture class="{{ $loop->first ? 'opacity-100' : 'opacity-0' }} absolute inset-0 size-full transition-opacity duration-700" data-carousel-slide>
+                    @if ($slide['mobile_slide_src'])
+                        <source media="(max-width: 767px)" srcset="{{ $slide['mobile_slide_src'] }}">
+                    @endif
+                    <img
+                        src="{{ $slide['slide_src'] }}"
+                        alt="{{ $slide['alt'] }}"
+                        class="size-full object-cover object-center"
+                    >
+                </picture>
             @endforeach
 
             @if ($slides->count() > 1)

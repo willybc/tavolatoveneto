@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['collection_page_id', 'image_path', 'thumbnail_image_path', 'alt_text', 'sort_order', 'is_visible'])]
+#[Fillable(['collection_page_id', 'image_path', 'mobile_image_path', 'thumbnail_image_path', 'alt_text', 'sort_order', 'is_visible'])]
 class CollectionPageGalleryItem extends Model
 {
     public function page(): BelongsTo

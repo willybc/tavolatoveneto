@@ -54,7 +54,7 @@ class CollectionGalleryItemResource extends Resource
                             ->content(fn (?CollectionGalleryItem $record): HtmlString => static::imagePreview($record?->image_path, 'images/collections/page-gallery/1920x1000_carrousel_collections_wideplanks_1_wide-plank-european-oak-flooring.webp'))
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
-                            ->label('Slide image')
+                            ->label('Slide image (desktop — 1920×1000)')
                             ->disk('public')
                             ->directory('collections/gallery')
                             ->visibility('public')
@@ -66,6 +66,24 @@ class CollectionGalleryItemResource extends Resource
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                             ->maxSize(8192)
                             ->required(fn (?CollectionGalleryItem $record): bool => blank($record?->image_path))
+                            ->dehydrated(fn ($state): bool => filled($state))
+                            ->columnSpanFull(),
+                        Placeholder::make('current_mobile_image')
+                            ->label('Current mobile slide image')
+                            ->content(fn (?CollectionGalleryItem $record): HtmlString => static::imagePreview($record?->mobile_image_path, 'images/collections/page-gallery/1280x800_carrousel_collections_wideplanks_1_wide-plank-european-oak-flooring.webp'))
+                            ->columnSpanFull(),
+                        FileUpload::make('mobile_image_path')
+                            ->label('Slide image (mobile — 700×700)')
+                            ->disk('public')
+                            ->directory('collections/gallery')
+                            ->visibility('public')
+                            ->image()
+                            ->imagePreviewHeight('220')
+                            ->previewable()
+                            ->openable()
+                            ->downloadable()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                            ->maxSize(8192)
                             ->dehydrated(fn ($state): bool => filled($state))
                             ->columnSpanFull(),
                         Placeholder::make('current_thumbnail_image')
