@@ -523,7 +523,7 @@ return [
         'contact' => [
             'heading' => 'Contatti',
             'phone' => '+1 239-961-0985',
-            'email' => 'hello@tavolatoveneto.com',
+            'email' => 'info@tavolatoveneto.com',
         ],
         'applications' => [
             'heading' => 'Applicazioni',

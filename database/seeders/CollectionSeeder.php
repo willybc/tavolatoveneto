@@ -142,9 +142,9 @@ class CollectionSeeder extends Seeder
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '04 — Stairs & Treads', 'it' => '04 — Scale e Gradini', 'ru' => '04 — Лестницы и ступени'],
                 'detail_headline' => [
-                    'en' => "Every transition.\n<span class=\"font-semibold italic text-accent-deep\">Same material.</span>",
-                    'it' => "Ogni transizione.\n<span class=\"font-semibold italic text-accent-deep\">Stesso materiale.</span>",
-                    'ru' => "Каждый переход.\n<span class=\"font-semibold italic text-accent-deep\">Тот же материал.</span>",
+                    'en' => "Every transition.<br>\n<span class=\"font-semibold italic text-accent-deep\">Same material.</span>",
+                    'it' => "Ogni transizione.<br>\n<span class=\"font-semibold italic text-accent-deep\">Stesso materiale.</span>",
+                    'ru' => "Каждый переход.<br>\n<span class=\"font-semibold italic text-accent-deep\">Тот же материал.</span>",
                 ],
                 'detail_body' => [
                     'en' => "Treads, risers, and transition profiles produced from the same batch as the floor.\n\nContinuity carried through every transition — with precision-milled components for exact fit and structural stability.",
@@ -164,9 +164,9 @@ class CollectionSeeder extends Seeder
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '05 — White Oak Series', 'it' => '05 — Serie Rovere Bianco', 'ru' => '05 — Серия Белого Дуба'],
                 'detail_headline' => [
-                    'en' => "Different tones.\n<span class=\"font-semibold italic text-accent-deep\">One process.</span>",
-                    'it' => "Toni diversi.\n<span class=\"font-semibold italic text-accent-deep\">Un processo.</span>",
-                    'ru' => "Разные тона.\n<span class=\"font-semibold italic text-accent-deep\">Один процесс.</span>",
+                    'en' => "Different tones.<br>\n<span class=\"font-semibold italic text-accent-deep\">One process.</span>",
+                    'it' => "Toni diversi.<br>\n<span class=\"font-semibold italic text-accent-deep\">Un processo.</span>",
+                    'ru' => "Разные тона.<br>\n<span class=\"font-semibold italic text-accent-deep\">Один процесс.</span>",
                 ],
                 'detail_body' => [
                     'en' => "A curated palette of finishes — from the most natural expression to deeper architectural tones.\n\nEach finish is produced through the same naturally dried process and available across all surface types.",

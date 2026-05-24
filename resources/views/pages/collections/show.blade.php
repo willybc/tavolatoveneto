@@ -169,7 +169,7 @@
                 class="absolute inset-0 size-full object-cover object-center"
             >
 
-            <div class="relative mx-auto flex w-full max-w-[1280px] flex-col gap-[10px] lg:flex-row lg:items-end">
+            <div class="relative mx-auto flex w-full max-w-[1280px] flex-col gap-14 lg:flex-row lg:items-end lg:gap-[10px]">
                 <blockquote class="w-full font-serif text-[35px] font-medium leading-[50px] lg:flex-1">
                     {{ $localized($collection->quote_text) }}
                 </blockquote>

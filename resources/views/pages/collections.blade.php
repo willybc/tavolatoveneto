@@ -75,7 +75,7 @@
     <x-collection-nav :collections="$collections" active="all" />
     <section id="collections-grid" class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:pb-[150px] lg:pt-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-16 lg:gap-[80px]">
-            <div class="grid gap-10 lg:grid-cols-[593px_560px] lg:items-start lg:justify-between">
+            <div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:justify-between">
                 <h2 class="font-serif text-[52px] font-medium leading-[0.95] sm:text-[65px]">
                     {!! nl2br(e($localized($collectionPage->story_headline))) !!}
                 </h2>

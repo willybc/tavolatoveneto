@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let current = 0;
+        let autoPlayTimer = null;
 
         const showSlide = (activeIndex) => {
             current = (activeIndex + slides.length) % slides.length;
@@ -40,13 +41,27 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
+        const startAutoPlay = () => {
+            if (slides.length <= 1) {
+                return;
+            }
+            autoPlayTimer = setInterval(() => showSlide(current + 1), 6000);
+        };
+
+        const resetAutoPlay = () => {
+            clearInterval(autoPlayTimer);
+            startAutoPlay();
+        };
+
         dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => showSlide(index));
+            dot.addEventListener('click', () => { showSlide(index); resetAutoPlay(); });
         });
 
         thumbnails.forEach((thumbnail, index) => {
-            thumbnail.addEventListener('click', () => showSlide(index));
+            thumbnail.addEventListener('click', () => { showSlide(index); resetAutoPlay(); });
         });
+
+        startAutoPlay();
 
 
     });

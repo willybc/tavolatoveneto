@@ -30,25 +30,25 @@
                     >
                         <button
                             type="button"
-                            class="group flex w-full cursor-pointer items-center gap-4 py-[50px] text-left"
+                            class="group flex w-full cursor-pointer items-start gap-4 py-[50px] text-left md:items-center"
                             x-on:click="open = ! open"
                             x-bind:aria-expanded="open.toString()"
                         >
                             <span class="min-w-0 flex-1 font-alt text-[20px] font-normal uppercase leading-[1.4] transition-opacity duration-200 group-hover:opacity-75 {{ $questionColor }}">
                                 {{ $item['question'] }}
                             </span>
-                            <span class="relative block h-5 w-6 shrink-0 transition-opacity duration-200 group-hover:opacity-75" aria-hidden="true">
+                            <span class="relative mt-1 block h-3.5 w-4 shrink-0 transition-opacity duration-200 group-hover:opacity-75 md:mt-0 md:h-5 md:w-6" aria-hidden="true">
                                 <img
                                     src="{{ asset('images/icons/faq-xmark.svg') }}"
                                     alt=""
                                     x-show="open"
-                                    class="absolute inset-0 h-5 w-6"
+                                    class="absolute inset-0 h-3.5 w-4 md:h-5 md:w-6"
                                 >
                                 <img
                                     src="{{ asset('images/icons/faq-chevron-down.svg') }}"
                                     alt=""
                                     x-show="! open"
-                                    class="absolute left-0 top-1/2 h-[14px] w-6 -translate-y-1/2"
+                                    class="absolute left-0 top-1/2 h-[10px] w-4 -translate-y-1/2 md:h-[14px] md:w-6"
                                 >
                             </span>
                         </button>

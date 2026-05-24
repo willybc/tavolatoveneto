@@ -141,7 +141,7 @@ class SiteSettingResource extends Resource
                     ->searchable(),
                 TextColumn::make('contact_email')
                     ->label('Email')
-                    ->placeholder('hello@tavolatoveneto.com'),
+                    ->placeholder('info@tavolatoveneto.com'),
                 TextColumn::make('updated_at')
                     ->label('Updated')
                     ->dateTime()

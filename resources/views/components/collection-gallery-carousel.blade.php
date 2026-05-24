@@ -57,7 +57,7 @@
         </div>
 
         @if ($thumbnails->isNotEmpty())
-            <div class="grid gap-2.5 border-t border-surface bg-surface pt-2.5 md:grid-cols-4">
+            <div class="hidden gap-2.5 border-t border-surface bg-surface pt-2.5 md:grid md:grid-cols-4">
                 @foreach ($thumbnails as $thumbnail)
                     <button
                         type="button"
