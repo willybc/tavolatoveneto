@@ -21,7 +21,7 @@ class SiteSettingSeeder extends Seeder
                 'ru' => 'Итальянские деревянные поверхности для премиальных интерьеров, созданные для дизайнеров, архитекторов, строителей и долгосрочной стабильности материала.',
             ],
             'contact_phone' => '+1 239-961-0985',
-            'contact_email' => 'info@tavolatoveneto.com',
+            'contact_email' => 'INFO@TAVOLATOVENETO.COM',
             'inquiry_mail_enabled' => false,
             'inquiry_mail_to' => null,
             'copyright' => [
