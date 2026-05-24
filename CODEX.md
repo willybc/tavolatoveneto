@@ -239,6 +239,32 @@ Do not let an administrator change an `intro` block into a `closing` block. That
 
 ## Layout Alignment Rules
 
+### Vertical Section Padding — Standard Rule
+
+All public page sections must use the same vertical padding scale:
+
+- Mobile / Tablet (`< lg`): `py-24` (96 px)
+- Desktop (`lg`+): `lg:py-[150px]` (150 px)
+
+The correct pattern is:
+
+```blade
+<section class="bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
+```
+
+For split-panel column divs, apply the same values to each column:
+
+```blade
+<div class="min-w-0 bg-surface-secondary px-6 py-24 md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
+<div class="min-w-0 bg-surface-dark px-6 py-24 md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
+```
+
+**Do not** use `py-20` (80 px) for section-level vertical padding — it creates inconsistent spacing between sections. `py-20` is only acceptable for internal elements (cards, list items, etc.), never for the outer section or split-panel column.
+
+**Do not** use `sm:py-24` as an intermediate step — the breakpoint should be `md:` for horizontal padding and vertical padding has no intermediate step (goes from `py-24` directly to `lg:py-[150px]`).
+
+---
+
 ### Padding vs. mx-auto
 
 Sections on public pages use `px-` classes on the `<section>` element to define the left/right padding (typically `lg:px-20` for 80 px or `lg:px-[65px]`).
@@ -310,17 +336,29 @@ At the `lg` breakpoint (1024px–1279px), each column is approximately 392–510
 
 **Do not** use `lg:whitespace-nowrap` on text inside these columns. The columns change width across breakpoints and whitespace-nowrap will cause text to overflow the column and trigger a horizontal scrollbar.
 
+**Do not** add `lg:min-h-[*]` to split panel column divs. CSS grid already stretches both columns to the height of the tallest one via `align-items: stretch`. Adding a `min-h` forces an artificial minimum height that makes the shorter panel taller than its content, creating unequal visual padding. The height must be determined solely by content + `lg:py-[150px]`.
+
+```blade
+{{-- Wrong: forces artificial height, causes unequal top/bottom visual padding --}}
+<div class="min-w-0 bg-surface-secondary px-6 py-24 md:px-12 lg:min-h-[900px] lg:pl-0 lg:pr-[80px] lg:py-[150px]">
+
+{{-- Correct: height driven by content + padding only --}}
+<div class="min-w-0 bg-surface-secondary px-6 py-24 md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
+```
+
+**Do not** use different `pt`/`pb` values between the two panels (e.g. `lg:pt-[220px]` on one and `lg:py-[150px]` on the other). Both panels must use `lg:py-[150px]` to guarantee equal visual spacing. Asymmetric padding forces the grid to stretch the shorter panel, producing the same visual imbalance as `min-h`.
+
 ### Sections Already Fixed (apply this pattern here)
 
-Every section listed below has been updated to use the pattern above. When editing any of these sections in the future, preserve the pattern — do not revert to a bare `grid` or `px-20` approach.
+Every section listed below has been updated to use the pattern above. When editing any of these sections in the future, preserve the pattern — do not revert to a bare `grid`, `px-20`, `lg:min-h-[*]` or asymmetric padding approach.
 
 | File | Section description | Colors (left → right) | Notes |
 |---|---|---|---|
-| `resources/views/components/site/finish.blade.php` | Home — "The Finish" | secondary → dark | h2 `xl:text-[85px]` |
-| `resources/views/components/site/trade-access.blade.php` | Home — "Trade Access" | dark → secondary | h2 `xl:text-[85px]`; removed `lg:whitespace-nowrap` from list items |
-| `resources/views/pages/trade.blade.php` | Trade page — access split | dark → secondary | h2 `xl:text-[85px]` |
-| `resources/views/pages/contact.blade.php` | Contact — info + form | secondary → dark | h1 `xl:text-[85px]` |
-| `resources/views/pages/request-samples.blade.php` | Request Samples — info + form | secondary → dark | h1 `xl:text-[85px]` |
+| `resources/views/components/site/finish.blade.php` | Home — "The Finish" | secondary → dark | h2 `xl:text-[85px]`; no `lg:min-h` on either panel |
+| `resources/views/components/site/trade-access.blade.php` | Home — "Trade Access" | dark → secondary | h2 `xl:text-[85px]`; no `lg:min-h`; removed `lg:whitespace-nowrap` from list items |
+| `resources/views/pages/trade.blade.php` | Trade page — access split | dark → secondary | h2 `xl:text-[85px]`; no `lg:min-h` on either panel |
+| `resources/views/pages/contact.blade.php` | Contact — info + form | secondary → dark | h1 `xl:text-[85px]`; no `lg:min-h` on either panel |
+| `resources/views/pages/request-samples.blade.php` | Request Samples — info + form | secondary → dark | h1 `xl:text-[85px]`; no `lg:min-h` on either panel |
 | `resources/views/pages/collections.blade.php` | Collections index — finish specs | dark → dark (same color, no gradient) | h2 `xl:text-[85px]`; no gradient needed |
 | `resources/views/pages/collections/show.blade.php` | Collection show — detail + specs | dynamic via `$gradientClass` / `$inverted` | h2 `xl:text-[85px]`; gradient from PHP `$gradientClass` variable |
 

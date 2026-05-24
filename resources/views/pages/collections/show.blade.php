@@ -67,7 +67,7 @@
 
     <section class="lg:px-[40px] xl:px-[65px] {{ $gradientClass }}">
         <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
-        <div class="{{ $leftPanelClass }} min-w-0 px-6 py-20 md:px-12 lg:min-h-[900px] lg:pl-0 lg:pr-[80px] lg:py-[150px]">
+        <div class="{{ $leftPanelClass }} min-w-0 px-6 py-24 md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
             <div class="flex w-full flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collection->detail_eyebrow) }}
@@ -89,7 +89,7 @@
             </div>
         </div>
 
-        <div class="{{ $rightPanelClass }} flex min-w-0 flex-col justify-center px-6 py-20 md:px-12 lg:min-h-[900px] lg:pl-[80px] lg:pr-0 lg:py-[150px]">
+        <div class="{{ $rightPanelClass }} flex min-w-0 flex-col justify-center px-6 py-24 md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
             <div class="flex w-full flex-col gap-16 lg:gap-20">
                 <p class="font-alt text-base uppercase leading-normal tracking-[0.15em]">
                     {{ $localized($collectionPage->specifications_eyebrow) }}
@@ -120,7 +120,7 @@
         $finishesGridCols = $finishCount <= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-5';
     @endphp
     @if ($finishCount > 0 || $localized($collection->finishes_headline) !== '')
-    <section class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+    <section class="bg-surface px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-16 lg:gap-20">
             <div class="flex flex-col gap-6">
                 <h2 class="font-serif text-[52px] font-semibold italic leading-none sm:text-[65px]">

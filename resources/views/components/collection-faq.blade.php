@@ -14,7 +14,7 @@
 @endphp
 
 @if ($faqItems->isNotEmpty())
-    <section class="{{ $background }} px-6 py-20 {{ $textColor }} md:px-12 lg:px-12 lg:py-[150px]">
+    <section class="{{ $background }} px-6 py-24 {{ $textColor }} md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10">
             @if ($heading !== '')
                 <h2 class="min-w-full font-serif text-[52px] font-semibold italic leading-[1] lg:text-[65px] lg:leading-[65px]">

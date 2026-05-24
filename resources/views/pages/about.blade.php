@@ -67,7 +67,7 @@
         </div>
     </section>
 
-    <section class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:px-0 lg:py-[150px]">
+    <section class="bg-surface-secondary px-6 py-24 text-surface-dark md:px-12 lg:px-0 lg:py-[150px]">
         <div class="mx-auto grid w-full max-w-[1440px] gap-16 lg:grid-cols-2 lg:gap-0">
             <div class="lg:px-20">
                 <div class="max-w-[560px]">
@@ -105,7 +105,7 @@
         </div>
     </section>
 
-    <section class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+    <section class="bg-surface px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-20 lg:gap-[80px]">
             <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                 {{ data_get($aboutSystem?->eyebrow, $locale) }}
@@ -137,7 +137,7 @@
         </div>
     </section>
 
-    <section class="bg-surface-tertiary px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+    <section class="bg-surface-tertiary px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-20 lg:gap-[80px]">
             <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                 {{ data_get($aboutProcess?->eyebrow, $locale) }}
@@ -163,7 +163,7 @@
         </div>
     </section>
 
-    <section class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+    <section class="bg-surface-secondary px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-20 lg:gap-[80px]">
             <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                 {{ data_get($aboutCertification?->eyebrow, $locale) }}

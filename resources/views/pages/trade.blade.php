@@ -78,7 +78,7 @@
         </div>
     </section>
 
-    <section class="bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:px-0 lg:py-[150px]">
+    <section class="bg-surface-secondary px-6 py-24 text-surface-dark md:px-12 lg:px-0 lg:py-[150px]">
         <div class="mx-auto grid w-full max-w-[1440px] gap-16 lg:grid-cols-2 lg:gap-0">
             <div class="lg:px-20">
                 <div class="max-w-[593px]">
@@ -100,7 +100,7 @@
         </div>
     </section>
 
-    <section class="bg-surface px-6 pb-20 pt-20 text-surface-dark md:px-12 lg:px-[65px] lg:pb-[150px] lg:pt-[150px]">
+    <section class="bg-surface px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-20 lg:gap-[80px]">
             <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                 {{ data_get($tradeSystem?->eyebrow, $locale) }}
@@ -134,7 +134,7 @@
 
     <section class="lg:px-[40px] xl:px-[65px] lg:[background:linear-gradient(to_right,var(--color-surface-dark)_50%,var(--color-surface-secondary)_50%)]">
         <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
-        <div class="min-w-0 bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
+        <div class="min-w-0 bg-surface-dark px-6 py-24 text-surface-tertiary md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
             <div class="flex w-full flex-col gap-20">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-tertiary">
                     {{ data_get($tradeAccess?->eyebrow, $locale) }}
@@ -152,7 +152,7 @@
             </div>
         </div>
 
-        <div class="flex min-w-0 flex-col justify-center bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
+        <div class="flex min-w-0 flex-col justify-center bg-surface-secondary px-6 py-24 text-surface-dark md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
             <div class="flex w-full flex-col gap-20">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                     {{ data_get($tradeAccess?->offer_eyebrow, $locale) }}
@@ -177,7 +177,7 @@
         </div>
     </section>
 
-    <section class="bg-surface-tertiary px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+    <section class="bg-surface-tertiary px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-20 lg:gap-[80px]">
             <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                 {{ data_get($tradeHowItWorks?->eyebrow, $locale) }}
@@ -203,7 +203,7 @@
         </div>
     </section>
 
-    <section class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+    <section class="bg-surface px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 lg:gap-5">
             <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em] text-surface-dark">
                 {{ data_get($tradeClosing?->eyebrow, $locale) }}

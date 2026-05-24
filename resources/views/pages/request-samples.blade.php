@@ -32,7 +32,7 @@
 
     <section class="lg:px-[40px] xl:px-[65px] lg:[background:linear-gradient(to_right,var(--color-surface-secondary)_50%,var(--color-surface-dark)_50%)]">
         <div class="mx-auto w-full max-w-[1280px] lg:grid lg:grid-cols-2">
-        <div class="min-w-0 bg-surface-secondary px-6 py-20 text-surface-dark md:px-12 lg:min-h-[1040px] lg:pl-0 lg:pr-[80px] lg:py-[150px]">
+        <div class="min-w-0 bg-surface-secondary px-6 py-24 text-surface-dark md:px-12 lg:pl-0 lg:pr-[80px] lg:py-[150px]">
             <div class="flex w-full flex-col gap-[50px]">
                 <p class="font-alt text-[16px] uppercase leading-none tracking-[0.15em]">
                     {{ __('site.request_samples.info.eyebrow') }}
@@ -58,7 +58,7 @@
             </div>
         </div>
 
-        <div class="min-w-0 bg-surface-dark px-6 py-20 text-surface-tertiary md:px-12 lg:min-h-[1040px] lg:pl-[80px] lg:pr-0 lg:py-[150px]">
+        <div class="min-w-0 bg-surface-dark px-6 py-24 text-surface-tertiary md:px-12 lg:pl-[80px] lg:pr-0 lg:py-[150px]">
             <form
                 method="POST"
                 action="{{ $formAction }}"
@@ -186,7 +186,7 @@
         </div>
     </section>
 
-    <section class="bg-surface px-6 py-20 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
+    <section class="bg-surface px-6 py-24 text-surface-dark md:px-12 lg:px-[65px] lg:py-[150px]">
         <div class="mx-auto grid w-full max-w-[1280px] gap-12 lg:grid-cols-3 lg:gap-0">
             @foreach ($summaryItemsData as $item)
                 <article class="flex flex-col gap-8 lg:min-h-[133px] lg:px-[50px] {{ ! $loop->first ? 'lg:border-l lg:border-surface-dark/20' : '' }}">

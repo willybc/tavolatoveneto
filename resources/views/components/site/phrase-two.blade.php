@@ -4,7 +4,7 @@
     $locale = app()->getLocale();
 @endphp
 
-<section class="bg-surface px-6 py-20 sm:px-10 sm:py-24 lg:px-[65px] lg:py-[150px]">
+<section class="bg-surface px-6 py-24 md:px-12 lg:px-[65px] lg:py-[150px]">
     <div class="mx-auto w-full max-w-[1280px]">
         <div class="flex w-full flex-col gap-5">
             <p class="font-alt text-[16px] font-normal uppercase leading-none tracking-[0.15em] text-surface-dark">
