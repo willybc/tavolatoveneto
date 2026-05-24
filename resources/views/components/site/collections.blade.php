@@ -37,7 +37,7 @@
     <div class="mx-auto w-full max-w-[1280px]">
         <div class="mb-16 flex items-center justify-between gap-8 font-alt text-base uppercase leading-none tracking-[0.15em] md:mb-20">
             <h2 class="text-surface-dark">{{ data_get($collection?->eyebrow, $locale) }}</h2>
-            <a href="{{ $collection?->cta_url ?: route('collections') }}" class="text-right text-accent-deep underline underline-offset-4 transition-colors hover:text-accent">
+            <a href="{{ $collection?->cta_url ?: route('collections') }}" class="hidden text-right text-accent-deep underline underline-offset-4 transition-colors hover:text-accent md:block">
                 {{ data_get($collection?->cta_label, $locale) }} &rarr;
             </a>
         </div>

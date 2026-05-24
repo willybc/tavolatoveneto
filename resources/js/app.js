@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const ring = thumbnail.querySelector('[data-carousel-thumbnail-ring]');
                 if (ring) {
                     ring.classList.toggle('ring-2', index === current);
+                    ring.classList.toggle('ring-accent-deep', index === current);
                     ring.classList.toggle('ring-accent-deep/0', index !== current);
                 }
             });
