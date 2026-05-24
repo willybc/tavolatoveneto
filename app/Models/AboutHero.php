@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['headline_line_one', 'headline_line_two', 'headline_line_three', 'body', 'image_path', 'is_visible'])]
+#[Fillable(['headline_line_one', 'headline_line_two', 'headline_line_three', 'body', 'image_path', 'mobile_image_path', 'is_visible'])]
 class AboutHero extends Model
 {
     protected function casts(): array

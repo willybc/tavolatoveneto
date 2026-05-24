@@ -46,11 +46,16 @@
 
     <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:min-h-[1100px] lg:px-[80px] lg:pb-[150px] lg:pt-0">
         <div class="absolute inset-0">
-            <img
-                src="{{ $heroImageUrl }}"
-                alt="{{ $localized($collectionPage->image_alt) }}"
-                class="absolute left-0 top-0 h-full w-full object-cover portada-hero"
-            >
+            <picture class="absolute inset-0 size-full">
+                @if ($collectionPage->mobile_hero_image_path)
+                    <source media="(max-width: 1023px)" srcset="{{ \App\Support\PublicImage::url($collectionPage->mobile_hero_image_path, '') }}">
+                @endif
+                <img
+                    src="{{ $heroImageUrl }}"
+                    alt="{{ $localized($collectionPage->image_alt) }}"
+                    class="absolute left-0 top-0 h-full w-full object-cover portada-hero"
+                >
+            </picture>
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">

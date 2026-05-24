@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['eyebrow', 'headline_prefix', 'headline_emphasis', 'headline_suffix', 'body', 'cta_label', 'cta_url', 'image_path', 'is_visible'])]
+#[Fillable(['eyebrow', 'headline_prefix', 'headline_emphasis', 'headline_suffix', 'body', 'cta_label', 'cta_url', 'image_path', 'mobile_image_path', 'is_visible'])]
 class HomeHero extends Model
 {
     protected function casts(): array

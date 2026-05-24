@@ -42,6 +42,7 @@ class HomeHeroSeeder extends Seeder
             ],
             'cta_url' => '/trade',
             'image_path' => 'images/home/1920x1200_home_naturally-dried-wood-flooring-naples.webp',
+            'mobile_image_path' => 'images/home/1200x1600_home_naturally-dried-wood-flooring-naples.webp',
             'is_visible' => true,
         ]);
     }

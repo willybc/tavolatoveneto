@@ -60,7 +60,7 @@ class CollectionPageContentResource extends Resource
                                             ->content(fn (?CollectionPage $record): HtmlString => static::imagePreview($record?->hero_image_path, 'images/collections/1800x2400_collection_luxury-wood-flooring-collections.webp'))
                                             ->columnSpanFull(),
                                         FileUpload::make('hero_image_path')
-                                            ->label('Hero image')
+                                            ->label('Hero image — desktop (1920×1200)')
                                             ->disk('public')
                                             ->directory('collections')
                                             ->visibility('public')
@@ -72,6 +72,24 @@ class CollectionPageContentResource extends Resource
                                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                             ->maxSize(8192)
                                             ->required(fn (?CollectionPage $record): bool => blank($record?->hero_image_path))
+                                            ->dehydrated(fn ($state): bool => filled($state))
+                                            ->columnSpanFull(),
+                                        Placeholder::make('current_mobile_hero_image')
+                                            ->label('Current mobile hero image')
+                                            ->content(fn (?CollectionPage $record): HtmlString => static::imagePreview($record?->mobile_hero_image_path, 'images/collections/1800x2400_collection_luxury-wood-flooring-collections.webp'))
+                                            ->columnSpanFull(),
+                                        FileUpload::make('mobile_hero_image_path')
+                                            ->label('Hero image — mobile (1200×1600)')
+                                            ->disk('public')
+                                            ->directory('collections')
+                                            ->visibility('public')
+                                            ->image()
+                                            ->imagePreviewHeight('260')
+                                            ->previewable()
+                                            ->openable()
+                                            ->downloadable()
+                                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                            ->maxSize(8192)
                                             ->dehydrated(fn ($state): bool => filled($state))
                                             ->columnSpanFull(),
                                         Toggle::make('is_visible')->label('Page visible')->default(true),

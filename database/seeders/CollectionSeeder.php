@@ -34,6 +34,7 @@ class CollectionSeeder extends Seeder
                 ],
                 'image_path' => 'images/collections/wide-planks/1280x1000_card_feature_wideplanks_wide-plank-european-oak-flooring-florida.webp',
                 'hero_image_path' => 'images/collections/wide-planks/1920x1200_collection_wideplanks_wide-plank-european-oak-flooring.webp',
+                'mobile_hero_image_path' => 'images/collections/wide-planks/1200x1600_collection_wideplanks_wide-plank-european-oak-flooring.webp',
                 'hero_image_alt' => ['en' => 'Wide Planks interior with continuous oak flooring', 'it' => 'Interno Wide Planks con pavimento continuo in rovere', 'ru' => 'Интерьер Wide Planks с непрерывным дубовым полом'],
                 'layout_variant' => 'featured',
                 'detail_eyebrow' => ['en' => '01 — Wide Planks', 'it' => '01 — Listoni larghi', 'ru' => '01 — Широкие доски'],
@@ -74,6 +75,7 @@ class CollectionSeeder extends Seeder
                 'description' => ['en' => 'Precision-laid compositions with exact alignment in tone and proportion', 'it' => 'Composizioni posate con precisione e allineamento esatto di tono e proporzione', 'ru' => 'Точные композиции с выверенным совпадением тona и пропорций'],
                 'image_path' => 'images/collections/900x900_card_feature_parquet_italian-parquet-flooring.webp',
                 'hero_image_path' => 'images/collections/parquet-patterns/1920x1200_collection_parquet_chevron-and-herringbone-wood-flooring.webp',
+                'mobile_hero_image_path' => 'images/collections/parquet-patterns/1200x1600_collection_parquet_chevron-and-herringbone-wood-flooring.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '02 — Parquet & Patterns', 'it' => '02 — Parquet e motivi', 'ru' => '02 — Паркет и узоры'],
                 'detail_headline' => [
@@ -102,6 +104,7 @@ class CollectionSeeder extends Seeder
                 'description' => ['en' => 'Vertical surface applications', 'it' => 'Applicazioni per superfici verticali', 'ru' => 'Применение на вертикальных поверхностях'],
                 'image_path' => 'images/collections/900x900_card_feature_wallpanel_european-oak-wall-paneling.webp',
                 'hero_image_path' => 'images/collections/wall-panels/1920x1200_collection_wallpanel_architectural-wood-wall-panels.webp',
+                'mobile_hero_image_path' => 'images/collections/wall-panels/1200x1600_collection_wallpanel_architectural-wood-wall-panels.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '03 — Wall Panels', 'it' => '03 — Pannelli parete', 'ru' => '03 — Стеновые панели'],
                 'detail_headline' => [
@@ -139,6 +142,7 @@ class CollectionSeeder extends Seeder
                 'description' => ['en' => 'Integrated material solutions across every plane', 'it' => 'Soluzioni materiche integrate su ogni piano', 'ru' => 'Интегрированные материальные решения для каждой плоскости'],
                 'image_path' => 'images/collections/900x900_card_feature_stairs_continuous-wood-stairs-and-flooring.webp',
                 'hero_image_path' => 'images/collections/stairs-treads/1920x1200_collection_stairs_modern-wood-stair-treads.webp',
+                'mobile_hero_image_path' => 'images/collections/stairs-treads/1200x1600_collection_stairs_modern-wood-stair-treads.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '04 — Stairs & Treads', 'it' => '04 — Scale e Gradini', 'ru' => '04 — Лестницы и ступени'],
                 'detail_headline' => [
@@ -160,7 +164,8 @@ class CollectionSeeder extends Seeder
                 'title' => ['en' => 'White Oak Series', 'it' => 'Serie rovere bianco', 'ru' => 'Серия белого дуба'],
                 'description' => ['en' => 'Color collections', 'it' => 'Collezioni colore', 'ru' => 'Цветовые коллекции'],
                 'image_path' => 'images/collections/900x900_card_feature_whiteoakseries_luxury-white-oak-flooring.webp',
-                'hero_image_path' => 'images/collections/white-oak-series/1920x1200_trade_architectural-wood-surfaces-florida.webp',
+                'hero_image_path' => 'images/collections/white-oak-series/1920x1200_collection_whiteoakseries_sapwood-free-european-oak.webp',
+                'mobile_hero_image_path' => 'images/collections/white-oak-series/1200x1600_collection_whiteoakseries_sapwood-free-european-oak.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '05 — White Oak Series', 'it' => '05 — Serie Rovere Bianco', 'ru' => '05 — Серия Белого Дуба'],
                 'detail_headline' => [
@@ -189,6 +194,7 @@ class CollectionSeeder extends Seeder
                 'description' => ['en' => 'Metal · Glass · Stone', 'it' => 'Metallo · Vetro · Pietra', 'ru' => 'Металл · Стекло · Камень'],
                 'image_path' => 'images/collections/900x900_card_feature_geometric_custom-architectural-wood-surfaces.webp',
                 'hero_image_path' => 'images/collections/geometric-inlays/1920x1200_collection_geometric_custom-wood-inlays.webp',
+                'mobile_hero_image_path' => 'images/collections/geometric-inlays/1200x1600_collection_geometric_custom-wood-inlays.webp',
                 'layout_variant' => 'standard',
                 'detail_eyebrow' => ['en' => '06 — Geometric Inlays', 'it' => '06 — Intarsi geometrici', 'ru' => '06 — Геометрические инкрустации'],
                 'detail_headline' => [

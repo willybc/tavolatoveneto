@@ -21,6 +21,7 @@ class AboutHeroSeeder extends Seeder
                     'ru' => "Паркет из европейского дуба итальянского производства\nдля интерьеров класса люкс.",
                 ],
                 'image_path' => 'images/about/1920x1200_about_us_italian-crafted-european-oak-flooring.webp',
+                'mobile_image_path' => 'images/about/1200x1600_about_us_italian-crafted-european-oak-flooring.webp',
                 'is_visible' => true,
             ],
         );

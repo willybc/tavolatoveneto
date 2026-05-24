@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'description',
     'image_path',
     'hero_image_path',
+    'mobile_hero_image_path',
     'hero_image_alt',
     'layout_variant',
     'detail_eyebrow',

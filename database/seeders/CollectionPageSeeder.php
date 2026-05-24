@@ -28,6 +28,7 @@ class CollectionPageSeeder extends Seeder
                     'ru' => 'Обеденный интерьер с деревянным полом и мебелью Tavolato Veneto',
                 ],
                 'hero_image_path' => 'images/collections/wide-planks/1920x1200_collection_luxury-wood-flooring-collections.webp',
+                'mobile_hero_image_path' => 'images/collections/wide-planks/1200x1600_collection_luxury-wood-flooring-collections.webp',
                 'hero_title' => [
                     'en' => "One material.\nEvery surface.",
                     'it' => "Un materiale.\nOgni superficie.",

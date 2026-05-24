@@ -11,11 +11,16 @@
 
 <section class="relative flex min-h-[calc(100svh-80px)] overflow-hidden bg-surface-dark px-6 pb-16 pt-32 text-surface-tertiary md:px-12 lg:px-[80px] lg:pb-[150px] lg:pt-0">
     <div class="absolute inset-0">
-        <img
-            src="{{ $imageUrl }}"
-            alt=""
-            class="absolute inset-0 size-full max-w-none object-cover object-center"
-        >
+        <picture class="absolute inset-0 size-full">
+            @if ($hero?->mobile_image_path)
+                <source media="(max-width: 1023px)" srcset="{{ \App\Support\PublicImage::url($hero->mobile_image_path, '') }}">
+            @endif
+            <img
+                src="{{ $imageUrl }}"
+                alt=""
+                class="absolute inset-0 size-full max-w-none object-cover object-center"
+            >
+        </picture>
         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-surface-dark/20 to-transparent"></div>
     </div>
 
