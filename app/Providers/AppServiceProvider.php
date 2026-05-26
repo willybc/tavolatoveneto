@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Collection;
 use Carbon\CarbonImmutable;
+use Filament\Forms\Components\FileUpload;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
@@ -35,6 +36,8 @@ class AppServiceProvider extends ServiceProvider
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
+
+        FileUpload::configureUsing(fn (FileUpload $upload) => $upload->preserveFilenames());
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),

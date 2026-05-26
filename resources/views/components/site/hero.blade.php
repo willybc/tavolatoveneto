@@ -31,8 +31,8 @@
             </p>
 
             <h1 class="mt-5 font-serif text-[72px] font-medium leading-[0.92] md:text-[88px] lg:text-[85px] lg:leading-none">
-                <span>{{ data_get($hero?->headline_prefix, $locale) }}</span>
-                <span class="italic">{{ data_get($hero?->headline_emphasis, $locale) }}</span>
+                <span class="block">{{ data_get($hero?->headline_prefix, $locale) }}</span>
+                <span class="block italic">{{ data_get($hero?->headline_emphasis, $locale) }}</span>
                 <span class="block italic">{{ data_get($hero?->headline_suffix, $locale) }}</span>
             </h1>
         </div>
