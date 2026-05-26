@@ -11,7 +11,6 @@
 | Company | {{ $contactInquiry->company ?: 'Not provided' }} |
 | Role | {{ $contactInquiry->role ?: 'Not provided' }} |
 | Locale | {{ $contactInquiry->locale }} |
-| IP address | {{ $contactInquiry->ip_address ?: 'Not available' }} |
 
 ## Project details
 
