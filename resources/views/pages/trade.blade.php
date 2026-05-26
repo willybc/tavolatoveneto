@@ -67,7 +67,7 @@
                     {{ data_get($tradeHero?->eyebrow, $locale) }}
                 </p>
 
-                <h1 class="mt-5 font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[85px] lg:leading-[1]">
+                <h1 class="mt-5 font-serif text-[40px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[85px] lg:leading-[1]">
                     {{ data_get($tradeHero?->headline_line_one, $locale) }}<br>
                     {{ data_get($tradeHero?->headline_line_two, $locale) }}<br>
                     {{ data_get($tradeHero?->headline_line_three, $locale) }}<br>

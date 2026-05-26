@@ -57,7 +57,7 @@
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-[620px]">
-                <h1 class="font-serif text-[56px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[85px] lg:leading-[1]">
+                <h1 class="font-serif text-[40px] font-medium leading-[0.92] text-surface-tertiary sm:text-[74px] lg:text-[85px] lg:leading-[1]">
                     {{ data_get($aboutHero?->headline_line_one, $locale) }}<br>
                     {{ data_get($aboutHero?->headline_line_two, $locale) }}<br>
                     {{ data_get($aboutHero?->headline_line_three, $locale) }}

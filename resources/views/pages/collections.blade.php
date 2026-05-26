@@ -59,7 +59,7 @@
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-12 lg:flex-row lg:items-end lg:justify-between">
-            <h1 class="max-w-[620px] font-serif text-[58px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[85px] lg:leading-none">
+            <h1 class="max-w-[620px] font-serif text-[42px] font-medium leading-[0.92] text-surface-tertiary sm:text-[76px] lg:text-[85px] lg:leading-none">
                 {!! nl2br(e($localized($collectionPage->hero_title))) !!}
             </h1>
 
@@ -69,7 +69,7 @@
                 </p>
 
                 @if ($localized($collectionPage->collections_cta_label) !== '')
-                    <a href="{{ $collectionPage->collections_cta_url }}" class="text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft">
+                    <a href="{{ $collectionPage->collections_cta_url }}" class="hidden text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft lg:inline">
                         {{ $localized($collectionPage->collections_cta_label) }} &rarr;
                     </a>
                 @endif

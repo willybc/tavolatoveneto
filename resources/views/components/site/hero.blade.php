@@ -30,7 +30,7 @@
                 {{ data_get($hero?->eyebrow, $locale) }}
             </p>
 
-            <h1 class="mt-5 font-serif text-[72px] font-medium leading-[0.92] md:text-[88px] lg:text-[85px] lg:leading-none">
+            <h1 class="mt-5 font-serif text-[48px] font-medium leading-[0.92] md:text-[88px] lg:text-[85px] lg:leading-none">
                 <span class="block">{{ data_get($hero?->headline_prefix, $locale) }}</span>
                 <span class="block italic">{{ data_get($hero?->headline_emphasis, $locale) }}</span>
                 <span class="block italic">{{ data_get($hero?->headline_suffix, $locale) }}</span>
@@ -42,7 +42,7 @@
                 {{ data_get($hero?->body, $locale) }}
             </p>
 
-            <a href="{{ $ctaUrl }}" class="text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft">
+            <a href="{{ $ctaUrl }}" class="hidden text-base uppercase leading-none tracking-[0.15em] underline underline-offset-4 transition-colors hover:text-accent-soft lg:inline">
                 {{ data_get($hero?->cta_label, $locale) }} &rarr;
             </a>
         </div>
