@@ -26,8 +26,11 @@ class PhpNativeTransport extends AbstractTransport
         $headers->remove('Subject');
         $headers->remove('Content-Type');
         $headers->remove('Content-Transfer-Encoding');
+        $headers->remove('MIME-Version');
 
         if ($htmlBody !== null) {
+            $body = quoted_printable_encode($body);
+            $headers->addTextHeader('MIME-Version', '1.0');
             $headers->addTextHeader('Content-Type', 'text/html; charset=UTF-8');
             $headers->addTextHeader('Content-Transfer-Encoding', 'quoted-printable');
         }
