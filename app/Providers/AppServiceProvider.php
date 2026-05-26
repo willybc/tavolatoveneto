@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Mail\Transport\PhpNativeTransport;
 use App\Models\Collection;
 use Carbon\CarbonImmutable;
 use Filament\Forms\Components\FileUpload;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -28,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureViewComposers();
+        $this->configureMailTransports();
     }
 
     /**
@@ -52,6 +55,11 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    protected function configureMailTransports(): void
+    {
+        Mail::extend('phpnative', fn () => new PhpNativeTransport());
     }
 
     /**
