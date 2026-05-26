@@ -18,11 +18,19 @@ class PhpNativeTransport extends AbstractTransport
         ));
 
         $subject = $email->getSubject() ?? '';
-        $body = $email->getTextBody() ?? strip_tags((string) $email->getHtmlBody());
+        $htmlBody = $email->getHtmlBody();
+        $body = $htmlBody ?? $email->getTextBody() ?? '';
 
         $headers = clone $email->getHeaders();
         $headers->remove('To');
         $headers->remove('Subject');
+        $headers->remove('Content-Type');
+        $headers->remove('Content-Transfer-Encoding');
+
+        if ($htmlBody !== null) {
+            $headers->addTextHeader('Content-Type', 'text/html; charset=UTF-8');
+            $headers->addTextHeader('Content-Transfer-Encoding', 'quoted-printable');
+        }
 
         if (! mail($to, $subject, $body, $headers->toString())) {
             throw new \RuntimeException('PHP mail() returned false.');
